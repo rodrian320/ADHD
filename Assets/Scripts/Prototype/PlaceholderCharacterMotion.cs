@@ -1,0 +1,118 @@
+using UnityEngine;
+
+namespace ClassroomPrototype
+{
+    // Lightweight motion for the separate primitive meshes, not a humanoid rig.
+    [DisallowMultipleComponent]
+    public sealed class PlaceholderCharacterMotion : MonoBehaviour
+    {
+        public enum CharacterRole { Teacher, TalkingStudent, TalkingFriend, FocusedStudent }
+
+        [SerializeField] private CharacterRole role;
+        [SerializeField] private PrototypeSession session;
+        [SerializeField] private ClassroomOpeningSequence opening;
+        [SerializeField] private AudioSource speech;
+        [SerializeField] private AudioSource greeting;
+        [SerializeField] private Transform upperBody;
+        [SerializeField] private Transform head;
+        [SerializeField] private Transform leftArm;
+        [SerializeField] private Transform rightArm;
+        [SerializeField, Range(0, 2)] private float motionAmount = 1;
+        [SerializeField] private float phaseOffset;
+
+        private Quaternion bodyRest, headRest, leftRest, rightRest;
+        private Vector3 bodyPosition;
+        private float elapsed, activity;
+        private bool captured;
+
+        private void OnEnable()
+        {
+            if (!captured && upperBody != null && head != null && leftArm != null && rightArm != null)
+            {
+                bodyRest = upperBody.localRotation;
+                headRest = head.localRotation;
+                leftRest = leftArm.localRotation;
+                rightRest = rightArm.localRotation;
+                bodyPosition = upperBody.localPosition;
+                captured = true;
+            }
+            if (session != null)
+                session.SessionEnded += ResetPose;
+        }
+
+        private void LateUpdate()
+        {
+            if (!captured || session == null)
+                return;
+            bool inOpening = session.IsOpening && opening != null && !opening.IsPaused;
+            if (!session.IsRunning && !(inOpening && role == CharacterRole.Teacher))
+                return;
+
+            float delta = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+            elapsed += delta;
+            bool performing = role == CharacterRole.FocusedStudent ||
+                (speech != null && speech.isPlaying) || (greeting != null && greeting.isPlaying);
+            activity = Mathf.MoveTowards(activity, performing ? 1 : 0, delta * 2);
+            float time = elapsed + phaseOffset;
+            float amount = motionAmount;
+            float active = activity * amount;
+            float settle = Mathf.Clamp01(elapsed * 2);
+            float breath = Mathf.Sin(time * 1.65f) * amount * settle;
+            Vector3 bodyAngles = new Vector3(0, 0, breath * 0.55f);
+            Vector3 headAngles = new Vector3(breath * 0.8f, 0, 0);
+            Vector3 leftAngles = Vector3.zero;
+            Vector3 rightAngles = Vector3.zero;
+
+            switch (role)
+            {
+                case CharacterRole.Teacher:
+                    bodyAngles.y = Mathf.Sin(time * 0.7f) * 3 * active;
+                    headAngles += new Vector3(Mathf.Sin(time * 2.1f) * 2, Mathf.Sin(time * 0.9f) * 5, 0) * active;
+                    leftAngles = new Vector3(15 + 12 * Mathf.Sin(time * 1.4f), 0, -10) * active;
+                    rightAngles = new Vector3(35 + 18 * Mathf.Sin(time * 1.4f + 1.2f), 0, 16) * active;
+                    break;
+                case CharacterRole.TalkingStudent:
+                case CharacterRole.TalkingFriend:
+                    float side = role == CharacterRole.TalkingStudent ? 1 : -1;
+                    bodyAngles.y = side * (5 + 2 * Mathf.Sin(time)) * active;
+                    headAngles += new Vector3(4 * Mathf.Sin(time * 2.8f), side * 10, 2 * Mathf.Sin(time * 1.2f)) * active;
+                    leftAngles = new Vector3(22 + 12 * Mathf.Sin(time * 2), 0, -8) * active;
+                    rightAngles = new Vector3(12 + 8 * Mathf.Sin(time * 1.7f), 0, 7) * active;
+                    break;
+                case CharacterRole.FocusedStudent:
+                    headAngles += new Vector3(-12 + 1.5f * Mathf.Sin(time * 1.1f), 0, 0) * active;
+                    leftAngles = new Vector3(48, 0, -5) * active;
+                    rightAngles = new Vector3(60 + 2.5f * Mathf.Sin(time * 4.5f), 2 * Mathf.Sin(time * 3), 7) * active;
+                    break;
+            }
+
+            upperBody.localPosition = bodyPosition + Vector3.up * (breath * 0.003f);
+            upperBody.localRotation = bodyRest * Quaternion.Euler(bodyAngles);
+            head.localRotation = headRest * Quaternion.Euler(headAngles);
+            leftArm.localRotation = leftRest * Quaternion.Euler(leftAngles);
+            rightArm.localRotation = rightRest * Quaternion.Euler(rightAngles);
+        }
+
+        private void ResetPose()
+        {
+            elapsed = activity = 0;
+            if (!captured)
+                return;
+            if (upperBody != null)
+            {
+                upperBody.localPosition = bodyPosition;
+                upperBody.localRotation = bodyRest;
+            }
+            if (head != null) head.localRotation = headRest;
+            if (leftArm != null) leftArm.localRotation = leftRest;
+            if (rightArm != null) rightArm.localRotation = rightRest;
+        }
+
+        private void OnDisable()
+        {
+            if (session != null)
+                session.SessionEnded -= ResetPose;
+            ResetPose();
+        }
+    }
+}
