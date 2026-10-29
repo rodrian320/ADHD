@@ -6,13 +6,14 @@ namespace ClassroomPrototype
     [DisallowMultipleComponent]
     public sealed class PlaceholderCharacterMotion : MonoBehaviour
     {
-        public enum CharacterRole { Teacher, TalkingStudent, TalkingFriend, FocusedStudent }
+        public enum CharacterRole { Teacher, TalkingStudent, TalkingFriend, FocusedStudent, SneezingStudent, QuietStudent }
 
         [SerializeField] private CharacterRole role;
         [SerializeField] private PrototypeSession session;
         [SerializeField] private ClassroomOpeningSequence opening;
         [SerializeField] private AudioSource speech;
         [SerializeField] private AudioSource greeting;
+        [SerializeField] private AudioSource dialogue;
         [SerializeField] private Transform upperBody;
         [SerializeField] private Transform head;
         [SerializeField] private Transform leftArm;
@@ -51,7 +52,7 @@ namespace ClassroomPrototype
             float delta = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             elapsed += delta;
             bool performing = role == CharacterRole.FocusedStudent ||
-                (speech != null && speech.isPlaying) || (greeting != null && greeting.isPlaying);
+                (speech != null && speech.isPlaying) || (greeting != null && greeting.isPlaying) || (dialogue != null && dialogue.isPlaying);
             activity = Mathf.MoveTowards(activity, performing ? 1 : 0, delta * 2);
             float time = elapsed + phaseOffset;
             float amount = motionAmount;
@@ -80,9 +81,21 @@ namespace ClassroomPrototype
                     rightAngles = new Vector3(12 + 8 * Mathf.Sin(time * 1.7f), 0, 7) * active;
                     break;
                 case CharacterRole.FocusedStudent:
+                    if (dialogue != null && dialogue.isPlaying)
+                    {
+                        headAngles.x = Mathf.Sin(time * 5) * 6;
+                        rightAngles.x = 65;
+                        break;
+                    }
                     headAngles += new Vector3(-12 + 1.5f * Mathf.Sin(time * 1.1f), 0, 0) * active;
                     leftAngles = new Vector3(48, 0, -5) * active;
                     rightAngles = new Vector3(60 + 2.5f * Mathf.Sin(time * 4.5f), 2 * Mathf.Sin(time * 3), 7) * active;
+                    break;
+                case CharacterRole.SneezingStudent:
+                    float sneeze = speech != null && speech.isPlaying ? Mathf.Sin(Mathf.Clamp01((speech.time - 0.2f) / 0.8f) * Mathf.PI) : 0;
+                    bodyAngles.x = -12 * sneeze;
+                    headAngles.x = -22 * sneeze;
+                    rightAngles = new Vector3(105, -15, 30) * sneeze;
                     break;
             }
 

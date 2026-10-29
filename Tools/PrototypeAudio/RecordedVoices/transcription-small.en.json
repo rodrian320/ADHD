@@ -1,0 +1,950 @@
+[
+  {
+    "name": "Student1",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Student 1_ Yo bro….m4a",
+    "seconds": 3.2426530612244897,
+    "segments": [
+      {
+        "start": 0.41999999999999993,
+        "end": 2.64,
+        "text": " Yo bro, are you still signing up for the game this Friday?",
+        "words": [
+          {
+            "start": 0.41999999999999993,
+            "end": 0.74,
+            "word": " Yo"
+          },
+          {
+            "start": 0.74,
+            "end": 1.0,
+            "word": " bro,"
+          },
+          {
+            "start": 1.3,
+            "end": 1.38,
+            "word": " are"
+          },
+          {
+            "start": 1.38,
+            "end": 1.48,
+            "word": " you"
+          },
+          {
+            "start": 1.48,
+            "end": 1.6,
+            "word": " still"
+          },
+          {
+            "start": 1.6,
+            "end": 1.8,
+            "word": " signing"
+          },
+          {
+            "start": 1.8,
+            "end": 1.96,
+            "word": " up"
+          },
+          {
+            "start": 1.96,
+            "end": 2.04,
+            "word": " for"
+          },
+          {
+            "start": 2.04,
+            "end": 2.12,
+            "word": " the"
+          },
+          {
+            "start": 2.12,
+            "end": 2.28,
+            "word": " game"
+          },
+          {
+            "start": 2.28,
+            "end": 2.44,
+            "word": " this"
+          },
+          {
+            "start": 2.44,
+            "end": 2.64,
+            "word": " Friday?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Student2",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Student 2_ Uhh, yeah!.m4a",
+    "seconds": 4.138684807256236,
+    "segments": [
+      {
+        "start": 0.45999999999999974,
+        "end": 3.44,
+        "text": " Uh, yeah, and there's still spots. You should join us.",
+        "words": [
+          {
+            "start": 0.45999999999999974,
+            "end": 0.82,
+            "word": " Uh,"
+          },
+          {
+            "start": 1.0,
+            "end": 1.18,
+            "word": " yeah,"
+          },
+          {
+            "start": 1.52,
+            "end": 1.58,
+            "word": " and"
+          },
+          {
+            "start": 1.58,
+            "end": 1.76,
+            "word": " there's"
+          },
+          {
+            "start": 1.76,
+            "end": 1.88,
+            "word": " still"
+          },
+          {
+            "start": 1.88,
+            "end": 2.24,
+            "word": " spots."
+          },
+          {
+            "start": 2.84,
+            "end": 2.9,
+            "word": " You"
+          },
+          {
+            "start": 2.9,
+            "end": 3.0,
+            "word": " should"
+          },
+          {
+            "start": 3.0,
+            "end": 3.18,
+            "word": " join"
+          },
+          {
+            "start": 3.18,
+            "end": 3.44,
+            "word": " us."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Student3",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Student 3_ Ahh no, everything’s clear!.m4a",
+    "seconds": 3.4133333333333336,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 2.44,
+        "text": " Eh, no. Everything's cleared.",
+        "words": [
+          {
+            "start": 0.0,
+            "end": 1.06,
+            "word": " Eh,"
+          },
+          {
+            "start": 1.2,
+            "end": 1.38,
+            "word": " no."
+          },
+          {
+            "start": 1.84,
+            "end": 2.18,
+            "word": " Everything's"
+          },
+          {
+            "start": 2.18,
+            "end": 2.44,
+            "word": " cleared."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ThoughtSource02",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Emily_Carr_University_of_Art_+_Design_2\\Emily Carr University of Art + Design 2.m4a",
+    "seconds": 4.906666666666666,
+    "segments": [
+      {
+        "start": 1.3599999999999997,
+        "end": 4.16,
+        "text": " I forgot that it was happening. I should maybe sign up for that.",
+        "words": [
+          {
+            "start": 1.3599999999999997,
+            "end": 1.76,
+            "word": " I"
+          },
+          {
+            "start": 1.76,
+            "end": 1.94,
+            "word": " forgot"
+          },
+          {
+            "start": 1.94,
+            "end": 2.14,
+            "word": " that"
+          },
+          {
+            "start": 2.14,
+            "end": 2.22,
+            "word": " it"
+          },
+          {
+            "start": 2.22,
+            "end": 2.28,
+            "word": " was"
+          },
+          {
+            "start": 2.28,
+            "end": 2.54,
+            "word": " happening."
+          },
+          {
+            "start": 2.88,
+            "end": 2.92,
+            "word": " I"
+          },
+          {
+            "start": 2.92,
+            "end": 3.1,
+            "word": " should"
+          },
+          {
+            "start": 3.1,
+            "end": 3.32,
+            "word": " maybe"
+          },
+          {
+            "start": 3.32,
+            "end": 3.58,
+            "word": " sign"
+          },
+          {
+            "start": 3.58,
+            "end": 3.76,
+            "word": " up"
+          },
+          {
+            "start": 3.76,
+            "end": 3.92,
+            "word": " for"
+          },
+          {
+            "start": 3.92,
+            "end": 4.16,
+            "word": " that."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ThoughtSource03",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Emily_Carr_University_of_Art_+_Design_2\\Emily Carr University of Art + Design 3.m4a",
+    "seconds": 5.3546712018140585,
+    "segments": [
+      {
+        "start": 0.4600000000000005,
+        "end": 4.26,
+        "text": " My pen is out of ink. Maybe I should look for a different one inside my bag.",
+        "words": [
+          {
+            "start": 0.4600000000000005,
+            "end": 0.9,
+            "word": " My"
+          },
+          {
+            "start": 0.9,
+            "end": 1.14,
+            "word": " pen"
+          },
+          {
+            "start": 1.14,
+            "end": 1.3,
+            "word": " is"
+          },
+          {
+            "start": 1.3,
+            "end": 1.42,
+            "word": " out"
+          },
+          {
+            "start": 1.42,
+            "end": 1.52,
+            "word": " of"
+          },
+          {
+            "start": 1.52,
+            "end": 1.78,
+            "word": " ink."
+          },
+          {
+            "start": 2.16,
+            "end": 2.24,
+            "word": " Maybe"
+          },
+          {
+            "start": 2.24,
+            "end": 2.44,
+            "word": " I"
+          },
+          {
+            "start": 2.44,
+            "end": 2.56,
+            "word": " should"
+          },
+          {
+            "start": 2.56,
+            "end": 2.76,
+            "word": " look"
+          },
+          {
+            "start": 2.76,
+            "end": 2.94,
+            "word": " for"
+          },
+          {
+            "start": 2.94,
+            "end": 3.04,
+            "word": " a"
+          },
+          {
+            "start": 3.04,
+            "end": 3.28,
+            "word": " different"
+          },
+          {
+            "start": 3.28,
+            "end": 3.54,
+            "word": " one"
+          },
+          {
+            "start": 3.54,
+            "end": 3.8,
+            "word": " inside"
+          },
+          {
+            "start": 3.8,
+            "end": 4.02,
+            "word": " my"
+          },
+          {
+            "start": 4.02,
+            "end": 4.26,
+            "word": " bag."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ThoughtSource04",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Emily_Carr_University_of_Art_+_Design_2\\Emily Carr University of Art + Design 4.m4a",
+    "seconds": 4.864013605442177,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 4.18,
+        "text": " Oh shoot, I should respond to my mom. I forgot about it this morning.",
+        "words": [
+          {
+            "start": 0.0,
+            "end": 0.78,
+            "word": " Oh"
+          },
+          {
+            "start": 0.78,
+            "end": 1.08,
+            "word": " shoot,"
+          },
+          {
+            "start": 1.46,
+            "end": 1.74,
+            "word": " I"
+          },
+          {
+            "start": 1.74,
+            "end": 1.86,
+            "word": " should"
+          },
+          {
+            "start": 1.86,
+            "end": 2.16,
+            "word": " respond"
+          },
+          {
+            "start": 2.16,
+            "end": 2.32,
+            "word": " to"
+          },
+          {
+            "start": 2.32,
+            "end": 2.44,
+            "word": " my"
+          },
+          {
+            "start": 2.44,
+            "end": 2.68,
+            "word": " mom."
+          },
+          {
+            "start": 3.02,
+            "end": 3.04,
+            "word": " I"
+          },
+          {
+            "start": 3.04,
+            "end": 3.3,
+            "word": " forgot"
+          },
+          {
+            "start": 3.3,
+            "end": 3.52,
+            "word": " about"
+          },
+          {
+            "start": 3.52,
+            "end": 3.7,
+            "word": " it"
+          },
+          {
+            "start": 3.7,
+            "end": 3.84,
+            "word": " this"
+          },
+          {
+            "start": 3.84,
+            "end": 4.18,
+            "word": " morning."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ThoughtSource05",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Emily_Carr_University_of_Art_+_Design_2\\Emily Carr University of Art + Design 5.m4a",
+    "seconds": 5.3120181405895694,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 4.38,
+        "text": " I got distracted and I need to pay attention, but I feel kinda lost.",
+        "words": [
+          {
+            "start": 0.0,
+            "end": 0.56,
+            "word": " I"
+          },
+          {
+            "start": 0.56,
+            "end": 1.0,
+            "word": " got"
+          },
+          {
+            "start": 1.0,
+            "end": 1.54,
+            "word": " distracted"
+          },
+          {
+            "start": 1.54,
+            "end": 2.06,
+            "word": " and"
+          },
+          {
+            "start": 2.06,
+            "end": 2.16,
+            "word": " I"
+          },
+          {
+            "start": 2.16,
+            "end": 2.34,
+            "word": " need"
+          },
+          {
+            "start": 2.34,
+            "end": 2.48,
+            "word": " to"
+          },
+          {
+            "start": 2.48,
+            "end": 2.62,
+            "word": " pay"
+          },
+          {
+            "start": 2.62,
+            "end": 3.12,
+            "word": " attention,"
+          },
+          {
+            "start": 3.3,
+            "end": 3.48,
+            "word": " but"
+          },
+          {
+            "start": 3.48,
+            "end": 3.6,
+            "word": " I"
+          },
+          {
+            "start": 3.6,
+            "end": 3.78,
+            "word": " feel"
+          },
+          {
+            "start": 3.78,
+            "end": 4.0,
+            "word": " kinda"
+          },
+          {
+            "start": 4.0,
+            "end": 4.38,
+            "word": " lost."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ThoughtSource06",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Emily_Carr_University_of_Art_+_Design_2\\Emily Carr University of Art + Design 6.m4a",
+    "seconds": 5.034671201814059,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 4.4,
+        "text": " how is everything clear to them I don't understand what's going on",
+        "words": [
+          {
+            "start": 0.0,
+            "end": 1.04,
+            "word": " how"
+          },
+          {
+            "start": 1.04,
+            "end": 1.22,
+            "word": " is"
+          },
+          {
+            "start": 1.22,
+            "end": 1.54,
+            "word": " everything"
+          },
+          {
+            "start": 1.54,
+            "end": 1.94,
+            "word": " clear"
+          },
+          {
+            "start": 1.94,
+            "end": 2.16,
+            "word": " to"
+          },
+          {
+            "start": 2.16,
+            "end": 2.42,
+            "word": " them"
+          },
+          {
+            "start": 2.42,
+            "end": 2.78,
+            "word": " I"
+          },
+          {
+            "start": 2.78,
+            "end": 2.96,
+            "word": " don't"
+          },
+          {
+            "start": 2.96,
+            "end": 3.4,
+            "word": " understand"
+          },
+          {
+            "start": 3.4,
+            "end": 3.72,
+            "word": " what's"
+          },
+          {
+            "start": 3.72,
+            "end": 3.92,
+            "word": " going"
+          },
+          {
+            "start": 3.92,
+            "end": 4.4,
+            "word": " on"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ThoughtSource07",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Emily_Carr_University_of_Art_+_Design_2\\Emily Carr University of Art + Design 7.m4a",
+    "seconds": 5.39734693877551,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 4.44,
+        "text": " Oh, it must be the weather. I think I should get my flu shot soon.",
+        "words": [
+          {
+            "start": 0.0,
+            "end": 0.66,
+            "word": " Oh,"
+          },
+          {
+            "start": 0.92,
+            "end": 1.18,
+            "word": " it"
+          },
+          {
+            "start": 1.18,
+            "end": 1.36,
+            "word": " must"
+          },
+          {
+            "start": 1.36,
+            "end": 1.58,
+            "word": " be"
+          },
+          {
+            "start": 1.58,
+            "end": 1.7,
+            "word": " the"
+          },
+          {
+            "start": 1.7,
+            "end": 1.96,
+            "word": " weather."
+          },
+          {
+            "start": 2.58,
+            "end": 2.7,
+            "word": " I"
+          },
+          {
+            "start": 2.7,
+            "end": 2.88,
+            "word": " think"
+          },
+          {
+            "start": 2.88,
+            "end": 3.06,
+            "word": " I"
+          },
+          {
+            "start": 3.06,
+            "end": 3.24,
+            "word": " should"
+          },
+          {
+            "start": 3.24,
+            "end": 3.4,
+            "word": " get"
+          },
+          {
+            "start": 3.4,
+            "end": 3.56,
+            "word": " my"
+          },
+          {
+            "start": 3.56,
+            "end": 3.82,
+            "word": " flu"
+          },
+          {
+            "start": 3.82,
+            "end": 4.1,
+            "word": " shot"
+          },
+          {
+            "start": 4.1,
+            "end": 4.44,
+            "word": " soon."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ThoughtSource08",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Emily_Carr_University_of_Art_+_Design_2\\Emily Carr University of Art + Design 8.m4a",
+    "seconds": 5.824013605442177,
+    "segments": [
+      {
+        "start": 0.5799999999999987,
+        "end": 5.06,
+        "text": " I need to get back on track, but I'm feeling very lost on today's lesson.",
+        "words": [
+          {
+            "start": 0.5799999999999987,
+            "end": 1.1,
+            "word": " I"
+          },
+          {
+            "start": 1.1,
+            "end": 1.34,
+            "word": " need"
+          },
+          {
+            "start": 1.34,
+            "end": 1.52,
+            "word": " to"
+          },
+          {
+            "start": 1.52,
+            "end": 1.64,
+            "word": " get"
+          },
+          {
+            "start": 1.64,
+            "end": 1.86,
+            "word": " back"
+          },
+          {
+            "start": 1.86,
+            "end": 2.02,
+            "word": " on"
+          },
+          {
+            "start": 2.02,
+            "end": 2.34,
+            "word": " track,"
+          },
+          {
+            "start": 2.6,
+            "end": 2.8,
+            "word": " but"
+          },
+          {
+            "start": 2.8,
+            "end": 2.96,
+            "word": " I'm"
+          },
+          {
+            "start": 2.96,
+            "end": 3.24,
+            "word": " feeling"
+          },
+          {
+            "start": 3.24,
+            "end": 3.72,
+            "word": " very"
+          },
+          {
+            "start": 3.72,
+            "end": 4.06,
+            "word": " lost"
+          },
+          {
+            "start": 4.06,
+            "end": 4.32,
+            "word": " on"
+          },
+          {
+            "start": 4.32,
+            "end": 4.76,
+            "word": " today's"
+          },
+          {
+            "start": 4.76,
+            "end": 5.06,
+            "word": " lesson."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ThoughtSource09",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Emily_Carr_University_of_Art_+_Design_2\\Emily Carr University of Art + Design 9.m4a",
+    "seconds": 7.338684807256236,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 6.08,
+        "text": " The clock seems to be going super slow. I feel like the class is taking a lot of time.",
+        "words": [
+          {
+            "start": 0.0,
+            "end": 0.76,
+            "word": " The"
+          },
+          {
+            "start": 0.76,
+            "end": 1.1,
+            "word": " clock"
+          },
+          {
+            "start": 1.1,
+            "end": 1.56,
+            "word": " seems"
+          },
+          {
+            "start": 1.56,
+            "end": 1.84,
+            "word": " to"
+          },
+          {
+            "start": 1.84,
+            "end": 2.0,
+            "word": " be"
+          },
+          {
+            "start": 2.0,
+            "end": 2.28,
+            "word": " going"
+          },
+          {
+            "start": 2.28,
+            "end": 2.68,
+            "word": " super"
+          },
+          {
+            "start": 2.68,
+            "end": 3.18,
+            "word": " slow."
+          },
+          {
+            "start": 3.7,
+            "end": 3.7,
+            "word": " I"
+          },
+          {
+            "start": 3.7,
+            "end": 3.88,
+            "word": " feel"
+          },
+          {
+            "start": 3.88,
+            "end": 4.04,
+            "word": " like"
+          },
+          {
+            "start": 4.04,
+            "end": 4.18,
+            "word": " the"
+          },
+          {
+            "start": 4.18,
+            "end": 4.42,
+            "word": " class"
+          },
+          {
+            "start": 4.42,
+            "end": 4.58,
+            "word": " is"
+          },
+          {
+            "start": 4.58,
+            "end": 4.9,
+            "word": " taking"
+          },
+          {
+            "start": 4.9,
+            "end": 5.2,
+            "word": " a"
+          },
+          {
+            "start": 5.2,
+            "end": 5.44,
+            "word": " lot"
+          },
+          {
+            "start": 5.44,
+            "end": 5.62,
+            "word": " of"
+          },
+          {
+            "start": 5.62,
+            "end": 6.08,
+            "word": " time."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "ThoughtSource10",
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Emily_Carr_University_of_Art_+_Design_2\\Emily Carr University of Art + Design 10.m4a",
+    "seconds": 4.928004535147393,
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 4.0,
+        "text": " The music is so loud, but I really like this song.",
+        "words": [
+          {
+            "start": 0.0,
+            "end": 0.32,
+            "word": " The"
+          },
+          {
+            "start": 0.32,
+            "end": 0.62,
+            "word": " music"
+          },
+          {
+            "start": 0.62,
+            "end": 1.12,
+            "word": " is"
+          },
+          {
+            "start": 1.12,
+            "end": 1.58,
+            "word": " so"
+          },
+          {
+            "start": 1.58,
+            "end": 2.08,
+            "word": " loud,"
+          },
+          {
+            "start": 2.52,
+            "end": 2.76,
+            "word": " but"
+          },
+          {
+            "start": 2.76,
+            "end": 2.9,
+            "word": " I"
+          },
+          {
+            "start": 2.9,
+            "end": 3.1,
+            "word": " really"
+          },
+          {
+            "start": 3.1,
+            "end": 3.36,
+            "word": " like"
+          },
+          {
+            "start": 3.36,
+            "end": 3.6,
+            "word": " this"
+          },
+          {
+            "start": 3.6,
+            "end": 4.0,
+            "word": " song."
+          }
+        ]
+      }
+    ]
+  }
+]

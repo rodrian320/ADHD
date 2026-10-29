@@ -1,0 +1,90 @@
+{
+  "CarMusic": {
+    "seconds": 15.0,
+    "peak": 0.72
+  },
+  "ChatA": {
+    "seconds": 3.274,
+    "peak": 0.959
+  },
+  "ChatB": {
+    "seconds": 5.654,
+    "peak": 0.608
+  },
+  "ClockTick": {
+    "seconds": 1.0,
+    "peak": 0.72
+  },
+  "GameConversation": {
+    "seconds": 9.228,
+    "peak": 0.72
+  },
+  "HumSeed": {
+    "seconds": 1.449,
+    "peak": 0.3
+  },
+  "InnerHumming": {
+    "seconds": 2.94,
+    "peak": 0.72
+  },
+  "Lesson": {
+    "seconds": 147.666,
+    "peak": 0.99
+  },
+  "PhoneVibration": {
+    "seconds": 3.2,
+    "peak": 0.72
+  },
+  "Sneeze": {
+    "seconds": 1.5,
+    "peak": 0.72
+  },
+  "StudentAnswer": {
+    "seconds": 2.799,
+    "peak": 0.754
+  },
+  "TeacherEnding": {
+    "seconds": 7.209,
+    "peak": 0.978
+  },
+  "TeacherQuestion": {
+    "seconds": 3.419,
+    "peak": 0.979
+  },
+  "Thought01": {
+    "seconds": 4.624,
+    "peak": 0.755
+  },
+  "Thought02": {
+    "seconds": 6.174,
+    "peak": 0.654
+  },
+  "Thought03": {
+    "seconds": 4.909,
+    "peak": 0.615
+  },
+  "Thought04": {
+    "seconds": 5.259,
+    "peak": 0.708
+  },
+  "Thought05": {
+    "seconds": 6.483,
+    "peak": 0.663
+  },
+  "Thought06": {
+    "seconds": 6.159,
+    "peak": 0.598
+  },
+  "Thought07": {
+    "seconds": 5.084,
+    "peak": 0.722
+  },
+  "Thought08": {
+    "seconds": 5.734,
+    "peak": 0.701
+  },
+  "Thought09": {
+    "seconds": 4.159,
+    "peak": 0.618
+  }
+}

@@ -9,46 +9,99 @@ using UnityEngine.InputSystem;
 namespace ClassroomPrototype
 {
     [Serializable]
+    public sealed class ClassroomDialogue
+    {
+        public string speaker = "Teacher";
+        [TextArea] public string text;
+        public AudioSource source;
+        public AudioClip clip;
+    }
+
+    [Serializable]
+    public sealed class StimulusSubtitle
+    {
+        public string speaker;
+        [TextArea] public string text;
+        [Min(0)] public float startSeconds;
+        [Min(0)] public float endSeconds;
+    }
+
+    [Serializable]
     public sealed class AttentionDistraction
     {
         public string name = "Classmates talking";
         public Transform target;
+        public Transform followUpTarget;
+        [Min(1)] public int followUpThoughtSentence = 1;
         public AudioSource sound;
+        public bool continuousAmbient;
+        [Range(0, 1)] public float ambientVolume = 0.01f;
+        [Range(0, 1)] public float focusedVolume = 0.8f;
+        [Min(0.05f)] public float soundFadeSeconds = 0.8f;
         [TextArea(2, 3)] public string innerThought;
-        [Tooltip("Optional sentence start times in seconds from voice playback. Start at 0, in increasing order, one value per sentence. Leave empty for estimated timings.")]
+        public AudioClip innerVoice;
+        public AudioClip hummingClip;
         public float[] innerThoughtSentenceStarts = Array.Empty<float>();
+        public ClassroomDialogue[] beforeDialogue = Array.Empty<ClassroomDialogue>();
+        public ClassroomDialogue[] afterDialogue = Array.Empty<ClassroomDialogue>();
+        public StimulusSubtitle[] stimulusSubtitles = Array.Empty<StimulusSubtitle>();
+        public bool waitForStimulusSpeech;
+        public bool overrideThoughtSoundVolume;
+        [Range(0, 1)] public float thoughtSoundVolume = 0.35f;
+        public bool guideVertically;
         public PassingCarStimulus movingCar;
-        [Min(0)] public float delayBeforeCue = 8f;
-        [Min(0)] public float cueSeconds = 1.2f;
-        [Min(0.1f)] public float pullSeconds = 4f;
-        [Min(0)] public float lingerSeconds = 3.2f;
-        [Range(1, 45)] public float maximumDegreesPerSecond = 24f;
-        [Range(0, 90)] public float maximumPullAngle = 55f;
+        [Min(3)] public float delayBeforeCue = 5;
+        [Tooltip("Earliest cue time in the background lecture; pauses do not advance this clock.")]
+        [Min(0)] public float minimumLectureSeconds;
+        [Min(0)] public float cueSeconds = 1;
+        [Min(0.1f)] public float pullSeconds = 4;
+        [Min(0)] public float lingerSeconds = 2;
+        [Range(1, 180)] public float maximumDegreesPerSecond = 120;
+        [Range(0, 180)] public float maximumPullAngle = 180;
     }
 
     [DisallowMultipleComponent]
     public sealed class ClassroomExperienceDirector : MonoBehaviour
     {
-        public enum ExperiencePhase { Idle, Waiting, Cue, Pull, Linger, Recovery }
-
+        public enum ExperiencePhase { Idle, Waiting, Cue, Pull, Linger, Recovery, BeforeDialogue, AfterDialogue, Listening }
         [SerializeField] private PrototypeSession session;
         [SerializeField] private PhoneLookController look;
         [SerializeField] private AttentionPullController pull;
         [SerializeField] private DistractionCueGraphic cue;
         [SerializeField] private AudioSource teacherInstruction;
+        [SerializeField, Range(0, 1)] private float lectureVolumeDuringThoughts = 0.45f;
+        [SerializeField, Range(0, 1)] private float lectureVolumeDuringConversation = 0.55f;
+        [SerializeField, Range(0, 1)] private float lectureVolumeDuringStimulus = 0.45f;
+        [SerializeField, Range(0, 1)] private float stimulusVolumeDuringThoughts = 0.35f;
+        [SerializeField] private AudioSource innerVoice;
+        [SerializeField] private GameObject dialoguePanel;
+        [SerializeField] private TMP_Text dialogueText;
+        [SerializeField] private TMP_Text dialogueSpeaker;
         [SerializeField] private GameObject innerThoughtPanel;
         [SerializeField] private TMP_Text innerThoughtText;
         [SerializeField] private InnerThoughtPresentation innerThoughtPresentation;
         [SerializeField] private AttentionDistraction[] distractions;
-        [SerializeField, Min(0)] private float recoverySeconds = 10f;
+        [SerializeField, Min(0)] private float recoverySeconds = 2;
+        private readonly HashSet<AudioSource> activeSounds = new HashSet<AudioSource>();
         private readonly List<AudioSource> pausedSounds = new List<AudioSource>();
-
+        private int dialogueIndex;
+        private int stimulusSubtitleIndex = -1;
+        private bool lectureSuspended, guidanceCancelled, humming, followUpStarted;
+        private float lessonVolume, contentDuration, thoughtDuration;
+        private AudioSource dialogueSource;
+        private AudioSource duckedStimulus;
+        private float stimulusVolume;
         public ExperiencePhase Phase { get; private set; }
         public float PhaseElapsed { get; private set; }
         public int DistractionIndex { get; private set; }
-
-        private AttentionDistraction Current => distractions != null && DistractionIndex < distractions.Length
+        public float LectureElapsed { get; private set; }
+        public int EventCount => distractions != null ? distractions.Length : 0;
+        public string CurrentEventName => Current != null ? Current.name : "";
+        private AttentionDistraction Current => distractions != null && DistractionIndex >= 0 && DistractionIndex < distractions.Length
             ? distractions[DistractionIndex] : null;
+        private ClassroomDialogue[] Lines => Phase == ExperiencePhase.BeforeDialogue ? Current.beforeDialogue : Current.afterDialogue;
+        private float CurrentThoughtSoundVolume => Current != null && Current.overrideThoughtSoundVolume
+            ? Current.thoughtSoundVolume : stimulusVolumeDuringThoughts;
 
         private void OnEnable()
         {
@@ -58,6 +111,7 @@ namespace ClassroomPrototype
                 enabled = false;
                 return;
             }
+            lessonVolume = teacherInstruction != null ? teacherInstruction.volume : 0.7f;
             session.SessionStarted += StartExperience;
             session.SessionPaused += PauseExperience;
             session.SessionResumed += ResumeExperience;
@@ -74,15 +128,14 @@ namespace ClassroomPrototype
                 session.SessionResumed -= ResumeExperience;
                 session.SessionEnded -= StopExperience;
             }
-            if (look != null)
-                look.Recentered -= CancelCurrentDistraction;
+            if (look != null) look.Recentered -= CancelCurrentDistraction;
             StopExperience();
         }
 
         private void Update()
         {
-            if (!session.IsRunning)
-                return;
+            if (!session.IsRunning) return;
+            UpdateLectureClock();
 #if UNITY_EDITOR
             if (Keyboard.current != null && Keyboard.current.tKey.wasPressedThisFrame)
                 TriggerCurrentDistraction();
@@ -91,168 +144,343 @@ namespace ClassroomPrototype
             switch (Phase)
             {
                 case ExperiencePhase.Waiting:
-                    if (Current == null)
-                        Enter(ExperiencePhase.Recovery);
-                    else if (PhaseElapsed >= Current.delayBeforeCue)
-                        TriggerCurrentDistraction();
+                    if (Current == null) Enter(ExperiencePhase.Recovery);
+                    else if (PhaseElapsed >= Mathf.Max(3, Current.delayBeforeCue) && LectureCueReady()) TriggerCurrentDistraction();
+                    break;
+                case ExperiencePhase.BeforeDialogue:
+                case ExperiencePhase.AfterDialogue:
+                    var line = Lines[dialogueIndex];
+                    if (PhaseElapsed >= (line.clip != null ? line.clip.length : Mathf.Max(2, line.text.Length / 12f)) + 0.25f)
+                    {
+                        StopSound(dialogueSource);
+                        dialogueIndex++;
+                        if (dialogueIndex < Lines.Length) PlayDialogueLine();
+                        else
+                        {
+                            bool before = Phase == ExperiencePhase.BeforeDialogue;
+                            HideDialogue();
+                            if (before) { SuspendLecture(false); BeginCue(); }
+                            else FinishDistraction();
+                        }
+                    }
                     break;
                 case ExperiencePhase.Cue:
                     if (PhaseElapsed >= Current.cueSeconds)
                     {
-                        pull.Begin(Current.target, Current.pullSeconds, Current.maximumDegreesPerSecond, Current.maximumPullAngle);
-                        Enter(ExperiencePhase.Pull);
+                        if (guidanceCancelled) BeginContent();
+                        else
+                        {
+                            pull.Begin(Current.target, Current.pullSeconds, Current.maximumDegreesPerSecond,
+                                Current.maximumPullAngle, Current.guideVertically);
+                            Enter(ExperiencePhase.Pull);
+                        }
                     }
                     break;
                 case ExperiencePhase.Pull:
-                    if (!pull.IsPulling)
-                        Enter(ExperiencePhase.Linger);
+                    if (!pull.IsPulling) BeginContent();
+                    break;
+                case ExperiencePhase.Listening:
+                    if (Current.sound == null || !Current.sound.isPlaying) BeginThought();
                     break;
                 case ExperiencePhase.Linger:
-                    if (PhaseElapsed >= Current.lingerSeconds)
-                        FinishDistraction();
+                    UpdateFollowUpGuidance();
+                    if (!humming && Current.hummingClip != null && PhaseElapsed >= thoughtDuration + 0.2f)
+                    {
+                        humming = true;
+                        PlaySound(innerVoice, Current.hummingClip);
+                        innerThoughtPresentation.Show("Humming…", innerVoice, null, Current.hummingClip.length + 0.7f);
+                    }
+                    if (PhaseElapsed >= contentDuration) FinishDistraction();
                     break;
                 case ExperiencePhase.Recovery:
-                    if (PhaseElapsed >= recoverySeconds)
-                        session.EndSession();
+                    if (PhaseElapsed >= recoverySeconds) session.EndSession();
                     break;
+            }
+            UpdateStimulusSubtitles();
+            UpdateAmbientVolumes();
+        }
+
+        private void UpdateAmbientVolumes()
+        {
+            if (distractions == null) return;
+            foreach (var item in distractions)
+            {
+                if (item == null || !item.continuousAmbient || item.sound == null) continue;
+                bool focused = item == Current && !guidanceCancelled &&
+                    Phase != ExperiencePhase.Waiting && Phase != ExperiencePhase.Recovery && Phase != ExperiencePhase.Idle;
+                float targetVolume = focused ? item.focusedVolume : item.ambientVolume;
+                if (focused && Phase == ExperiencePhase.Linger) targetVolume *= CurrentThoughtSoundVolume;
+                float speed = Mathf.Abs(item.focusedVolume - item.ambientVolume) / Mathf.Max(0.05f, item.soundFadeSeconds);
+                item.sound.volume = Mathf.MoveTowards(item.sound.volume, targetVolume, speed * Time.unscaledDeltaTime);
             }
         }
 
         public bool TriggerCurrentDistraction()
         {
-            if (!session.IsRunning || Phase != ExperiencePhase.Waiting || Current == null)
-                return false;
-            if (Current.target == null)
-            {
-                FinishDistraction();
-                return false;
-            }
-            cue.Show(Current.target);
-            if (Current.movingCar != null)
-                Current.movingCar.Play();
-            if (Current.sound != null)
-                Current.sound.Play();
-            ShowInnerThought(Current);
-            Enter(ExperiencePhase.Cue);
+            if (!session.IsRunning || Phase != ExperiencePhase.Waiting || Current == null || !LectureCueReady()) return false;
+            guidanceCancelled = false;
+            if (Current.beforeDialogue != null && Current.beforeDialogue.Length > 0) BeginDialogue(true);
+            else BeginCue();
             return true;
+        }
+
+        private bool LectureCueReady()
+        {
+            return teacherInstruction == null || teacherInstruction.clip == null ||
+                LectureElapsed >= Mathf.Min(Current.minimumLectureSeconds, teacherInstruction.clip.length);
+        }
+
+        private void UpdateLectureClock()
+        {
+            if (teacherInstruction == null || teacherInstruction.clip == null || lectureSuspended ||
+                !activeSounds.Contains(teacherInstruction)) return;
+            // AudioSource.time resets at natural completion. Latch the length so the final cue can fire.
+            LectureElapsed = teacherInstruction.isPlaying
+                ? Mathf.Max(LectureElapsed, teacherInstruction.time)
+                : teacherInstruction.clip.length;
+        }
+
+        private void BeginCue()
+        {
+            HideDialogue();
+            if (!guidanceCancelled && Current.target != null) cue.Show(Current.target);
+            if (Current.movingCar != null) Current.movingCar.Play();
+            if (!Current.continuousAmbient) PlaySound(Current.sound);
+            if (teacherInstruction != null)
+                teacherInstruction.volume = lessonVolume * (Current.waitForStimulusSpeech ? lectureVolumeDuringConversation
+                    : Current.sound != null ? lectureVolumeDuringStimulus : 1);
+            Enter(ExperiencePhase.Cue);
+        }
+
+        private void BeginContent()
+        {
+            pull.Cancel();
+            cue.Hide();
+            if (Current.afterDialogue != null && Current.afterDialogue.Length > 0) BeginDialogue(false);
+            else if (Current.waitForStimulusSpeech && Current.sound != null && Current.sound.isPlaying) Enter(ExperiencePhase.Listening);
+            else BeginThought();
+        }
+
+        private void BeginThought()
+        {
+            HideDialogue();
+            humming = false;
+            followUpStarted = false;
+            thoughtDuration = Current.innerVoice != null ? Current.innerVoice.length : Mathf.Max(2, Current.innerThought.Length / 12f);
+            contentDuration = Mathf.Max(Current.lingerSeconds, thoughtDuration + 1.2f);
+            if (Current.hummingClip != null) contentDuration = thoughtDuration + 0.2f + Current.hummingClip.length + 0.7f;
+            if (Current.sound != null)
+            {
+                if (Current.continuousAmbient)
+                    Current.sound.volume = Mathf.Min(Current.sound.volume, Current.focusedVolume * CurrentThoughtSoundVolume);
+                else
+                {
+                    duckedStimulus = Current.sound;
+                    stimulusVolume = duckedStimulus.volume;
+                    duckedStimulus.volume = stimulusVolume * CurrentThoughtSoundVolume;
+                }
+            }
+            if (Current.innerVoice != null) PlaySound(innerVoice, Current.innerVoice);
+            if (teacherInstruction != null) teacherInstruction.volume = lessonVolume * lectureVolumeDuringThoughts;
+            if (innerThoughtPresentation != null && !string.IsNullOrWhiteSpace(Current.innerThought))
+                innerThoughtPresentation.Show(Current.innerThought, innerVoice, Current.innerThoughtSentenceStarts, thoughtDuration + 1.2f);
+            cue.BottomClearance = 330;
+            Enter(ExperiencePhase.Linger);
+        }
+
+        private void UpdateFollowUpGuidance()
+        {
+            if (guidanceCancelled || Current.followUpTarget == null) return;
+            // Follow the displayed sentence, which already tracks the narration's playback time.
+            if (!followUpStarted && innerThoughtPresentation != null &&
+                innerThoughtPresentation.SentenceIndex >= Current.followUpThoughtSentence)
+            {
+                followUpStarted = true;
+                cue.Show(Current.followUpTarget);
+                pull.Begin(Current.followUpTarget, Current.pullSeconds, Current.maximumDegreesPerSecond,
+                    Current.maximumPullAngle, Current.guideVertically);
+                contentDuration = Mathf.Max(contentDuration, PhaseElapsed + Current.pullSeconds + 0.5f);
+            }
+            if (followUpStarted && !pull.IsPulling) cue.Hide();
+        }
+
+        private void BeginDialogue(bool before)
+        {
+            SuspendLecture(true);
+            dialogueIndex = 0;
+            Enter(before ? ExperiencePhase.BeforeDialogue : ExperiencePhase.AfterDialogue);
+            PlayDialogueLine();
+        }
+
+        private void PlayDialogueLine()
+        {
+            var line = Lines[dialogueIndex];
+            dialogueSource = line.source;
+            PlaySound(line.source, line.clip);
+            ShowDialogue(line.speaker, line.text);
+            PhaseElapsed = 0;
+        }
+
+        private void ShowDialogue(string speaker, string text)
+        {
+            if (dialogueSpeaker != null) dialogueSpeaker.text = speaker.ToUpperInvariant();
+            if (dialogueText != null) dialogueText.text = dialogueSpeaker != null ? text : speaker.ToUpperInvariant() + "\n" + text;
+            if (dialoguePanel != null) dialoguePanel.SetActive(true);
+        }
+
+        private void UpdateStimulusSubtitles()
+        {
+            if (Current == null || Current.sound == null || Current.stimulusSubtitles == null ||
+                (Phase != ExperiencePhase.Cue && Phase != ExperiencePhase.Pull && Phase != ExperiencePhase.Listening)) return;
+            int index = -1;
+            if (Current.sound.isPlaying)
+                for (int i = 0; i < Current.stimulusSubtitles.Length; i++)
+                {
+                    var line = Current.stimulusSubtitles[i];
+                    if (Current.sound.time >= line.startSeconds && Current.sound.time < line.endSeconds)
+                    { index = i; break; }
+                }
+            if (index == stimulusSubtitleIndex) return;
+            if (index < 0) HideDialogue();
+            else ShowDialogue(Current.stimulusSubtitles[index].speaker, Current.stimulusSubtitles[index].text);
+            stimulusSubtitleIndex = index;
+        }
+
+        private void HideDialogue()
+        {
+            if (dialoguePanel != null) dialoguePanel.SetActive(false);
+            if (dialogueText != null) dialogueText.text = "";
+            if (dialogueSpeaker != null) dialogueSpeaker.text = "";
+            stimulusSubtitleIndex = -1;
+            dialogueSource = null;
+        }
+
+        private void SuspendLecture(bool suspend)
+        {
+            if (teacherInstruction == null || lectureSuspended == suspend) return;
+            lectureSuspended = suspend;
+            if (suspend) { teacherInstruction.Pause(); activeSounds.Remove(teacherInstruction); }
+            else { teacherInstruction.UnPause(); activeSounds.Add(teacherInstruction); }
         }
 
         private void StartExperience()
         {
             StopExperience();
             DistractionIndex = 0;
-            if (teacherInstruction != null)
-                teacherInstruction.Play();
+            PlaySound(teacherInstruction);
+            if (distractions != null)
+                foreach (var item in distractions)
+                    if (item != null && item.continuousAmbient && item.sound != null)
+                    {
+                        item.sound.loop = true;
+                        item.sound.volume = item.ambientVolume;
+                        PlaySound(item.sound);
+                    }
             Enter(ExperiencePhase.Waiting);
         }
 
         private void PauseExperience()
         {
             pausedSounds.Clear();
-            PauseSound(teacherInstruction);
-            if (distractions != null)
-                foreach (AttentionDistraction distraction in distractions)
-                {
-                    if (distraction == null)
-                        continue;
-                    PauseSound(distraction.sound);
-                    if (distraction.movingCar != null)
-                        distraction.movingCar.Pause();
-                }
+            // Track logical playback: the OS may already have suspended all audio.
+            foreach (var source in activeSounds)
+                if (source != null && source.isActiveAndEnabled) { source.Pause(); pausedSounds.Add(source); }
+            if (Current != null && Current.movingCar != null) Current.movingCar.Pause();
             cue.SetPaused(true);
         }
 
         private void ResumeExperience()
         {
-            foreach (AudioSource source in pausedSounds)
-                if (source != null && source.isActiveAndEnabled)
-                    source.UnPause();
+            foreach (var source in pausedSounds)
+                if (source != null && source.isActiveAndEnabled) source.UnPause();
             pausedSounds.Clear();
-            if (distractions != null)
-                foreach (AttentionDistraction distraction in distractions)
-                    if (distraction != null && distraction.movingCar != null)
-                        distraction.movingCar.Resume();
+            if (Current != null && Current.movingCar != null) Current.movingCar.Resume();
             cue.SetPaused(false);
         }
 
         private void StopExperience()
         {
+            RestoreStimulusVolume();
+            foreach (var source in activeSounds) if (source != null) source.Stop();
+            activeSounds.Clear();
             pausedSounds.Clear();
-            if (teacherInstruction != null)
-                teacherInstruction.Stop();
+            if (teacherInstruction != null) { teacherInstruction.Stop(); teacherInstruction.volume = lessonVolume; }
+            if (innerVoice != null) innerVoice.Stop();
             if (distractions != null)
-                foreach (AttentionDistraction distraction in distractions)
-                {
-                    if (distraction == null)
-                        continue;
-                    if (distraction.sound != null)
-                        distraction.sound.Stop();
-                    if (distraction.movingCar != null)
-                        distraction.movingCar.Stop();
-                }
-            if (pull != null)
-                pull.Cancel();
-            if (cue != null)
-                cue.Hide();
-            ShowInnerThought(null);
+                foreach (var item in distractions)
+                    if (item != null)
+                    {
+                        if (item.sound != null)
+                        {
+                            item.sound.Stop();
+                            if (item.continuousAmbient) item.sound.volume = item.ambientVolume;
+                        }
+                        if (item.movingCar != null) item.movingCar.Stop();
+                    }
+            lectureSuspended = guidanceCancelled = humming = followUpStarted = false;
+            LectureElapsed = 0;
+            if (pull != null) pull.Cancel();
+            if (cue != null) cue.Hide();
+            HideThought();
+            HideDialogue();
             Enter(ExperiencePhase.Idle);
         }
 
         private void CancelCurrentDistraction()
         {
-            if (Phase == ExperiencePhase.Cue || Phase == ExperiencePhase.Pull || Phase == ExperiencePhase.Linger)
-                FinishDistraction();
+            // Facing the teacher cancels guidance, not the story or its dialogue.
+            guidanceCancelled = true;
+            pull.Cancel();
+            cue.Hide();
+            if (Phase == ExperiencePhase.Pull) BeginContent();
         }
 
         private void FinishDistraction()
         {
+            RestoreStimulusVolume();
             pull.Cancel();
             cue.Hide();
-            ShowInnerThought(null);
-            if (Current != null && Current.sound != null)
-                Current.sound.Stop();
-            if (Current != null && Current.movingCar != null)
-                Current.movingCar.Stop();
+            HideThought();
+            HideDialogue();
+            StopSound(innerVoice);
+            if (!Current.continuousAmbient) StopSound(Current.sound);
+            if (Current.movingCar != null) Current.movingCar.Stop();
+            if (teacherInstruction != null) teacherInstruction.volume = lessonVolume;
             DistractionIndex++;
+            if (Current != null) SuspendLecture(false);
+            else StopSound(teacherInstruction);
             Enter(Current == null ? ExperiencePhase.Recovery : ExperiencePhase.Waiting);
         }
 
-        private void Enter(ExperiencePhase phase)
+        private void HideThought()
         {
-            Phase = phase;
-            PhaseElapsed = 0;
+            if (innerThoughtPresentation != null) innerThoughtPresentation.Hide();
+            else if (innerThoughtPanel != null) innerThoughtPanel.SetActive(false);
+            if (cue != null) cue.BottomClearance = 120;
         }
 
-        private void PauseSound(AudioSource source)
+        private void RestoreStimulusVolume()
         {
-            if (source == null || !source.isActiveAndEnabled || pausedSounds.Contains(source))
-                return;
-            // Pause active sources even if the OS has already suspended the audio device.
-            source.Pause();
-            pausedSounds.Add(source);
+            if (duckedStimulus != null) duckedStimulus.volume = stimulusVolume;
+            duckedStimulus = null;
         }
 
-        private void ShowInnerThought(AttentionDistraction distraction)
+        private void PlaySound(AudioSource source, AudioClip clip = null)
         {
-            string thought = distraction != null ? distraction.innerThought : null;
-            bool visible = !string.IsNullOrWhiteSpace(thought) && innerThoughtPanel != null && innerThoughtText != null;
-            if (innerThoughtPresentation != null)
-            {
-                if (visible)
-                    innerThoughtPresentation.Show(thought, distraction.sound, distraction.innerThoughtSentenceStarts,
-                        distraction.cueSeconds + distraction.pullSeconds + distraction.lingerSeconds);
-                else
-                    innerThoughtPresentation.Hide();
-            }
-            else
-            {
-                if (innerThoughtText != null)
-                    innerThoughtText.text = thought ?? string.Empty;
-                if (innerThoughtPanel != null)
-                    innerThoughtPanel.SetActive(visible);
-            }
-            if (cue != null)
-                cue.BottomClearance = visible ? (innerThoughtPresentation != null ? 330f : 290f) : 120f;
+            if (source == null) return;
+            if (clip != null) source.clip = clip;
+            if (source.clip == null) return;
+            source.Play();
+            activeSounds.Add(source);
         }
+
+        private void StopSound(AudioSource source)
+        {
+            if (source == null) return;
+            source.Stop();
+            activeSounds.Remove(source);
+        }
+
+        private void Enter(ExperiencePhase phase) { Phase = phase; PhaseElapsed = 0; }
     }
 }

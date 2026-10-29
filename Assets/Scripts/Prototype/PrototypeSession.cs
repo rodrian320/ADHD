@@ -22,6 +22,7 @@ namespace ClassroomPrototype
         [SerializeField] private ClassroomOpeningSequence opening;
         [SerializeField] private CanvasGroup sessionPanelGroup;
         [SerializeField] private CanvasGroup arrivalHint;
+        [SerializeField] private string introductionTitle = "Classroom Experience - Context";
         [SerializeField, TextArea(5, 10)] private string introductionText = IntroductionText;
 
         private bool paused;
@@ -178,15 +179,15 @@ namespace ClassroomPrototype
             if (opening != null)
                 opening.PrepareIntroduction();
             look.SetLookingEnabled(false);
-            ShowPanel("Before the lesson", introductionText, "Begin", false);
+            ShowPanel(introductionTitle, introductionText, "Begin", false);
             HideArrivalHint();
         }
 
-        private const string IntroductionText = "Your teacher says:\n\"Please listen carefully. I will explain the activity to you.\"\n\nYou will take a student's seat in the classroom.\nYour goal is to pay attention to the teacher.\nHold the phone sideways to look around.\nYou can pause or stop at any time.";
+        private const string IntroductionText = "You're a student in a classroom setting, and your teacher says \"get ready to listen carefully.\" Your goal is to pay attention to the teacher.\n\nHold the phone sideways and rotate physically to look around.\nYou can pause or stop at any time.";
 
         private void ShowOpeningCard()
         {
-            ShowPanel("Before the lesson", introductionText, "Pause", true);
+            ShowPanel(introductionTitle, introductionText, "Pause", true);
         }
 
         private void RevealStudentView(bool resetView)

@@ -1,0 +1,26 @@
+[
+  {
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\Emily Carr University of Art + Design 11.m4a",
+    "asset": "InnerHumming",
+    "seconds": 7.338684807256236,
+    "beforeLUFS": "-28.34",
+    "afterLUFS": "-18.27",
+    "peakDB": "-6.00"
+  },
+  {
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\SNEEZE - Sound Effect.mp3",
+    "asset": "Sneeze",
+    "seconds": 2.5541950113378684,
+    "beforeLUFS": "-12.66",
+    "afterLUFS": "-20.03",
+    "peakDB": "-7.08"
+  },
+  {
+    "source": "E:\\a_CDM\\520 Project1\\homework\\Audio\\cardriveby.mp3",
+    "asset": "CarMusic",
+    "seconds": 10.24,
+    "beforeLUFS": "-24.76",
+    "afterLUFS": "-18.57",
+    "peakDB": "-6.00"
+  }
+]

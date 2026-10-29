@@ -11,6 +11,7 @@ namespace ClassroomPrototype
         [SerializeField] private AudioSource teacherGreeting;
         [SerializeField] private CanvasGroup curtain;
         [SerializeField] private PhoneLookController look;
+        [SerializeField] private bool directFadeToLesson = true;
         [SerializeField, Min(0.05f)] private float coverSeconds = 0.35f;
         [SerializeField, Min(0.05f)] private float revealSeconds = 0.8f;
         [SerializeField, Min(0)] private float blackHoldSeconds = 0.3f;
@@ -43,14 +44,14 @@ namespace ClassroomPrototype
             covered = onCovered;
             completed = onCompleted;
             IsPlaying = true;
-            Phase = OpeningPhase.Greeting;
+            Phase = directFadeToLesson ? OpeningPhase.Cover : OpeningPhase.Greeting;
             if (look != null)
             {
                 look.Recenter();
                 ownsView = true;
             }
             SetOpacity(1);
-            if (teacherGreeting != null)
+            if (!directFadeToLesson && teacherGreeting != null)
                 teacherGreeting.Play();
         }
 
@@ -100,8 +101,24 @@ namespace ClassroomPrototype
                         Enter(OpeningPhase.Cover);
                     break;
                 case OpeningPhase.Cover:
+                    if (directFadeToLesson) SetOpacity(CardOpacity);
                     if (elapsed >= coverSeconds)
-                        Enter(OpeningPhase.BlackHold);
+                    {
+                        if (directFadeToLesson)
+                        {
+                            SetOpacity(0);
+                            ViewRevealed = true;
+                            ownsView = false;
+                            IsPlaying = false;
+                            Phase = OpeningPhase.Idle;
+                            Action revealCallback = covered;
+                            Action startCallback = completed;
+                            covered = completed = null;
+                            revealCallback?.Invoke();
+                            startCallback?.Invoke();
+                        }
+                        else Enter(OpeningPhase.BlackHold);
+                    }
                     break;
                 case OpeningPhase.BlackHold:
                     if (elapsed >= blackHoldSeconds)

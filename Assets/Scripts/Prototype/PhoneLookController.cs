@@ -31,6 +31,7 @@ namespace ClassroomPrototype
         private float referencePitch;
         private float viewYaw;
         private float viewPitch;
+        private float guidedPitch;
 
         public bool UsingMotion => sensor != null && sensor.added && sensor.enabled && hasSample;
         public bool LookingEnabled => lookingEnabled;
@@ -73,11 +74,19 @@ namespace ClassroomPrototype
         {
             calibrateNextSample = true;
             preserveViewOnCalibration = false;
-            viewYaw = viewPitch = 0f;
+            viewYaw = viewPitch = guidedPitch = 0f;
             transform.localRotation = Quaternion.identity;
             if (attentionOffset != null)
                 attentionOffset.localRotation = Quaternion.identity;
             Recentered?.Invoke();
+        }
+
+        public void AddGuidedPitch(float degrees)
+        {
+            float current = Mathf.DeltaAngle(0, transform.localEulerAngles.x);
+            float next = Mathf.Clamp(current + degrees, -pitchLimit, pitchLimit);
+            guidedPitch = Mathf.Clamp(guidedPitch + next - current, -pitchLimit, pitchLimit);
+            transform.localRotation = Quaternion.Euler(next, transform.localEulerAngles.y, 0);
         }
 
         private void LateUpdate()
@@ -106,7 +115,7 @@ namespace ClassroomPrototype
             }
 
             // Keep the horizon level; the parent is reserved for attention pulls.
-            Quaternion target = Quaternion.Euler(viewPitch, viewYaw, 0f);
+            Quaternion target = Quaternion.Euler(Mathf.Clamp(viewPitch + guidedPitch, -pitchLimit, pitchLimit), viewYaw, 0f);
             float blend = 1f - Mathf.Exp(-responsiveness * Time.unscaledDeltaTime);
             transform.localRotation = Quaternion.Slerp(transform.localRotation, target, blend);
         }

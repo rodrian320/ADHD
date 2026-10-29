@@ -1,0 +1,18 @@
+[
+  {"id":"Thought01", "voice":"Zira", "text":"I forgot that was happening, I should maybe sign up for that!"},
+  {"id":"Thought02", "voice":"Zira", "text":"This pen is out of ink! maybe I should look for a different one inside my bag"},
+  {"id":"Thought03", "voice":"Zira", "text":"Oh shoot, I should respond to my mom i forgot about that early!"},
+  {"id":"Thought04", "voice":"Zira", "text":"I got distracted but i need to pay attention, I feel kinda lost!"},
+  {"id":"Thought05", "voice":"Zira", "text":"How does he have everything clear? I feel like i didn’t understand the first thing!"},
+  {"id":"Thought06", "voice":"Zira", "text":"Oh! Must be the weather, I think I should go get my flu shot soon."},
+  {"id":"Thought07", "voice":"Zira", "text":"I need to get back on track, I’m feeling very lost on the lesson"},
+  {"id":"Thought08", "voice":"Zira", "text":"Clock seems to go super slow, I feel like class taking a lot of time"},
+  {"id":"Thought09", "voice":"Zira", "text":"So loud! But I really like this song!"},
+  {"id":"TeacherQuestion", "voice":"David", "text":"Does anyone have any questions so far?"},
+  {"id":"StudentAnswer", "voice":"David", "text":"No, everything’s clear."},
+  {"id":"TeacherEnding", "voice":"David", "text":"Ok guys, I hope you guys got all of this! Now is time to start your test!"},
+  {"id":"ChatA", "voice":"David", "text":"Are you signing up for the game this Friday?"},
+  {"id":"ChatB", "voice":"Zira", "text":"Yeah! There are still places. You should join us!"},
+  {"id":"HumSeed", "voice":"Zira", "text":"Hmm."},
+  {"id":"Lesson", "voice":"David", "text":"Today we are learning how to compare fractions. A fraction shows part of a whole. The bottom number tells us how many equal parts the whole has. The top number tells us how many of those parts we are considering. Imagine a rectangle divided into four equal pieces. If we shade one piece, we have shaded one fourth. If we shade three pieces, we have shaded three fourths. When the bottom numbers are the same, compare the top numbers. Three fourths is greater than one fourth. Now imagine two identical rectangles. Divide one into two equal pieces and the other into four equal pieces. One half covers the same area as two fourths. We call these equivalent fractions. They look different, but they represent the same amount. To make an equivalent fraction, multiply the top and bottom by the same number. One half becomes two fourths when both numbers are multiplied by two. Multiplying both numbers by three gives three sixths. The value has stayed the same. A number line can also help us. Put zero at the left and one at the right. Divide the space into equal intervals. Mark one half in the middle. Two fourths and three sixths go at that same point. A fraction farther to the right is larger. To compare fractions with different bottom numbers, rewrite them with a common bottom number. For one half and one third, use sixths. One half is three sixths, and one third is two sixths. Three sixths is larger than two sixths. Therefore, one half is larger than one third. Remember to work with equal sized wholes. A half of a small rectangle can be smaller than a third of a much bigger rectangle. In our examples, the whole stays the same size. When you write your answer, show the equivalent fractions you used. Then explain which is larger. Take a moment to picture the fraction on a number line. Check that your answer makes sense. These are the steps we will use in the next activity."}
+]

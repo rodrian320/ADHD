@@ -1,0 +1,62 @@
+[
+  {
+    "number": 1,
+    "source": "Emily Carr University of Art + Design.m4a",
+    "asset": "Teacher01.wav",
+    "seconds": 21.098684807256237
+  },
+  {
+    "number": 2,
+    "source": "Emily Carr University of Art + Design 2.m4a",
+    "asset": "Teacher02.wav",
+    "seconds": 23.850680272108843
+  },
+  {
+    "number": 3,
+    "source": "Emily Carr University of Art + Design 3.m4a",
+    "asset": "Teacher03.wav",
+    "seconds": 31.168004535147393
+  },
+  {
+    "number": 4,
+    "source": "Emily Carr University of Art + Design 4.m4a",
+    "asset": "Teacher04.wav",
+    "seconds": 31.658684807256236
+  },
+  {
+    "number": 5,
+    "source": "Emily Carr University of Art + Design 5.m4a",
+    "asset": "Teacher05.wav",
+    "seconds": 3.392018140589569
+  },
+  {
+    "number": 6,
+    "source": "Emily Carr University of Art + Design 6.m4a",
+    "asset": "Teacher06.wav",
+    "seconds": 14.655986394557823
+  },
+  {
+    "number": 7,
+    "source": "Emily Carr University of Art + Design 7.m4a",
+    "asset": "Teacher07.wav",
+    "seconds": 16.618684807256237
+  },
+  {
+    "number": 8,
+    "source": "Emily Carr University of Art + Design 8.m4a",
+    "asset": "Teacher08.wav",
+    "seconds": 16.021337868480725
+  },
+  {
+    "number": 9,
+    "source": "Emily Carr University of Art + Design 9.m4a",
+    "asset": "Teacher09.wav",
+    "seconds": 29.290680272108844
+  },
+  {
+    "number": 10,
+    "source": "Emily Carr University of Art + Design 10.m4a",
+    "asset": "Teacher10.wav",
+    "seconds": 23.253333333333334
+  }
+]

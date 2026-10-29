@@ -1,0 +1,130 @@
+[
+  {
+    "asset": "Thought01",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\ThoughtSource02.wav",
+    "seconds": 4.906666666666666,
+    "beforeLUFS": "-30.13",
+    "afterLUFS": "-17.90",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Thought02",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\ThoughtSource03.wav",
+    "seconds": 5.3546712018140585,
+    "beforeLUFS": "-30.19",
+    "afterLUFS": "-18.28",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Thought03",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\ThoughtSource04.wav",
+    "seconds": 4.864013605442177,
+    "beforeLUFS": "-27.67",
+    "afterLUFS": "-18.02",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Thought04",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\ThoughtSource05.wav",
+    "seconds": 5.3120181405895694,
+    "beforeLUFS": "-26.25",
+    "afterLUFS": "-18.15",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Thought05",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\ThoughtSource06.wav",
+    "seconds": 5.034671201814059,
+    "beforeLUFS": "-28.60",
+    "afterLUFS": "-17.84",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Thought06",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\ThoughtSource07.wav",
+    "seconds": 5.39734693877551,
+    "beforeLUFS": "-29.30",
+    "afterLUFS": "-18.53",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Thought07",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\ThoughtSource08.wav",
+    "seconds": 5.824013605442177,
+    "beforeLUFS": "-25.49",
+    "afterLUFS": "-18.41",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Thought08",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\ThoughtSource09.wav",
+    "seconds": 7.338684807256236,
+    "beforeLUFS": "-28.22",
+    "afterLUFS": "-18.18",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Thought09",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\ThoughtSource10.wav",
+    "seconds": 4.928004535147393,
+    "beforeLUFS": "-25.11",
+    "afterLUFS": "-18.04",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Student1",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\Student1.wav",
+    "seconds": 3.2426530612244897,
+    "beforeLUFS": "-26.60",
+    "afterLUFS": "-18.48",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Student2",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\Student2.wav",
+    "seconds": 4.138684807256236,
+    "beforeLUFS": "-27.39",
+    "afterLUFS": "-19.27",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "Student3",
+    "source": "E:\\Unity Projects\\ADHD\\Tools\\PrototypeAudio\\RecordedVoices\\raw\\Student3.wav",
+    "seconds": 3.4133333333333336,
+    "beforeLUFS": "-24.74",
+    "afterLUFS": "-18.36",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "TeacherLecture",
+    "source": "E:\\Unity Projects\\ADHD\\Assets\\Audio\\TeacherRecordings\\TeacherLecture.wav",
+    "seconds": 202.36274376417234,
+    "beforeLUFS": "-24.78",
+    "afterLUFS": "-18.63",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "TeacherQuestion",
+    "source": "E:\\Unity Projects\\ADHD\\Assets\\Audio\\TeacherRecordings\\Teacher05.wav",
+    "seconds": 3.392018140589569,
+    "beforeLUFS": "-24.55",
+    "afterLUFS": "-18.04",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "TeacherEnding",
+    "source": "E:\\Unity Projects\\ADHD\\Assets\\Audio\\TeacherRecordings\\TeacherEnding.wav",
+    "seconds": 5.253333333333333,
+    "beforeLUFS": "-22.86",
+    "afterLUFS": "-18.70",
+    "afterPeakDB": "-5.00"
+  },
+  {
+    "asset": "InnerHumming",
+    "source": "E:\\Unity Projects\\ADHD\\Assets\\Audio\\Sequence8\\InnerHumming.wav",
+    "seconds": 2.94,
+    "beforeLUFS": "-9.70",
+    "afterLUFS": "-18.00",
+    "afterPeakDB": "-11.15"
+  }
+]

@@ -1,4 +1,118 @@
-# 手机教室原型：阶段 7 — 从课桌前进入学生视角
+# 手机教室原型：阶段 13 — 真人哼唱、汽车音乐与喷嚏
+
+**当前工程与最新 APK 均为阶段 13。** 安装包：`Builds/Android/ClassroomPrototype-Step13.apk`（39,102,430 字节，约 39.1 MB，versionCode 13，ARM64，Android 7.1 及以上），包含阶段 11–13 的真人录音、静音开场、新音效及最新汽车音乐音量调整。构建成功（0 errors），APK 签名校验通过，包名及签名与 Step10 相同，可覆盖安装。此包尚未进行 Android 真机验证，旧包保留。
+
+APK SHA-256：`BA5D9751B01540649F6FC5926C3E45C8B38EAFC89D51DC85AF62EE8487D2C645`。构建日志：`Logs/Step13-Android-Build.log`。
+
+在 Unity 中预览：打开 `Assets/Scenes/ClassroomPrototype.unity`，点击 **Play → Begin**。下面的“当前流程”和“当前编辑方法”适用于新版本；后半部分阶段 1–7 记录保留作历史对照。
+
+## 当前流程
+
+阶段 13 的三个新素材在 `Assets/Audio/SuppliedEffects`：`Emily Carr University of Art + Design 11.m4a` → `InnerHumming.wav`（7.339 秒），接在车辆事件的内心台词后；`cardriveby.mp3` → `CarMusic.wav`（10.240 秒），替换经过车辆的音乐，车辆经过时间也改为 10.240 秒；`SNEEZE - Sound Effect.mp3` → `Sneeze.wav`（2.554 秒），替换右后方学生喷嚏。全部保留完整长度、不循环；哼唱期间继续显示 Humming…。原始文件不修改，音量处理后的副本沿用本轮混音设置。可运行 `Tools/PrototypeAudio/PrepareSuppliedEffects.py` 重新转换，再用 Unity CLI 执行 `InstallSuppliedEffects.Run` 绑定场景。
+
+阶段 12–13 编辑器联合验证已通过：九段独白完整播放、18 处分句、三位同学新字幕、聊天暂停续播、笔到背包转向、真人哼唱和两种新音效的完整播放、自然结束与重试；混音采样峰值约 0.770，未发现削波，控制台无运行错误。验证时只跳过等待段，场景原有时间表未改变。记录为 `Builds/Android/ParticipantRecordings-Verification.txt`，截图在 `Builds/Android/Previews/Participant-*.png`。手机上的听感仍需实际试听，本次未生成 APK。
+
+开场说明页无语音。点击 Begin 后，说明页和遮罩一起在 0.35 秒内淡出，直接开始讲课与十段流程，不再等待问候、黑屏或抬头动画。最后播放真人老师“Please get your materials ready, and let's begin.”的结尾，停留 2 秒后显示结束页，不实际答题。
+
+当前播放的真人录音副本统一位于 `Assets/Audio/RecordedVoices`，原始老师转换文件保留在 `Assets/Audio/TeacherRecordings`。老师无编号文件视为第 1 段，讲课按 **1 → 2 → 3 → 4 → 6 → 7 → 8 → 9 → 10** 顺序拼接成 `TeacherLecture.wav`（202.36 秒）。第 5 段单独放在第 4 段讲课结束后的师生问答中，仍使用原字幕“Does anyone have any questions so far?”；同学回答后从第 6 段继续。第 10 段的前 18 秒在讲课中播放，后 5.25 秒拆为 `TeacherEnding.wav`，由最后回看老师的事件播放一次。所有原始 M4A 文件均未修改。
+
+阶段 12：三位同学和九段内心独白已替换为本次真人录音，字幕以新录音为准。`Student 1`、`Student 2` 拼接为聊天（中间间隔 0.3 秒，总长 7.681 秒）；`Student 3` 用于问答中的“Ah, no. Everything's clear!”。`Emily_Carr_University_of_Art_+_Design_2` 文件夹的 2–10 号文件依次对应下表九段独白，处理后命名为 `Thought01`–`Thought09`。哼唱、汽车音乐和喷嚏现使用阶段 13 新提供的素材。
+
+人声工作副本已统一响度，目标约 -18 LUFS，处理后的峰值限制为 -5 dBTP，为混音留出余量；原始老师讲课约 -24.8 LUFS，处理后约 -18.6 LUFS。老师 AudioSource 音量由 0.66 提到 0.92，并减轻座位处的距离衰减；内心音源为 0.9，同学为 0.92，老师问答/结尾为 0.95。内心独白期间保留老师基础音量的 45%，同学聊天期间保留 55%，结束后恢复。手机/喷嚏/车内音乐音量分别为 0.8/0.9/0.8；时钟日常仍为 0.01，聚焦提高到 0.9。
+
+调整入口：`Experience > ClassroomExperienceDirector > Teacher Instruction` 指向老师 AudioSource；其 `Volume` 是基础讲课音量。`Lecture Volume During Thoughts`、`Lecture Volume During Conversation` 是对应期间的乘数。内心音量在 `Experience/SequenceInnerVoice > AudioSource > Volume`。处理脚本 `Tools/PrototypeAudio/PrepareParticipantAudio.py` 只生成副本、不改原录音；场景安装脚本为 `InstallParticipantRecordings.cs`，映射、最新文本和分句时间在 `RecordedVoices/mapping.json`，响度报告在同目录 `levels-after.json`。若重新运行旧的老师安装脚本，之后应再运行本次安装脚本，以恢复响度处理后的引用。
+
+混音余量：外部干扰出现时，老师暂时保留 45% 基础音量（`Lecture Volume During Stimulus`）；内心独白开始后，仍在播放的干扰音效降至其事件音量的 35%（`Stimulus Volume During Thoughts`），结束或停止时恢复。时钟独白期间由 0.9 降至约 0.315，仍明显高于日常 0.01。新哼唱/车声/喷嚏分别处理到约 -18/-22/-20 LUFS，峰值限制 -6 dBTP，避免和老师声音叠加时触及输出上限。
+
+汽车音乐单独修正：原先叠加了较低录音响度、距离衰减及 35% 的独白降音，导致不明显。现在 `CarMusic > AudioSource` 的 Volume 为 1、Min Distance 为 10、Max Distance 为 28；保留 3D 方向和车辆移动。Element 8 的 `Override Thought Sound Volume` 开启，`Thought Sound Volume = 0.85`，所以内心独白与哼唱期间音乐保留 85% 基础音量，事件结束后恢复。其他事件仍使用原有 35% 设置，其他人声音量不变。`Tools/PrototypeAudio/RefineCarMusic.cs` 可重新应用这项修正。
+
+汽车音乐第二次试听调整：单独将 CarMusic 的响度目标从 -22 提到 -18 LUFS，实测由 -22.01 提到 -18.57 LUFS（提高约 3.44 dB），仍限制峰值为 -6 dBTP。其他音频文件与场景混音参数不变。只重建车声可运行 `python Tools/PrototypeAudio/PrepareSuppliedEffects.py CarMusic`。
+
+汽车音量专项检查通过：10.24 秒音乐和 7.339 秒哼唱均完整播放，暂停续播、85% 独白期间音量与结束后音量恢复正常；第二次提高响度后，该事件实测混音峰值约 0.573，未发现削波。记录在 `Builds/Android/CarMusic-Verification.json`。用户试听确认后，已将此修正打入 Step13 APK。
+
+事件新增 `Minimum Lecture Seconds`：以实际讲课播放位置设置最早触发时间，暂停和问答不会让讲课计时跳过内容；同时保留 `Delay Before Cue`，每段结束后仍需等待原有的 5–8 秒（运行时下限 3 秒）。当前最早触发位置依次为 8、26.60、50.95、83.12、107.78、122.43、139.05、155.07、175.07、202.36 秒。讲课期间内心独白仍降低老师音量。最终事件会等讲课完整播完，再转向老师并播放结尾。
+
+重复导入的方法：运行工程根目录的 `Tools/PrototypeAudio/ImportTeacherRecordings.py`（依赖 imageio-ffmpeg），再通过 Unity CLI 执行同目录 `InstallTeacherRecordings.cs` 的 `InstallTeacherRecordings.Run`。该安装脚本配置录音引用、事件时间和静音开场，会覆盖这些字段。拼接时间表在 `teacher-lecture-timeline.json`；本地机器转写参考在 `teacher-transcription.json`，仅用于核对内容，不作为精确字幕时间轴。
+
+阶段 11 编辑器验证已通过：全程约 220 秒（含测试的短暂停顿及重试），10 个事件全部完成；检查了静音开场与淡出、淡出中暂停/结束、讲课暂停续播、问答中的暂停续播、完整讲课后才播放真人结尾、自然结束与重新开始。记录在 `Builds/Android/TeacherRecordings-Verification.txt`，预览截图在 `Builds/Android/Previews/TeacherRecordings-*.png`。本次尚未打包 APK 或验证 Android 真机。
+
+阶段 10：教室向后加深 2 米，现有四排、每排三张学生桌。玩家位于教室中部，从前往后第二排中间，前方一排、后方两排均有同学；聊天的两人在左后方和正后方，喷嚏来自右后方，回答老师的同学仍在右前方。玩家课桌保留 `Desk_0_1` 名称以保留笔的引用；手机、背包和背包目标随座位同步移动。菜单 `Prototype > 10 Middle seat and faster turns` 可重新应用此布局与转向默认值。
+
+同学外观：11 位同学使用赭黄、青绿、紫色、砖红、深蓝、鼠尾草绿和米色七种衣服配色；其中 5 位女同学使用短波波头、马尾或丸子头占位造型，分布在前排、玩家旁边和后排（包括聊天的 Student 2）。发型挂在 `PlaceholderVisual/UpperBodyPivot/HeadPivot/HairStyle` 下，会跟随头部动画。衣服材质为 `Art/Prototype/Materials/Student*.mat`，材质共享，同色角色会一起变化；若只改一个人可复制材质后赋给其 Torso 和两侧 Arm。菜单 `Prototype > Style classmates` 可应用这套外观。Step10 APK 已包含这些外观修改。
+
+短发修正：`FrontLeftStudent` 和 `BackStudent1` 的波波头已改为连续网格 `Art/Prototype/BobHair.asset`，挂在 `HairStyle/BobShell`；旧 Hair 顶盖及 Back/Left/Right 分块已隐藏，避免头顶与后脑之间露出肤色缝隙。可用 `Prototype > Refine bob hairstyles` 重新应用。已检查正面、背面和侧面近景。
+
+编辑器验证：依次检查了十个事件目标及笔→背包的转向，转向用时约 0.7–1.9 秒，静止目标对准误差均小于 1°；后排转向超过 120°，暂停/回看老师正常。已预览前方、后排、桌面和车辆事件。记录：`Builds/Android/Step10-LayoutVerification.txt`；截图：`Builds/Android/Previews/Step10-*.png`。已打包 Step10 APK，尚未进行本次 Android 真机验证。
+
+| 顺序 / Inspector 下标 | 动作及对白 | MY THOUGHTS 文字和语音 |
+|---|---|---|
+| 1 / 0 | 后排两位同学聊即将举行的游戏活动 | I forgot that it was happening. I should maybe sign up for that! |
+| 2 / 1 | 先看桌上的笔，录音 2.16 秒处第二句独白时转向背包 | My pen is out of ink. Maybe I should look for a different one inside my bag. |
+| 3 / 2 | 桌面手机振动 | Oh shoot, I should respond to my mom. I forgot about it this morning. |
+| 4 / 3 | 回到老师 | Ah, I got distracted and I need to pay attention, but I feel kinda lost. |
+| 5 / 4 | 老师先提问，Student 3 回答，再拉向回答的学生 | How is everything clear to them? I don't understand what's going on. |
+| 6 / 5 | 右后方学生打喷嚏 | Oh, it must be the weather. I think I should get my flu shot soon. |
+| 7 / 6 | 回到老师 | I need to get back on track, but I'm feeling very lost on today's lesson. |
+| 8 / 7 | 看向滴答作响的时钟 | The clock seems to be going super slow. I feel like the class is taking a lot of time. |
+| 9 / 8 | 窗外车辆播放音乐驶过 | The music is so loud, but I really like this song! 随后约 7.34 秒真人内心哼唱，卡片显示斜体 Humming... |
+| 10 / 9 | 回到老师，宣布准备材料并开始 | 无内心独白；真人老师声音＋独立 TEACHER 对白字幕 |
+
+第 5 段顺序为 **TeacherQuestion → StudentAnswer → 圆圈提示 → 视线引导 → Thought05**。老师问答和最终宣布期间暂停持续讲课，避免两段老师声音重叠。其他分心期间继续讲课，内心声音出现时降低讲课音量。第 1 段等待同学对话播放完，再播放内心独白。
+
+段间间隔从上一段完全结束后计时：第一个事件前等待 8 秒，之后依次至少等待 **5 / 5 / 6 / 7 / 5 / 6 / 5 / 5 / 5 秒**。还需达到上方的讲课进度门槛，因此实际间隔可能更长。自动播放最低等待 3 秒；编辑器 T 可提前结束等待，但仍需满足讲课进度。持续讲课使用真人 `RecordedVoices/TeacherLecture.wav`。
+
+老师、学生对白显示在画面偏上的位置（顶部任务提示下方），使用半透明深色字幕底板、白色正文＋黑色描边/阴影和小号暖黄色说话者标签。底板提高复杂场景中的可读性，不拦截触摸。MY THOUGHTS 继续使用下方的紫灰色卡片和斜体，二者外观和位置不同。
+
+同学聊天有两段字幕，按 `GameConversation.wav` 的播放位置切换：**Student 1**：“Yo bro, are you still signing up for the game this Friday?”；**Student 2**：“Uh, yeah! And there's still spots. You should join us.”。Student 2 在 3.543 秒处接入；字幕覆盖声音和视线拉动阶段，独白开始前清理，暂停后从同一处继续。
+
+所有内心语音及真人哼唱为非空间声音，角色对白、手机、时钟、汽车为来自场景位置的空间声音。哼唱使用用户提供的第 11 号录音，不朗读动作说明；车内音乐使用用户提供的 cardriveby.mp3。
+
+时钟从正式课堂开始持续运转：秒针每秒跳 6°，分针和时针按正常比例缓慢转动，暂停时冻结，结束/重试时复位。`ClockTick.wav` 全程循环，平时音量为 0.01；进入时钟分心事件时用 0.8 秒渐变到 0.9，事件结束或按 Face teacher 后降回 0.01。音源仍位于墙上时钟，保留空间方向；最小距离设为 10 米，避免聚焦时被距离衰减掩盖。实际听感需结合手机音量/耳机试听。
+
+电脑按住鼠标左键拖动观察；**R / Face teacher** 取消当前自动视线引导并回到老师，保留该段内心语音和关键对白，不再跳过整段。**T** 只在等待下一段时提前触发。暂停、继续、手机切后台、结束、重试沿用现有按钮；暂停时字幕、声音、视线和物件动作一同冻结。现在视线可以轻微向上或向下引导，以便看见背包、手机和时钟，过程中仍保留主动观察。
+
+## 当前编辑方法
+
+阴影与灯光：`Settings/Mobile_RPAsset` 现启用软阴影，主光阴影分辨率 2048、距离 20 米、2 级级联（分界 0.35），Depth Bias 0.6、Normal Bias 0.4。`Daylight` 的强度为 0.9、阴影强度 0.65、旋转 (55, -65, 0)，稍微偏暖；环境光调亮，`ClassroomFill` 移到教室中部 (0, 2.9, -1)，强度 4.5、范围 16，仍不投射额外阴影。已比较讲台与玩家座位视角，预览在 `Builds/Android/Previews/Shadows-After-*.png`。已包含在 Step10 APK 中，手机性能仍需实测。
+
+选择 **Experience → ClassroomExperienceDirector → Distractions**，Element 0–9 对应上表：
+
+- `Target`：视线目标；`Sound`：外部音效的 AudioSource；`Inner Thought`：内心文字；`Inner Voice`：对应 AudioClip。修改内心声音请改事件的 **Inner Voice**，不要只改共享声音源上运行时显示的片段。
+- 时钟事件（Element 7）启用 `Continuous Ambient`；`Ambient Volume`、`Focused Volume` 和 `Sound Fade Seconds` 控制平时/聚焦音量及淡入淡出时间。这里的“聚焦”指剧情中的时钟事件，手动随意看向时钟不会额外触发。调整音量请改这几个字段，运行时会覆盖 AudioSource 的 Volume。三个指针在 `Clock/SecondHand`、`Clock/MinutePivot`、`Clock/HourPivot`；各自 ClassroomPropMotion 的 `Clock Degrees Per Second` 控制速度，秒针启用 `Ticking Hand`。菜单 `Prototype > Refine clock motion and sound` 可重新应用默认配置。
+- 背包事件（Element 1）的 `Target` 指向桌上现有的 `Pencil` 占位模型；`Follow Up Target` 指向 `BackpackTarget`，`Follow Up Thought Sentence = 1` 表示第二句独白出现时开始转向背包（句子从 0 编号）。两次转向均沿用本事件的速度和时长；按 Face teacher 会取消本次事件剩余的视线引导。更换笔的美术时保留此目标引用。菜单 `Prototype > Refine pen to backpack sequence` 可重新绑定这两个目标。
+- `Before Dialogue` / `After Dialogue`：分别在视线引导前后播放的角色对白，每句有 Speaker、Text、Source、Clip。第 5 段有两句 Before Dialogue；第 10 段有一句 After Dialogue。
+- `Stimulus Subtitles`：与本段 Sound 同步的字幕时间段，每条有 Speaker、Text、Start Seconds、End Seconds。当前 Element 0 使用两段，起止时间为 0–ChatA 长度、ChatA 长度加 0.3 秒–整段聊天长度。换聊天录音时请同步修改时间和文字。
+- `Humming Clip`：独白后追加的哼唱，当前仅 Element 8 使用。
+- **自动转向速度**：在 `Experience > ClassroomExperienceDirector > Distractions > Element 0–9 > Maximum Degrees Per Second` 修改，当前从 26 提高到 **120°/秒**，可调范围 1–180。每个事件分别设置。`Pull Seconds` 当前为 **2.5 秒**，表示最长引导时间；视线到达目标后提前停止，接近目标会减速。`Maximum Pull Angle` 当前为 **180°**，支持转向后排；若降低速度但仍需转向后排，应相应增加 Pull Seconds。垂直引导保留俯仰限制且无翻滚。
+- **自己转手机/拖动观察**：由 `StudentSeat/AttentionOffset/Main Camera > PhoneLookController` 控制。`Responsiveness` 控制跟随平滑度（越大越跟手），`Drag Degrees Per Pixel` 控制拖动灵敏度。本次修改的是剧情自动转向速度，手机姿态角度映射保持原样。
+- `Delay Before Cue`：上段结束后到本段开始的间隔，最低 3 秒，当前通常为 5–7 秒；`Cue Seconds` 默认 0.8。
+- `Guide Vertically`：是否同时引导俯仰角。新流程中全部打开，使回到老师时能从低头视角恢复。
+- `Linger Seconds` 是独白阶段的最短停留。实际阶段会至少容纳整段内心录音和末尾阅读时间；带哼唱时再容纳完整哼唱。角色对白也按片段长度推进。换录音会顺延后续事件，不需要按旧版规则手工延长到音频长度。
+- `Inner Thought Sentence Starts` 为每句开始秒数，当前九段均已按本次录音填写；第一句从 0 开始，第二句依次为 2.88、2.16、3.02、3.30、2.42、2.58、2.60、3.70、2.52 秒。文本使用换行指定分句。更换录音时应同步修改这组时间，避免字幕和背包转向仍沿用旧时间。
+
+当前所有人声在 **Assets/Audio/RecordedVoices**；Sequence8 中保留干扰音效、哼唱和旧人声素材，TeacherRecordings 保留老师未经响度调整的转换文件。开场已停用 `TeacherGreetingContext.wav`，不播放语音。开场标题仍为 “Classroom Experience - Context”，正文保留 classroom setting / rotate physically 版本，不包含 @R；可在 `PrototypeUI > PrototypeSession > Introduction Title / Introduction Text` 修改。`Experience > ClassroomOpeningSequence > Direct Fade To Lesson` 当前开启，`Cover Seconds` 控制直接淡出时间。内心声音播放器为 `Experience/SequenceInnerVoice`。对白框在 `PrototypeUI/SafeArea/HUD/SpokenDialogue`；内心卡片仍在 `.../InnerThoughtPanel`，保持 MY THOUGHTS 标签、紫灰色背景和斜体正文。
+
+SpokenDialogue 下的 `Speaker` 修改说话者标签样式，`Dialogue` 修改正文样式；父节点 Image 控制深色背景和透明度（当前 0.84），RectTransform 从安全区域顶部向下偏移 130、面板高度 126。描边和阴影材质为 `Assets/Art/Prototype/Materials/SpokenSubtitle.mat`，不影响其他 UI 字体。`Prototype > Refresh spoken subtitle style` 可恢复这套样式，不修改事件时间或台词。
+
+新增美术：`PlaceholderArt/SequenceProps/Backpack`、`Phone`、`Clock`；新增人物 `PlaceholderArt/People/SneezingStudent`。替换时保留根节点和音效引用，可隐藏几何体子节点，再放入美术模型。时钟的 `SecondHand` 和手机根节点使用 ClassroomPropMotion；喷嚏动作使用 PlaceholderCharacterMotion。车辆的音乐源为 `PlaceholderArt/Outdoors/Car/CarMusic`，路径仍由 Experience/PassingCarStimulus 控制，当前行驶 10.24 秒、在第 9 段出现。
+
+**台词来源：** 老师、三位同学、九段内心独白和哼唱均使用用户提供的真人录音；本次字幕通过本地语音识别对照最新录音校订，保留口语表达。老师讲课内容为论文任务、材料、格式和评分要求，提问与结尾沿用阶段 11 的录音。汽车音乐和喷嚏现为用户提供的音效，手机与时钟仍为合成占位素材。旧脚本在 `Tools/PrototypeAudio/step8-lines.json`，仅作历史对照；当前文本以 `RecordedVoices/mapping.json` 和场景字段为准。
+
+`Prototype > 08 Install ten-part classroom sequence` 已执行；再次执行会保留现有十段配置，不重复添加物体。直接编辑当前场景即可预览。
+
+`Prototype > 09 Refine pacing and spoken subtitles` 也已执行；再次执行保留当前字幕和节奏。新增讲课占位段落在工程根目录 `Tools/PrototypeAudio/lesson-continuation.txt`，由 `GenerateStep9Lesson.ps1` 接在原讲课后生成加长录音；九段内心台词未修改。
+
+阶段 9 编辑器验证：两位同学字幕与声音切换、暂停/继续、对白到内心字幕的清理、老师提问和学生回答、长结尾字幕排版、结束清理均通过；实测常规段间间隔约 5.01 秒，并验证自动播放的 3 秒下限。结果在 `Builds/Android/Step9-SubtitleVerification.json`，截图在 `Builds/Android/Previews/Step9-*.png`。这些修改已包含在最新 Step10 APK 中。
+
+阶段 8 的编辑器整轮验证已通过：约 **177 秒**（含验证中的三次短暂停顿），10 段事件与 9 段内心录音按顺序完成，师生问答先于第 5 段引导，车内音乐后接内心哼唱，最终对白后正常结束。历史结果在 `Builds/Android/Step8-SequenceVerification.json`，截图在 `Builds/Android/Previews/Step8-*.png`。阶段 9 另增加约 19 秒间隔；这些修改已包含在最新 Step10 APK 中，真机效果尚待验证。
+
+额外控制验证在 `Builds/Android/Step8-ControlsVerification.json`：后台暂停、手动继续、Face teacher 保留问答和结尾、结束与重试、车辆和哼唱暂停/清理均通过。
+
+---
+
+# 历史记录：阶段 1–7
+
+以下三事件时间表、声音替换入口及 Face teacher 行为是旧版本记录。当前十段流程请使用上方说明。人物模型的一般替换方法仍可参考下方“替换美术素材”。
 
 场景：`Assets/Scenes/ClassroomPrototype.unity`。
 
@@ -178,7 +292,7 @@ StudentSeat                     固定学生眼睛的位置
 
 也可使用 **Prototype > Build Android APK**，只打包教室场景，默认输出 `Builds/Android/ClassroomPrototype.apk`。后台构建入口为 `ClassroomPrototypeBuild.BuildAndroid`。
 
-最新安装包为 `Builds/Android/ClassroomPrototype-Step7.apk`，ARM64，versionCode 为 7，约 35.9 MB，包含睁眼、抬头开场和此前修复。已通过 Android 构建（0 errors）与 APK 签名检查，包名及签名与 Step6 相同，可以覆盖安装。把 APK 传到手机后打开安装；若系统询问，允许当前文件管理器安装此应用。旧安装包保留在同一目录作对照。此包尚未进行本轮真机运行验证，安装后请横屏点击 Begin 检查完整体验。
+历史阶段 7 安装包为 `Builds/Android/ClassroomPrototype-Step7.apk`（最新包见本文顶部），ARM64，versionCode 为 7，约 35.9 MB，包含睁眼、抬头开场和此前修复。已通过 Android 构建（0 errors）与 APK 签名检查，包名及签名与 Step6 相同，可以覆盖安装。把 APK 传到手机后打开安装；若系统询问，允许当前文件管理器安装此应用。旧安装包保留在同一目录作对照。此包尚未进行本轮真机运行验证，安装后请横屏点击 Begin 检查完整体验。
 
 基础手机观察已由你完成实机测试。最新版仍需在 IT 借来的测试手机上完整运行：开场是否清楚、三个事件是否能区分、自我怀疑字幕是否易读、车辆是否能看清、声音是否合适、拉动是否舒适，以及暂停、切后台、取消、重试。电脑里的模拟检查不能替代这些实机检查。
 

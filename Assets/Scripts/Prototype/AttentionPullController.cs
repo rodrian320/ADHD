@@ -15,18 +15,24 @@ namespace ClassroomPrototype
         private float maximumSpeed;
         private float maximumAngle;
         private float elapsed;
+        private bool guideVertically;
+        private PhoneLookController look;
+        private float appliedPitch;
 
         public bool IsPulling { get; private set; }
         public float Elapsed => elapsed;
         public float AppliedAngle { get; private set; }
 
-        public void Begin(Transform stimulus, float seconds, float degreesPerSecond, float angleLimit)
+        public void Begin(Transform stimulus, float seconds, float degreesPerSecond, float angleLimit, bool vertical = false)
         {
             target = stimulus;
             duration = Mathf.Max(0.1f, seconds);
-            maximumSpeed = Mathf.Clamp(degreesPerSecond, 1f, 45f);
-            maximumAngle = Mathf.Clamp(angleLimit, 0f, 90f);
+            maximumSpeed = Mathf.Clamp(degreesPerSecond, 1f, 180f);
+            maximumAngle = Mathf.Clamp(angleLimit, 0f, 180f);
             elapsed = AppliedAngle = 0f;
+            appliedPitch = 0;
+            guideVertically = vertical;
+            if (viewCamera != null) look = viewCamera.GetComponent<PhoneLookController>();
             IsPulling = target != null && attentionOffset != null && viewCamera != null;
         }
 
@@ -55,14 +61,31 @@ namespace ClassroomPrototype
                 float error = Vector3.SignedAngle(forward, direction, Vector3.up);
                 // A frame hitch must not create one large camera movement.
                 float stepLimit = maximumSpeed * envelope * Mathf.Min(Time.unscaledDeltaTime, 0.05f);
+                stepLimit *= Mathf.Clamp(Mathf.Abs(error) / 20f, 0.2f, 1f);
                 stepLimit = Mathf.Min(stepLimit, Mathf.Max(0, maximumAngle - AppliedAngle));
                 float step = Mathf.Clamp(error, -stepLimit, stepLimit);
                 attentionOffset.localRotation = Quaternion.AngleAxis(step, Vector3.up) * attentionOffset.localRotation;
                 AppliedAngle += Mathf.Abs(step);
             }
 
+            if (guideVertically && look != null)
+            {
+                Vector3 toTarget = (target.position - viewCamera.transform.position).normalized;
+                float desiredPitch = -Mathf.Asin(Mathf.Clamp(toTarget.y, -1, 1)) * Mathf.Rad2Deg;
+                float currentPitch = -Mathf.Asin(Mathf.Clamp(viewCamera.transform.forward.y, -1, 1)) * Mathf.Rad2Deg;
+                float limit = Mathf.Min(maximumSpeed * envelope * Mathf.Min(Time.unscaledDeltaTime, 0.05f), Mathf.Max(0, 65 - appliedPitch));
+                limit *= Mathf.Clamp(Mathf.Abs(desiredPitch - currentPitch) / 20f, 0.2f, 1f);
+                float step = Mathf.Clamp(desiredPitch - currentPitch, -limit, limit);
+                look.AddGuidedPitch(step);
+                appliedPitch += Mathf.Abs(step);
+            }
+
             elapsed += Time.unscaledDeltaTime;
-            if (elapsed >= duration)
+            Vector3 remaining = target.position - viewCamera.transform.position;
+            float errorRemaining = guideVertically
+                ? Vector3.Angle(viewCamera.transform.forward, remaining)
+                : Vector3.Angle(Vector3.ProjectOnPlane(viewCamera.transform.forward, Vector3.up), Vector3.ProjectOnPlane(remaining, Vector3.up));
+            if (elapsed >= duration || (elapsed >= 0.1f && errorRemaining <= 0.75f))
                 Cancel();
         }
 

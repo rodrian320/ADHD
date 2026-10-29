@@ -1,0 +1,21 @@
+{
+  "thoughts": [
+    {"event":0,"source":"ThoughtSource02","asset":"Thought01","text":"I forgot that it was happening.\nI should maybe sign up for that!","starts":[0,2.88]},
+    {"event":1,"source":"ThoughtSource03","asset":"Thought02","text":"My pen is out of ink.\nMaybe I should look for a different one inside my bag.","starts":[0,2.16]},
+    {"event":2,"source":"ThoughtSource04","asset":"Thought03","text":"Oh shoot, I should respond to my mom.\nI forgot about it this morning.","starts":[0,3.02]},
+    {"event":3,"source":"ThoughtSource05","asset":"Thought04","text":"Ah, I got distracted and I need to pay attention,\nbut I feel kinda lost.","starts":[0,3.30]},
+    {"event":4,"source":"ThoughtSource06","asset":"Thought05","text":"How is everything clear to them?\nI don't understand what's going on.","starts":[0,2.42]},
+    {"event":5,"source":"ThoughtSource07","asset":"Thought06","text":"Oh, it must be the weather.\nI think I should get my flu shot soon.","starts":[0,2.58]},
+    {"event":6,"source":"ThoughtSource08","asset":"Thought07","text":"I need to get back on track,\nbut I'm feeling very lost on today's lesson.","starts":[0,2.60]},
+    {"event":7,"source":"ThoughtSource09","asset":"Thought08","text":"The clock seems to be going super slow.\nI feel like the class is taking a lot of time.","starts":[0,3.70]},
+    {"event":8,"source":"ThoughtSource10","asset":"Thought09","text":"The music is so loud,\nbut I really like this song!","starts":[0,2.52]}
+  ],
+  "students": [
+    {"source":"Student1","text":"Yo bro, are you still signing up for the game this Friday?"},
+    {"source":"Student2","text":"Uh, yeah! And there's still spots. You should join us."},
+    {"source":"Student3","text":"Ah, no. Everything's clear!"}
+  ],
+  "conversationGap":0.3,
+  "loudnessLUFS":-18,
+  "truePeakDB":-5
+}
