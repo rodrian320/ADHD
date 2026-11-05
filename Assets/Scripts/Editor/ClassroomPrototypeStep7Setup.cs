@@ -25,7 +25,7 @@ public static class ClassroomPrototypeStep7Setup
         }
         var panel = sessionData.FindProperty("sessionPanel").objectReferenceValue as GameObject;
         var hud = sessionData.FindProperty("hud").objectReferenceValue as GameObject;
-        var look = sessionData.FindProperty("look").objectReferenceValue as PhoneLookController;
+        var look = sessionData.FindProperty("look").objectReferenceValue as ClassroomViewController;
         var referenceText = sessionData.FindProperty("inputHint").objectReferenceValue as TMP_Text;
         var desk = GameObject.Find("PlaceholderArt/Furniture/Desk_0_1");
         if (panel == null || hud == null || look == null || referenceText == null || desk == null)

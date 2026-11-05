@@ -9,7 +9,8 @@ using UnityEngine.InputSystem.Android;
 namespace ClassroomPrototype
 {
     [DisallowMultipleComponent]
-    public sealed class PhoneLookController : MonoBehaviour
+    // Retained for historical phone scenes; the current scene uses DesktopLookController.
+    public sealed class PhoneLookController : ClassroomViewController
     {
         [SerializeField] private Transform attentionOffset;
         [SerializeField, Range(1f, 40f)] private float responsiveness = 20f;
@@ -35,8 +36,8 @@ namespace ClassroomPrototype
 
         public bool UsingMotion => sensor != null && sensor.added && sensor.enabled && hasSample;
         public bool LookingEnabled => lookingEnabled;
-        public event System.Action Recentered;
-        public string InputHint => UsingMotion
+        public override Camera ViewCamera => GetComponent<Camera>();
+        public override string InputHint => UsingMotion
             ? "Turn your phone to look around."
             : Application.isMobilePlatform
                 ? "Motion input unavailable or starting. Drag to look around."
@@ -70,7 +71,9 @@ namespace ClassroomPrototype
             pointerHeld = false;
         }
 
-        public void Recenter()
+        protected override void OnSessionInputChanged(bool enabled) => SetLookingEnabled(enabled);
+
+        public override void Recenter()
         {
             calibrateNextSample = true;
             preserveViewOnCalibration = false;
@@ -78,16 +81,24 @@ namespace ClassroomPrototype
             transform.localRotation = Quaternion.identity;
             if (attentionOffset != null)
                 attentionOffset.localRotation = Quaternion.identity;
-            Recentered?.Invoke();
+            NotifyRecentered();
         }
 
-        public void AddGuidedPitch(float degrees)
+        protected override void ApplyGuidedPitch(float degrees)
         {
             float current = Mathf.DeltaAngle(0, transform.localEulerAngles.x);
             float next = Mathf.Clamp(current + degrees, -pitchLimit, pitchLimit);
             guidedPitch = Mathf.Clamp(guidedPitch + next - current, -pitchLimit, pitchLimit);
             transform.localRotation = Quaternion.Euler(next, transform.localEulerAngles.y, 0);
         }
+
+        protected override void ApplyGuidedYaw(float degrees)
+        {
+            if (attentionOffset != null)
+                attentionOffset.localRotation = Quaternion.AngleAxis(degrees, Vector3.up) * attentionOffset.localRotation;
+        }
+
+        protected override void ApplyOpeningPitch(float degrees) => transform.localRotation = Quaternion.Euler(degrees, 0, 0);
 
         private void LateUpdate()
         {

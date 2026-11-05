@@ -10,7 +10,7 @@ namespace ClassroomPrototype
 
         [SerializeField] private AudioSource teacherGreeting;
         [SerializeField] private CanvasGroup curtain;
-        [SerializeField] private PhoneLookController look;
+        [SerializeField] private ClassroomViewController look;
         [SerializeField] private bool directFadeToLesson = true;
         [SerializeField, Min(0.05f)] private float coverSeconds = 0.35f;
         [SerializeField, Min(0.05f)] private float revealSeconds = 0.8f;
@@ -47,8 +47,8 @@ namespace ClassroomPrototype
             Phase = directFadeToLesson ? OpeningPhase.Cover : OpeningPhase.Greeting;
             if (look != null)
             {
-                look.Recenter();
-                ownsView = true;
+                look.ResetForSession();
+                ownsView = look.AllowsScriptedRotation;
             }
             SetOpacity(1);
             if (!directFadeToLesson && teacherGreeting != null)
@@ -169,7 +169,7 @@ namespace ClassroomPrototype
         private void SetPitch(float pitch)
         {
             if (look != null)
-                look.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
+                look.SetOpeningPitch(pitch);
         }
 
         private void OnDisable() => Cancel();

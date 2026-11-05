@@ -1,6 +1,62 @@
-# 手机教室原型：阶段 13 — 真人哼唱、汽车音乐与喷嚏
+# 教室原型：VR 迁移第 3 步 — 空间界面、手柄和黑板文字
 
-**当前工程与最新 APK 均为阶段 13。** 安装包：`Builds/Android/ClassroomPrototype-Step13.apk`（39,102,430 字节，约 39.1 MB，versionCode 13，ARM64，Android 7.1 及以上），包含阶段 11–13 的真人录音、静音开场、新音效及最新汽车音乐音量调整。构建成功（0 errors），APK 签名校验通过，包名及签名与 Step10 相同，可覆盖安装。此包尚未进行 Android 真机验证，旧包保留。
+**当前工程支持 Quest Link 的头显预览、空间菜单/字幕和手柄射线，并保留 Desktop 模式。** 迁移前源码基线为 Git 提交 `46d1195`（Version 2）。第 3 步完成 UI 适配和 BoardText 修正；剧情、录音、音量和事件顺序不变。自然注意力引导、舒适度和性能验收仍需后续完善。
+
+## Desktop / VR 模式使用
+
+打开 `Assets/Scenes/ClassroomPrototype.unity`，选中 Hierarchy 的 **Experience → Experience Mode Controller → Requested Mode**，在进入 Play **之前**选择模式：
+
+- **Desktop**：无需头显，Play → Begin。按住鼠标左键拖动观察，R / Face teacher 回正，Esc / Pause 暂停，Continue 继续。不会启动 OpenXR。
+- **VR**：先在头显中进入 Quest Link，再按 Unity Play；连接成功后由头显控制观察。未连接或未获得追踪时，Console 会说明原因并回退到 Desktop。重新连好后停止 Play 再运行。
+- 暂停、结束和开场只控制剧情交互，不停用相机或追踪组件。Desktop 暂停时停止拖动以便操作菜单；头部追踪接口独立于剧情状态。
+- 本轮保留 Desktop 的自动视线引导，十段事件、录音、分句、时间门槛和混音参数不变。自然注意力引导的设计改造安排在后续步骤。
+
+`ClassroomViewController` 是剧情使用的统一观察接口；`ExperienceModeController` 负责选择控制器并转发事件。`StudentSeat/AttentionOffset/Main Camera` 上的 `DesktopLookController` 负责鼠标观察。`PhoneLookController` 仅保留给历史场景，当前主场景已移除该组件。开场的背景说明保存在 `PrototypeSession > Introduction Text`，操作说明按实际运行模式追加；结束页也使用对应设备的说明。
+
+菜单 **Prototype → 14 Prepare Desktop and VR modes** 可重新接线，保留已存在的 Desktop 参数与模式设置。首次迁移已执行，无需重复安装。
+
+## Quest Link 预览步骤
+
+1. 保持数据线连接，在电脑 Meta Horizon Link 的 **Settings → General → OpenXR Runtime** 设为 Meta。系统当前确认使用 `E:\Meta Horizon\Support\oculus-runtime\oculus_openxr_64.json`。
+2. 戴上头显，在头显设置中启动 **Quest Link**，选择电脑，进入 Link 环境。只插线、出现 USB 文件访问提示，不代表已进入 Link。
+3. 打开 `ClassroomPrototype` 场景，确认平台为 **Windows**。本项目已配置 Windows OpenXR、Oculus Touch / Meta Quest Touch Plus 两种手柄 Profile 和 Direct3D 11。**Initialize XR on Startup 不勾选是有意的**：模式控制器只在 VR 模式手动启动 XR，便于无头显开发。
+4. 将 **Experience → Experience Mode Controller → Requested Mode** 设为 **VR**。坐好、面向实际想作为正前方的方向，再按 **Play**。第一次获得追踪时会把当前位置校准到教室中间的学生座位。
+5. 拿起任意手柄，将面板上的落点光标移到 **Begin**，扣下并松开食指扳机开始。命中可用按钮时射线和光标为绿色，命中卡片背景时为黄色，没有命中 UI 时射线为浅蓝色。两只手都可操作 **Pause / stop、Continue、End session、Start again**。按右手 **B** 或左手 **Y** 暂停/继续；开场和结束页仍保持菜单在座位正前方。
+6. 座位或朝向不合适时，坐好、看向前方，点击 **Recenter seat**，或按电脑键盘 **R** 校准。键盘 Space 开始/继续、Esc 暂停仍保留。暂停和结束不会冻结头部追踪；检测到追踪丢失或摘下头显时会暂停剧情，恢复后手动继续。
+
+开场/暂停/结束菜单固定在座位正前方约 2 米，中心与校准后的入座眼高一致，水平朝向黑板中心。位置由 `VRSeatAnchor` 决定，当前中心 `(0, 1.22, 0.85)`，不跟随头部旋转、倾斜或移动；暂停后仍在同一位置。菜单背景接受射线检测但不触发按钮，黄色光标表示背景，绿色光标表示可用按钮。光标位于实际 UI 命中点，并且不拦截点击；射线取消平滑延迟。Begin 之后卡片淡出，保持静音开场。电脑 R 仍可校准座位。对白字幕在视野偏上位置，MY THOUGHTS 在偏下位置，两者保留深色背景和各自标签/样式。字幕距离约 1.6 米，转头超过 20 度后平滑跟随，不随细微头动来回晃动。剧情中射线只在指到 UI 时出现，菜单打开时保持可见。VR 不执行自动视线拉动或抬头动画。
+
+布局参数在 **Experience → VR Classroom UI**：`Menu Distance`、`Menu Seat Anchor`、`Subtitle Distance` 和 `Subtitle Follow Angle`。它复用现有 UI 与剧情引用，运行时按模式切换；Desktop 仍保留原 Overlay 布局和鼠标操作。分心提示圈已使用空间面板坐标计算，避免继续套用手机屏幕尺寸。面板渲染在场景物体之上，以免桌椅挡住文字和按钮。
+
+**BoardText** 是 `PlaceholderArt/Room/BoardText` 上的 TextMeshPro 3D 文字：已对齐实际黑板中心 `(0, 2.05, 5.64)`，与黑板表面相距 3 厘米；文字区为 4.8 × 1.4 米，自动字号范围 3.2–4，保持原文。它保留场景深度遮挡，不跟随头部。专用材质 `Art/Prototype/Materials/BoardTextVR.mat` 和 `Classroom/VR Text` shader 加入实例化双眼渲染支持，不修改默认字体材质。之后移动/替换黑板时，可以重新运行 **Prototype → 16 Prepare VR menus and subtitles** 对齐现有黑板；该菜单也可恢复手柄/UI 接线。
+
+第 3 步编辑器检查在 `Builds/Verification/VRMigrationStep3`：安装前后十段事件配置一致；两个手柄的射线经 XRUIInputModule 完成开始、暂停、继续、结束和重试；Y 输入、固定菜单、字幕跟随、分心提示和 Desktop 布局恢复通过。另已通过 Desktop 鼠标拖动、UI 排除、R/Esc、继续按钮和回退检查。初轮 Link 用户反馈射线可见，但 Begin 点不了、菜单与黑板文字角度异常；模拟测试通过不代表真机问题已解决。
+
+本轮修正：`ClassroomVRText.shader` 和 `ClassroomVRPanel.shader` 改用 URP `Core.hlsl` 的逐眼坐标变换，替换旧 `UnityCG` 渲染路径；旧管线与 URP 的立体矩阵缓冲布局不同。文字、背景及射线现在采用与教室一致的渲染管线。黑板文字本身的世界旋转已与黑板一致，因此保留现有几何对齐。参考 [Unity 官方 URP shader 迁移说明](https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/universal-render-pipeline/introduction/installing-and-configuring-urp/upgrading-from-birp/upgrade-shaders/birp-urp-custom-shader-upgrade-guide)。`UI-RawInput.txt` 记录补充检查：模拟原始扳机值通过实际 InputAction 绑定进入 XRUIInputModule；在头部俯仰 37°、水平 32°、侧倾 12° 时，菜单位于视线中心且朝向一致，Begin 和双手操作通过。Shader 编译及 Desktop 布局恢复通过；修复后的真实手柄点击、双眼对齐及佩戴舒适度仍待头显复测。
+
+后续用户已确认黑板文字正常，但菜单偏低且射线仍穿透，因此补做菜单跟随及卡片背景检测。`TrackedMenu.txt` 是最新检查，保留 QuestUIPointer 与 TrackedPoseDriver 启用，通过完整模拟追踪、姿态和扳机输入验证：朝下启动后回到视线前方、卡片空白命中、可见射线端点停在按钮、悬停及按住扳机时稳定、转头跟随、Begin/Pause/Continue/Y/End，以及追踪丢失后恢复点击、Desktop 布局恢复。真实 Quest 手柄点击仍需本轮头显复测，不能用模拟结果替代。
+
+2026-11-02 真机诊断：原始左手扳机和 Unity 按键绑定均有正常按下值；用户操作期间的 UI DOWN/UP 命中对象为 `Card`，并非 `BeginOrContinue`。旧版任意 UI 命中都会变绿，无法区分背景与按钮。本轮增加真实命中光标和黄/绿区分，取消射线平滑，并按用户要求取消主菜单视线跟随。`FixedMenu.txt` 已通过完整模拟控制器检查：固定位置不随转头/移动变化、光标与命中点重合、不拦截射线、按钮操作及 Desktop 恢复。真实头显点击是否恢复仍待佩戴复测，不能用模拟结果替代。
+
+编辑器菜单 **Prototype → 17 Record VR UI diagnostics** 开启后记录每次 Play 的前 5 分钟，输出到工程根目录 `Logs/VR-UI-input.txt`；按项目保存开关，重开 Unity 后仍保留。记录在运行时输入阶段采样，避免 Editor 独立输入缓冲区产生假零值，包含追踪、扳机、实际 UI 命中对象和可见射线端点。通过 **Prototype → Stop VR UI diagnostics** 停止。专项点击记录工具 `Tools/VRMigration/WatchUIClick.cs` 可在 Play 中临时启用，输出 `Logs/VR-click-events.txt`，包含实际 DOWN/UP/CLICK 的目标；停止 Play 后自动解绑。
+
+Touch / Touch Plus 配置已保存；手动 OpenXR 初始化退出清理已验证，停止 Play 后释放 loader。此前短暂连接等待后，已再次确认实际 Link 的追踪及立体渲染正常。布局预览为 `VR-Introduction.png`、`VR-Captions-Board.png`。实现参考 [Unity 官方 XR UI 示例](https://github.com/Unity-Technologies/XR-Interaction-Toolkit-Examples/blob/main/Documentation/UI-2D.md)，具体 API 以本工程 XRI 3.7.0 包源码为准。
+
+`StudentSeatVR/Camera Offset/Head Camera` 使用 Input System Tracked Pose Driver，`VRSeatAnchor` 定义座位位置；校准只移动和旋转 XR Origin，不覆盖头部追踪。菜单 **Prototype → 15 Prepare Quest Link preview** 可重建相关接线，保留现有剧情和模式选择。依赖版本：XR Management 4.6.1、OpenXR 1.19.0、XR Interaction Toolkit 3.7.0。
+
+如果没有进入教室，先看电脑 Game 窗口是否显示 VR，或 Console 是否出现 `Quest VR preview ready`。若提示回退到 Desktop，请先检查头显是否真正进入 Link，再停止并重启 Play。此流程直接用编辑器运行，不需要打 APK。参考：[Meta 官方 Link 开发预览步骤](https://developers.meta.com/vr/documentation/unity/unity-link/)。
+
+第 2 步验证结果保存在 `Builds/Verification/VRMigrationStep2`：Windows OpenXR 配置检查无问题；Desktop 模式未启动 XR，鼠标、暂停、继续、回退和模拟追踪保护检查通过。实际 Link 连接已返回 Oculus OpenXR 运行时、有效头显、佩戴/追踪状态为 true、1 个运行中的 XR 显示子系统、立体相机开启；场景只有 1 个活动相机和 AudioListener。初始眼睛位置为 `(0, 1.22, -1.15)`。头显中的视觉舒适度仍需佩戴者确认；尚未进行完整 VR 剧情与性能验收，也未生成 Windows 发布包。
+
+以下为第 1 步的历史验证记录：
+
+检查结果位于 `Builds/Verification/VRMigrationStep1`：`SceneMigration.txt` 校验十段事件配置未改变；`ViewModes.txt` 记录鼠标输入、UI 拖动排除、R/Esc、继续按钮、VR 未配置/不可用回退、单相机与监听器，以及模拟追踪对象在暂停/结束时继续更新的检查。模拟检查不代表已完成真实头显验证。
+
+迁移后剧情回归检查已通过：跳过等待段后约 109 秒完成十段事件，覆盖九段完整独白、18 处分句、三位同学字幕、聊天暂停续播、笔到背包、汽车音乐、喷嚏、真人哼唱、自动结束和重试。输出峰值约 0.786，控制台无运行错误。详见同目录 `ParticipantRecordings-Verification.txt`；电脑开场截图为 `Desktop-Introduction.png`。这些是编辑器检查，本轮未生成 Windows 构建或连接真实头显。
+
+## 已保存的手机版本（迁移前）
+
+最新手机安装包仍为 `Builds/Android/ClassroomPrototype-Step13.apk`（39,102,430 字节，约 39.1 MB，versionCode 13，ARM64，Android 7.1 及以上），包含阶段 11–13 的真人录音、静音开场、新音效及最新汽车音乐音量调整。它不包含本次控制层迁移，仅作为历史对照保留；本轮不生成手机包。
 
 APK SHA-256：`BA5D9751B01540649F6FC5926C3E45C8B38EAFC89D51DC85AF62EE8487D2C645`。构建日志：`Logs/Step13-Android-Build.log`。
 
@@ -84,13 +140,13 @@ APK SHA-256：`BA5D9751B01540649F6FC5926C3E45C8B38EAFC89D51DC85AF62EE8487D2C645`
 - `Stimulus Subtitles`：与本段 Sound 同步的字幕时间段，每条有 Speaker、Text、Start Seconds、End Seconds。当前 Element 0 使用两段，起止时间为 0–ChatA 长度、ChatA 长度加 0.3 秒–整段聊天长度。换聊天录音时请同步修改时间和文字。
 - `Humming Clip`：独白后追加的哼唱，当前仅 Element 8 使用。
 - **自动转向速度**：在 `Experience > ClassroomExperienceDirector > Distractions > Element 0–9 > Maximum Degrees Per Second` 修改，当前从 26 提高到 **120°/秒**，可调范围 1–180。每个事件分别设置。`Pull Seconds` 当前为 **2.5 秒**，表示最长引导时间；视线到达目标后提前停止，接近目标会减速。`Maximum Pull Angle` 当前为 **180°**，支持转向后排；若降低速度但仍需转向后排，应相应增加 Pull Seconds。垂直引导保留俯仰限制且无翻滚。
-- **自己转手机/拖动观察**：由 `StudentSeat/AttentionOffset/Main Camera > PhoneLookController` 控制。`Responsiveness` 控制跟随平滑度（越大越跟手），`Drag Degrees Per Pixel` 控制拖动灵敏度。本次修改的是剧情自动转向速度，手机姿态角度映射保持原样。
+- **电脑拖动观察**：由 `StudentSeat/AttentionOffset/Main Camera > DesktopLookController` 控制。`Responsiveness` 控制跟随平滑度（越大越跟手），`Drag Degrees Per Pixel` 控制拖动灵敏度。迁移时沿用了原有参数。
 - `Delay Before Cue`：上段结束后到本段开始的间隔，最低 3 秒，当前通常为 5–7 秒；`Cue Seconds` 默认 0.8。
 - `Guide Vertically`：是否同时引导俯仰角。新流程中全部打开，使回到老师时能从低头视角恢复。
 - `Linger Seconds` 是独白阶段的最短停留。实际阶段会至少容纳整段内心录音和末尾阅读时间；带哼唱时再容纳完整哼唱。角色对白也按片段长度推进。换录音会顺延后续事件，不需要按旧版规则手工延长到音频长度。
 - `Inner Thought Sentence Starts` 为每句开始秒数，当前九段均已按本次录音填写；第一句从 0 开始，第二句依次为 2.88、2.16、3.02、3.30、2.42、2.58、2.60、3.70、2.52 秒。文本使用换行指定分句。更换录音时应同步修改这组时间，避免字幕和背包转向仍沿用旧时间。
 
-当前所有人声在 **Assets/Audio/RecordedVoices**；Sequence8 中保留干扰音效、哼唱和旧人声素材，TeacherRecordings 保留老师未经响度调整的转换文件。开场已停用 `TeacherGreetingContext.wav`，不播放语音。开场标题仍为 “Classroom Experience - Context”，正文保留 classroom setting / rotate physically 版本，不包含 @R；可在 `PrototypeUI > PrototypeSession > Introduction Title / Introduction Text` 修改。`Experience > ClassroomOpeningSequence > Direct Fade To Lesson` 当前开启，`Cover Seconds` 控制直接淡出时间。内心声音播放器为 `Experience/SequenceInnerVoice`。对白框在 `PrototypeUI/SafeArea/HUD/SpokenDialogue`；内心卡片仍在 `.../InnerThoughtPanel`，保持 MY THOUGHTS 标签、紫灰色背景和斜体正文。
+当前所有人声在 **Assets/Audio/RecordedVoices**；Sequence8 中保留干扰音效、哼唱和旧人声素材，TeacherRecordings 保留老师未经响度调整的转换文件。开场已停用 `TeacherGreetingContext.wav`，不播放语音。开场标题仍为 “Classroom Experience - Context”，背景说明保留用户最终的 “get ready to listen carefully” 版本，不包含 @R；可在 `PrototypeUI > PrototypeSession > Introduction Title / Introduction Text` 修改。操作说明由当前观察模式追加，不再写入 Introduction Text。`Experience > ClassroomOpeningSequence > Direct Fade To Lesson` 当前开启，`Cover Seconds` 控制直接淡出时间。内心声音播放器为 `Experience/SequenceInnerVoice`。对白框在 `PrototypeUI/SafeArea/HUD/SpokenDialogue`；内心卡片仍在 `.../InnerThoughtPanel`，保持 MY THOUGHTS 标签、紫灰色背景和斜体正文。
 
 SpokenDialogue 下的 `Speaker` 修改说话者标签样式，`Dialogue` 修改正文样式；父节点 Image 控制深色背景和透明度（当前 0.84），RectTransform 从安全区域顶部向下偏移 130、面板高度 126。描边和阴影材质为 `Assets/Art/Prototype/Materials/SpokenSubtitle.mat`，不影响其他 UI 字体。`Prototype > Refresh spoken subtitle style` 可恢复这套样式，不修改事件时间或台词。
 

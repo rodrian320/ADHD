@@ -6,6 +6,7 @@ namespace ClassroomPrototype
     public sealed class DistractionCueGraphic : UnityEngine.UI.MaskableGraphic
     {
         [SerializeField] private Camera viewCamera;
+        [SerializeField] private ClassroomViewController look;
         [SerializeField] private PrototypeSession session;
         [SerializeField, Range(0.5f, 3f)] private float pulseSeconds = 1.2f;
         private Transform target;
@@ -39,9 +40,16 @@ namespace ClassroomPrototype
 
         private void LateUpdate()
         {
+            if (look != null) viewCamera = look.ViewCamera;
             if (target == null || viewCamera == null || session == null || !session.IsRunning)
                 return;
             pulseTime += Time.unscaledDeltaTime;
+            if (look != null && look.IsHeadTracked)
+            {
+                PositionInWorldCanvas();
+                SetVerticesDirty();
+                return;
+            }
             Vector3 viewport = viewCamera.WorldToViewportPoint(target.position);
             Vector2 projected = new Vector2(viewport.x * Screen.width, viewport.y * Screen.height);
             Vector2 center = new Vector2(Screen.width, Screen.height) * 0.5f;
@@ -66,6 +74,30 @@ namespace ClassroomPrototype
             if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform.parent, clamped, null, out Vector2 local))
                 rectTransform.anchoredPosition = local;
             SetVerticesDirty();
+        }
+
+        private void PositionInWorldCanvas()
+        {
+            var parent = (RectTransform)transform.parent;
+            Vector3 direction = target.position - viewCamera.transform.position;
+            var plane = new Plane(parent.forward, parent.position);
+            Vector2 projected;
+            bool inFront = Vector3.Dot(direction, parent.forward) > 0;
+            if (inFront && plane.Raycast(new Ray(viewCamera.transform.position, direction.normalized), out float distance))
+                projected = parent.InverseTransformPoint(viewCamera.transform.position + direction.normalized * distance);
+            else
+            {
+                Vector3 local = parent.InverseTransformDirection(direction);
+                Vector2 edge = new Vector2(local.x, local.y);
+                if (edge.sqrMagnitude < .01f) edge = Vector2.left;
+                projected = edge.normalized * 2000;
+            }
+            Rect bounds = parent.rect;
+            Vector2 clamped = new Vector2(Mathf.Clamp(projected.x, bounds.xMin + 60, bounds.xMax - 60),
+                Mathf.Clamp(projected.y, bounds.yMin + BottomClearance, bounds.yMax - 115));
+            IsOffscreen = !inFront || (projected - clamped).sqrMagnitude > 1;
+            edgeDirection = (projected - clamped).normalized;
+            rectTransform.anchoredPosition = clamped;
         }
 
         protected override void OnPopulateMesh(UnityEngine.UI.VertexHelper mesh)

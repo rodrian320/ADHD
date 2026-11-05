@@ -7,7 +7,7 @@ namespace ClassroomPrototype
     [DisallowMultipleComponent]
     public sealed class PrototypeSession : MonoBehaviour
     {
-        [SerializeField] private PhoneLookController look;
+        [SerializeField] private ClassroomViewController look;
         [SerializeField] private RectTransform safeArea;
         [SerializeField] private GameObject sessionPanel;
         [SerializeField] private GameObject hud;
@@ -26,7 +26,6 @@ namespace ClassroomPrototype
         [SerializeField, TextArea(5, 10)] private string introductionText = IntroductionText;
 
         private bool paused;
-        private int previousSleepTimeout;
         private Rect previousSafeArea;
         private Vector2Int previousScreenSize;
         private string previousHint;
@@ -34,20 +33,15 @@ namespace ClassroomPrototype
 
         public bool IsRunning { get; private set; }
         public bool IsOpening { get; private set; }
+        public bool IsPaused => paused;
         public event System.Action SessionStarted;
         public event System.Action SessionPaused;
         public event System.Action SessionResumed;
         public event System.Action SessionEnded;
 
-        private void Awake()
-        {
-            previousSleepTimeout = Screen.sleepTimeout;
-            Screen.sleepTimeout = SleepTimeout.NeverSleep;
-            Application.targetFrameRate = 60;
-        }
-
         private void OnEnable()
         {
+            if (look is ExperienceModeController mode) mode.Ready += OnViewReady;
             // Runtime button listeners must be restored after an Editor script reload.
             primaryButton.onClick.AddListener(BeginOrResume);
             endButton.onClick.AddListener(EndSession);
@@ -58,6 +52,7 @@ namespace ClassroomPrototype
 
         private void OnDisable()
         {
+            if (look is ExperienceModeController mode) mode.Ready -= OnViewReady;
             primaryButton.onClick.RemoveListener(BeginOrResume);
             endButton.onClick.RemoveListener(EndSession);
             recenterButton.onClick.RemoveListener(look.Recenter);
@@ -67,7 +62,7 @@ namespace ClassroomPrototype
             IsRunning = IsOpening = paused = false;
             if (opening != null)
                 opening.Cancel();
-            look.SetLookingEnabled(false);
+            look.SetSessionInputEnabled(false);
             SessionEnded?.Invoke();
         }
 
@@ -93,6 +88,7 @@ namespace ClassroomPrototype
 
         public void BeginOrResume()
         {
+            if (look is ExperienceModeController mode && !mode.IsReady) return;
             if (paused && IsOpening)
             {
                 paused = false;
@@ -113,7 +109,7 @@ namespace ClassroomPrototype
             if (!paused && opening != null)
             {
                 IsOpening = true;
-                look.SetLookingEnabled(false);
+                look.SetSessionInputEnabled(false);
                 ShowOpeningCard();
                 opening.Play(() => RevealStudentView(false), () => BeginLesson(false, false));
                 return;
@@ -124,9 +120,9 @@ namespace ClassroomPrototype
         private void BeginLesson(bool resuming, bool resetView)
         {
             IsOpening = false;
-            look.SetLookingEnabled(true);
+            look.SetSessionInputEnabled(true);
             if (resetView)
-                look.Recenter();
+                look.ResetForSession();
             paused = false;
             IsRunning = true;
             sessionPanel.SetActive(false);
@@ -150,7 +146,7 @@ namespace ClassroomPrototype
                 return;
             IsRunning = false;
             paused = true;
-            look.SetLookingEnabled(false);
+            look.SetSessionInputEnabled(false);
             if (IsOpening)
                 opening.Pause();
             ShowPanel("Paused", "Take a break whenever you need.\nYou can continue or end the session here.", "Continue", true);
@@ -166,8 +162,8 @@ namespace ClassroomPrototype
             IsOpening = false;
             if (opening != null)
                 opening.Cancel();
-            look.SetLookingEnabled(false);
-            ShowPanel("Session ended", "Thank you.\nYou can put the phone down now.", "Start again", false);
+            look.SetSessionInputEnabled(false);
+            ShowPanel("Session ended", look.EndInstructions, "Start again", false);
             SessionEnded?.Invoke();
         }
 
@@ -178,25 +174,32 @@ namespace ClassroomPrototype
             paused = false;
             if (opening != null)
                 opening.PrepareIntroduction();
-            look.SetLookingEnabled(false);
-            ShowPanel(introductionTitle, introductionText, "Begin", false);
+            look.SetSessionInputEnabled(false);
+            ShowPanel(introductionTitle, IntroductionWithControls, "Begin", false);
             HideArrivalHint();
         }
 
-        private const string IntroductionText = "You're a student in a classroom setting, and your teacher says \"get ready to listen carefully.\" Your goal is to pay attention to the teacher.\n\nHold the phone sideways and rotate physically to look around.\nYou can pause or stop at any time.";
+        private const string IntroductionText = "You're a student in a classroom setting, and your teacher says \"get ready to listen carefully.\" Your goal is to pay attention to the teacher.";
+        private string IntroductionWithControls => introductionText.TrimEnd() + "\n\n" +
+            look.IntroductionInstructions + "\nYou can pause or stop at any time.";
+
+        private void OnViewReady()
+        {
+            if (!IsRunning && !IsOpening && !paused) ShowIntroduction();
+        }
 
         private void ShowOpeningCard()
         {
-            ShowPanel(introductionTitle, introductionText, "Pause", true);
+            ShowPanel(introductionTitle, IntroductionWithControls, "Pause", true);
         }
 
         private void RevealStudentView(bool resetView)
         {
-            // Input is released only after the reveal and gentle look-up finish.
-            look.SetLookingEnabled(false);
+            // Menu/story interaction is gated; headset tracking remains independent.
+            look.SetSessionInputEnabled(false);
             recenterButton.interactable = false;
             if (resetView)
-                look.Recenter();
+                look.ResetForSession();
             sessionPanel.SetActive(false);
             hud.SetActive(true);
         }
@@ -208,7 +211,7 @@ namespace ClassroomPrototype
             title.text = heading;
             message.text = body;
             primaryLabel.text = action;
-            primaryButton.interactable = true;
+            primaryButton.interactable = !(look is ExperienceModeController mode) || mode.IsReady;
             endButton.gameObject.SetActive(canEnd);
             hud.SetActive(false);
             sessionPanel.SetActive(true);
@@ -223,6 +226,7 @@ namespace ClassroomPrototype
 
         private void ApplySafeArea()
         {
+            if (look.IsHeadTracked) return;
             Rect area = Screen.safeArea;
             var size = new Vector2Int(Screen.width, Screen.height);
             if (size.x <= 0 || size.y <= 0 || (area == previousSafeArea && size == previousScreenSize))
@@ -244,7 +248,6 @@ namespace ClassroomPrototype
         {
             if (opening != null)
                 opening.Cancel();
-            Screen.sleepTimeout = previousSleepTimeout;
         }
     }
 }

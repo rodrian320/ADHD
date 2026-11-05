@@ -65,7 +65,7 @@ namespace ClassroomPrototype
     {
         public enum ExperiencePhase { Idle, Waiting, Cue, Pull, Linger, Recovery, BeforeDialogue, AfterDialogue, Listening }
         [SerializeField] private PrototypeSession session;
-        [SerializeField] private PhoneLookController look;
+        [SerializeField] private ClassroomViewController look;
         [SerializeField] private AttentionPullController pull;
         [SerializeField] private DistractionCueGraphic cue;
         [SerializeField] private AudioSource teacherInstruction;

@@ -9,6 +9,7 @@ namespace ClassroomPrototype
         [SerializeField] private PrototypeSession session;
         [SerializeField] private Transform attentionOffset;
         [SerializeField] private Camera viewCamera;
+        [SerializeField] private ClassroomViewController look;
 
         private Transform target;
         private float duration;
@@ -16,7 +17,6 @@ namespace ClassroomPrototype
         private float maximumAngle;
         private float elapsed;
         private bool guideVertically;
-        private PhoneLookController look;
         private float appliedPitch;
 
         public bool IsPulling { get; private set; }
@@ -32,8 +32,9 @@ namespace ClassroomPrototype
             elapsed = AppliedAngle = 0f;
             appliedPitch = 0;
             guideVertically = vertical;
-            if (viewCamera != null) look = viewCamera.GetComponent<PhoneLookController>();
-            IsPulling = target != null && attentionOffset != null && viewCamera != null;
+            if (look == null && viewCamera != null) look = viewCamera.GetComponent<ClassroomViewController>();
+            if (look != null) viewCamera = look.ViewCamera;
+            IsPulling = look != null && look.AllowsScriptedRotation && target != null && viewCamera != null;
         }
 
         public void Cancel()
@@ -46,7 +47,7 @@ namespace ClassroomPrototype
         {
             if (!IsPulling || session == null || !session.IsRunning)
                 return;
-            if (target == null)
+            if (target == null || look == null || !look.AllowsScriptedRotation)
             {
                 Cancel();
                 return;
@@ -64,7 +65,7 @@ namespace ClassroomPrototype
                 stepLimit *= Mathf.Clamp(Mathf.Abs(error) / 20f, 0.2f, 1f);
                 stepLimit = Mathf.Min(stepLimit, Mathf.Max(0, maximumAngle - AppliedAngle));
                 float step = Mathf.Clamp(error, -stepLimit, stepLimit);
-                attentionOffset.localRotation = Quaternion.AngleAxis(step, Vector3.up) * attentionOffset.localRotation;
+                look.AddGuidedYaw(step);
                 AppliedAngle += Mathf.Abs(step);
             }
 
