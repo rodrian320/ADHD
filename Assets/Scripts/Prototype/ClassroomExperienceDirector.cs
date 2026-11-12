@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -67,6 +67,9 @@ namespace ClassroomPrototype
         [SerializeField] private PrototypeSession session;
         [SerializeField] private ClassroomViewController look;
         [SerializeField] private AttentionPullController pull;
+        [SerializeField] private AttentionCloseupWindow closeupWindow;
+        [SerializeField] private AttentionDirectionHint directionHint;
+        [SerializeField] private AttentionSwarmHint swarmHint;
         [SerializeField] private DistractionCueGraphic cue;
         [SerializeField] private AudioSource teacherInstruction;
         [SerializeField, Range(0, 1)] private float lectureVolumeDuringThoughts = 0.45f;
@@ -97,6 +100,13 @@ namespace ClassroomPrototype
         public float LectureElapsed { get; private set; }
         public int EventCount => distractions != null ? distractions.Length : 0;
         public string CurrentEventName => Current != null ? Current.name : "";
+        public Transform GuidanceTarget => !guidanceCancelled && Current != null &&
+            (Phase == ExperiencePhase.Cue || Phase == ExperiencePhase.Pull || Phase == ExperiencePhase.Listening ||
+             Phase == ExperiencePhase.Linger || Phase == ExperiencePhase.AfterDialogue)
+            ? (followUpStarted && Current.followUpTarget != null ? Current.followUpTarget : Current.target) : null;
+        private bool UsesCloseup => closeupWindow != null && closeupWindow.isActiveAndEnabled;
+        private bool UsesVisualGuidance => UsesCloseup || (directionHint != null && directionHint.isActiveAndEnabled)
+            || (swarmHint != null && swarmHint.isActiveAndEnabled);
         private AttentionDistraction Current => distractions != null && DistractionIndex >= 0 && DistractionIndex < distractions.Length
             ? distractions[DistractionIndex] : null;
         private ClassroomDialogue[] Lines => Phase == ExperiencePhase.BeforeDialogue ? Current.beforeDialogue : Current.afterDialogue;
@@ -167,7 +177,7 @@ namespace ClassroomPrototype
                 case ExperiencePhase.Cue:
                     if (PhaseElapsed >= Current.cueSeconds)
                     {
-                        if (guidanceCancelled) BeginContent();
+                        if (guidanceCancelled || UsesVisualGuidance) BeginContent();
                         else
                         {
                             pull.Begin(Current.target, Current.pullSeconds, Current.maximumDegreesPerSecond,
@@ -219,6 +229,7 @@ namespace ClassroomPrototype
         {
             if (!session.IsRunning || Phase != ExperiencePhase.Waiting || Current == null || !LectureCueReady()) return false;
             guidanceCancelled = false;
+            followUpStarted = false;
             if (Current.beforeDialogue != null && Current.beforeDialogue.Length > 0) BeginDialogue(true);
             else BeginCue();
             return true;
@@ -243,7 +254,7 @@ namespace ClassroomPrototype
         private void BeginCue()
         {
             HideDialogue();
-            if (!guidanceCancelled && Current.target != null) cue.Show(Current.target);
+            if (!guidanceCancelled && !UsesVisualGuidance && Current.target != null) cue.Show(Current.target);
             if (Current.movingCar != null) Current.movingCar.Play();
             if (!Current.continuousAmbient) PlaySound(Current.sound);
             if (teacherInstruction != null)
@@ -296,10 +307,12 @@ namespace ClassroomPrototype
                 innerThoughtPresentation.SentenceIndex >= Current.followUpThoughtSentence)
             {
                 followUpStarted = true;
-                cue.Show(Current.followUpTarget);
-                pull.Begin(Current.followUpTarget, Current.pullSeconds, Current.maximumDegreesPerSecond,
-                    Current.maximumPullAngle, Current.guideVertically);
-                contentDuration = Mathf.Max(contentDuration, PhaseElapsed + Current.pullSeconds + 0.5f);
+                if (!UsesVisualGuidance) cue.Show(Current.followUpTarget);
+                if (!UsesVisualGuidance)
+                    pull.Begin(Current.followUpTarget, Current.pullSeconds, Current.maximumDegreesPerSecond,
+                        Current.maximumPullAngle, Current.guideVertically);
+                contentDuration = Mathf.Max(contentDuration, PhaseElapsed +
+                    (UsesVisualGuidance ? Current.pullSeconds : pull.DurationFor(Current.pullSeconds)) + 0.5f);
             }
             if (followUpStarted && !pull.IsPulling) cue.Hide();
         }

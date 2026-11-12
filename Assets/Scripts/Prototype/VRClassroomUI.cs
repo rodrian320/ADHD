@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.UI;
 
 namespace ClassroomPrototype
@@ -164,7 +163,6 @@ namespace ClassroomPrototype
             if (!converted || !pauseAction.WasPressedThisFrame()) return;
             if (session.IsRunning || session.IsOpening) session.PauseSession();
             else if (session.IsPaused) session.BeginOrResume();
-            else PositionMenu();
         }
 
         private void LateUpdate()

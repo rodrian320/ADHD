@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace ClassroomPrototype
 {
@@ -10,6 +10,7 @@ namespace ClassroomPrototype
         [SerializeField] private Transform attentionOffset;
         [SerializeField] private Camera viewCamera;
         [SerializeField] private ClassroomViewController look;
+        [SerializeField, Range(.1f, 1f)] private float speedMultiplier = 1f;
 
         private Transform target;
         private float duration;
@@ -22,12 +23,15 @@ namespace ClassroomPrototype
         public bool IsPulling { get; private set; }
         public float Elapsed => elapsed;
         public float AppliedAngle { get; private set; }
+        public float DurationFor(float seconds) => Mathf.Max(.1f, seconds) / Mathf.Clamp(speedMultiplier, .1f, 1f);
 
         public void Begin(Transform stimulus, float seconds, float degreesPerSecond, float angleLimit, bool vertical = false)
         {
+            Cancel();
             target = stimulus;
-            duration = Mathf.Max(0.1f, seconds);
-            maximumSpeed = Mathf.Clamp(degreesPerSecond, 1f, 180f);
+            float speedScale = Mathf.Clamp(speedMultiplier, .1f, 1f);
+            duration = DurationFor(seconds);
+            maximumSpeed = Mathf.Clamp(degreesPerSecond, 1f, 180f) * speedScale;
             maximumAngle = Mathf.Clamp(angleLimit, 0f, 180f);
             elapsed = AppliedAngle = 0f;
             appliedPitch = 0;
@@ -74,7 +78,7 @@ namespace ClassroomPrototype
                 Vector3 toTarget = (target.position - viewCamera.transform.position).normalized;
                 float desiredPitch = -Mathf.Asin(Mathf.Clamp(toTarget.y, -1, 1)) * Mathf.Rad2Deg;
                 float currentPitch = -Mathf.Asin(Mathf.Clamp(viewCamera.transform.forward.y, -1, 1)) * Mathf.Rad2Deg;
-                float limit = Mathf.Min(maximumSpeed * envelope * Mathf.Min(Time.unscaledDeltaTime, 0.05f), Mathf.Max(0, 65 - appliedPitch));
+                float limit = Mathf.Min(maximumSpeed * envelope * Mathf.Min(Time.unscaledDeltaTime, 0.05f), Mathf.Max(0, 65f - appliedPitch));
                 limit *= Mathf.Clamp(Mathf.Abs(desiredPitch - currentPitch) / 20f, 0.2f, 1f);
                 float step = Mathf.Clamp(desiredPitch - currentPitch, -limit, limit);
                 look.AddGuidedPitch(step);

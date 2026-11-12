@@ -23,6 +23,17 @@ public sealed class FixedMenuHeadProbe : ClassroomViewController
 
 public static class VerifyFixedMenu
 {
+    public static object PrepareDesktop()
+    {
+        Check(!Application.isPlaying, "Stop Play first.");
+        var mode = UnityEngine.Object.FindFirstObjectByType<ExperienceModeController>();
+        var data = new SerializedObject(mode);
+        data.FindProperty("requestedMode").enumValueIndex = (int)ExperienceModeController.ExperienceMode.Desktop;
+        data.ApplyModifiedPropertiesWithoutUndo();
+        UnityEditor.SceneManagement.EditorSceneManager.SaveScene(mode.gameObject.scene);
+        return true;
+    }
+
     static T Field<T>(object o, string n) => (T)o.GetType().GetField(n, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(o);
     static void Set(object o, string n, object v) => o.GetType().GetField(n, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(o, v);
     static void Check(bool value, string why) { if (!value) throw new Exception(why); }
@@ -144,7 +155,10 @@ public static class VerifyFixedMenu
             Pose(right, rightRay, rightOrigin, Center(primary));
             await Task.Delay(200);
             var line = rightRay.GetComponent<LineRenderer>();
-            Check(line.enabled && Vector3.Distance(line.GetPosition(line.positionCount - 1), Center(primary)) < .03f, "Visible ray did not stop on button.");
+            Check(line.enabled && line.positionCount > 0 && Vector3.Distance(line.GetPosition(line.positionCount - 1), Center(primary)) < .03f,
+                "Visible ray did not stop on button. enabled=" + line.enabled + ", points=" + line.positionCount +
+                ", ray=" + rightRay.enabled + ", target=" + Center(primary) +
+                ", end=" + (line.positionCount > 0 ? line.GetPosition(line.positionCount - 1).ToString() : "none"));
             Check(Vector3.Distance(cardCursor.position, Center(primary)) < .003f, "Button cursor differs from click target.");
             Check(rightRay.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals.XRInteractorLineVisual>().validColorGradient.Evaluate(0).r < .5f, "Button lacks green feedback.");
             var heldPosition = canvas.transform.position;

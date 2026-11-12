@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using Unity.XR.CoreUtils;
 using UnityEngine;
@@ -16,6 +16,7 @@ namespace ClassroomPrototype
         [SerializeField] private Transform seatAnchor;
         [SerializeField] private PrototypeSession session;
         [SerializeField, Min(1)] private float connectionTimeout = 12;
+        [SerializeField] private bool allowForcedAttentionRotation;
         private readonly List<XRDisplaySubsystem> displays = new List<XRDisplaySubsystem>();
         private XRManagerSettings manager;
         private bool ownsLoader, ready;
@@ -24,6 +25,7 @@ namespace ClassroomPrototype
 
         public override Camera ViewCamera => headsetCamera;
         public override bool IsHeadTracked => true;
+        public override bool AllowsScriptedRotation => allowForcedAttentionRotation && ready;
         public override bool IsAvailable => ready && headsetCamera != null;
         public override string UnavailableReason => status;
         public override string InputHint => "Point and press trigger to select. B / Y: pause. R: calibrate seat.";
@@ -98,6 +100,18 @@ namespace ClassroomPrototype
             // Align the rig once; never overwrite the head camera's tracked transform.
             origin.MatchOriginUpCameraForward(Vector3.up, seatAnchor.forward);
             origin.MoveCameraToWorldLocation(seatAnchor.position);
+        }
+
+        protected override void ApplyGuidedYaw(float degrees)
+        {
+            if (origin != null && headsetCamera != null)
+                origin.transform.RotateAround(headsetCamera.transform.position, Vector3.up, degrees);
+        }
+
+        protected override void ApplyGuidedPitch(float degrees)
+        {
+            if (origin != null && headsetCamera != null)
+                origin.transform.RotateAround(headsetCamera.transform.position, headsetCamera.transform.right, degrees);
         }
 
         private void Update()

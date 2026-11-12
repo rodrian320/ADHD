@@ -12,8 +12,10 @@ namespace ClassroomPrototype
         [SerializeField] private XRInteractorLineVisual line;
         [SerializeField] private InputAction tracked;
         private UnityEngine.UI.Image hitMarker, markerCenter;
-        private readonly Gradient backgroundGradient = Solid(new Color(1f, .72f, .2f));
-        private readonly Gradient buttonGradient = Solid(new Color(.3f, 1f, .8f));
+        private static readonly Color BackgroundColor = new Color(1f, .72f, .2f);
+        private static readonly Color ButtonColor = new Color(.3f, 1f, .8f);
+        private readonly Gradient backgroundGradient = Solid(BackgroundColor);
+        private readonly Gradient buttonGradient = Solid(ButtonColor);
         public InputAction TrackingInput { get => tracked; set => tracked = value; }
         private void OnEnable()
         {
@@ -28,6 +30,9 @@ namespace ClassroomPrototype
             if (hitMarker != null) Destroy(hitMarker.gameObject);
             hitMarker = markerCenter = null;
         }
+
+        private void OnDestroy() => tracked?.Dispose();
+
         private void Update()
         {
             bool available = ui.IsVRLayout && tracked.ReadValue<float>() > .5f;
@@ -45,7 +50,12 @@ namespace ClassroomPrototype
                 return;
             }
             var graphic = hit.gameObject.GetComponent<UnityEngine.UI.Graphic>();
-            if (graphic == null || graphic.canvas == null) return;
+            if (graphic == null || graphic.canvas == null)
+            {
+                if (hitMarker != null) hitMarker.gameObject.SetActive(false);
+                return;
+            }
+            Transform canvasTransform = graphic.canvas.transform;
             var button = hit.gameObject.GetComponentInParent<UnityEngine.UI.Button>();
             bool clickable = button != null && button.IsActive() && button.IsInteractable();
             line.validColorGradient = clickable ? buttonGradient : backgroundGradient;
@@ -54,15 +64,16 @@ namespace ClassroomPrototype
             // clickable location even if the controller ray is hard to judge in VR.
             if (hitMarker == null)
             {
-                hitMarker = MakeMarker(name + " Hit Cursor", graphic.canvas.transform, 14, Color.black);
+                hitMarker = MakeMarker(name + " Hit Cursor", canvasTransform, 14, Color.black);
                 markerCenter = MakeMarker("Center", hitMarker.transform, 8, Color.white);
             }
-            hitMarker.transform.SetParent(graphic.canvas.transform, false);
-            hitMarker.transform.SetAsLastSibling();
-            hitMarker.transform.SetPositionAndRotation(hit.worldPosition - graphic.canvas.transform.forward * .002f,
-                graphic.canvas.transform.rotation);
+            // Reparent only when moving between the menu and subtitle canvases.
+            if (hitMarker.transform.parent != canvasTransform)
+                hitMarker.transform.SetParent(canvasTransform, false);
+            hitMarker.transform.SetPositionAndRotation(hit.worldPosition - canvasTransform.forward * .002f,
+                canvasTransform.rotation);
             hitMarker.material = markerCenter.material = graphic.material;
-            markerCenter.color = clickable ? new Color(.3f, 1f, .8f) : new Color(1f, .72f, .2f);
+            markerCenter.color = clickable ? ButtonColor : BackgroundColor;
             hitMarker.gameObject.SetActive(true);
         }
 

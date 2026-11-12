@@ -755,6 +755,9 @@ GameObject:
   - component: {fileID: 43665383}
   - component: {fileID: 43665384}
   - component: {fileID: 43665385}
+  - component: {fileID: 43665386}
+  - component: {fileID: 43665387}
+  - component: {fileID: 43665388}
   m_Layer: 0
   m_Name: Experience
   m_TagString: Untagged
@@ -777,6 +780,9 @@ MonoBehaviour:
   session: {fileID: 1654904231}
   look: {fileID: 43665383}
   pull: {fileID: 43665378}
+  closeupWindow: {fileID: 43665386}
+  directionHint: {fileID: 43665387}
+  swarmHint: {fileID: 43665388}
   cue: {fileID: 612050836}
   teacherInstruction: {fileID: 1730196738}
   lectureVolumeDuringThoughts: 0.45
@@ -1153,6 +1159,7 @@ MonoBehaviour:
   attentionOffset: {fileID: 1446567729}
   viewCamera: {fileID: 1133813978}
   look: {fileID: 43665383}
+  speedMultiplier: 0.25
 --- !u!4 &43665379
 Transform:
   m_ObjectHideFlags: 0
@@ -1236,7 +1243,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7861f224386073d4db2bc8e325bdf265, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ExperienceModeController
-  requestedMode: 1
+  requestedMode: 0
   desktopView: {fileID: 1133813979}
   vrView: {fileID: 1827564425}
 --- !u!114 &43665384
@@ -1283,6 +1290,72 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.XR.Interaction.Toolkit::UnityEngine.XR.Interaction.Toolkit.XRInteractionManager
   m_StartingHoverFilters: []
   m_StartingSelectFilters: []
+--- !u!114 &43665386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 43665376}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ec052329c3e8a4ea70c900cadce2e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.AttentionCloseupWindow
+  session: {fileID: 1654904231}
+  view: {fileID: 43665383}
+  director: {fileID: 43665377}
+  panelMaterial: {fileID: 2100000, guid: d5b3204922fe1c749ba02957201970a8, type: 2}
+  windowDistance: 2
+  windowWidth: 1.7
+  fadeSeconds: 0.25
+--- !u!114 &43665387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 43665376}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9276ec8c7b48bd449a5d0830cfa8da3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.AttentionDirectionHint
+  session: {fileID: 1654904231}
+  view: {fileID: 43665383}
+  director: {fileID: 43665377}
+  panelMaterial: {fileID: 2100000, guid: d5b3204922fe1c749ba02957201970a8, type: 2}
+  peripheralAngle: 32
+  acquiredAngle: 18
+  acquiredSeconds: 0.3
+  maximumSeconds: 8
+  fadeSeconds: 0.35
+--- !u!114 &43665388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 43665376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d92ab7ed6bcf65645b4cc33ce6f4d4eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.AttentionSwarmHint
+  session: {fileID: 1654904231}
+  view: {fileID: 43665383}
+  director: {fileID: 43665377}
+  swarmMaterial: {fileID: 2100000, guid: 1394980a8a7544445a9423232d13ca8e, type: 2}
+  particleCount: 48
+  peripheralAngle: 27
+  angularRadius: 0.15
+  particleSize: 0.011
+  motionSpeed: 1.4
+  centerDensity: 1.8
+  acquiredAngle: 15
+  acquiredSeconds: 1.2
+  maximumSeconds: 12
+  fadeSeconds: 0.65
 --- !u!1 &48217811
 GameObject:
   m_ObjectHideFlags: 0
@@ -31826,7 +31899,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1636012759}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ab68ce6587aab0146b8dabefbd806791, type: 3}
   m_Name: 
@@ -35442,6 +35515,7 @@ MonoBehaviour:
   seatAnchor: {fileID: 134687114}
   session: {fileID: 1654904231}
   connectionTimeout: 12
+  allowForcedAttentionRotation: 0
 --- !u!114 &1827564426
 MonoBehaviour:
   m_ObjectHideFlags: 0

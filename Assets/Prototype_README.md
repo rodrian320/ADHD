@@ -1,6 +1,24 @@
-# 教室原型：VR 迁移第 3 步 — 空间界面、手柄和黑板文字
+﻿# 教室原型：VR 迁移第 3 步 — 空间界面、手柄和黑板文字
 
 **当前工程支持 Quest Link 的头显预览、空间菜单/字幕和手柄射线，并保留 Desktop 模式。** 迁移前源码基线为 Git 提交 `46d1195`（Version 2）。第 3 步完成 UI 适配和 BoardText 修正；剧情、录音、音量和事件顺序不变。自然注意力引导、舒适度和性能验收仍需后续完善。
+
+2026-11-10 当前实验：**松散的方向性粒子群（PC）**。粒子形成大致的弯曲尖括号趋势，不再排列成两条清晰直线。通过错开的运动相位、宽粒子带、中央填充与轻微漂移打散轮廓，避免形成明确箭头或尖端；保持向目标方向流动、前端淡出后端淡入。保留48个小光点，尺寸0.011。强制转向、方向光和特写窗口停用；当前场景为Desktop。已通过编译和运行截图检查：Builds/Verification/SwarmHint/LooseSwarm.png。
+
+2026-11-09 粒子群实验基础说明：**声音＋运动粒子群**。参考 [HiveFive 作者演示](https://uwe-gruenefeld.de/pub/hivefive-video.mp4) 的运动粒子群表现，自行实现教室适配版；不使用作者的生物运动数据，不宣称复现论文算法或研究效果。
+
+48 个暖金色光点以不同轨迹持续运动。目标不在视野内时，粒子群从靠近视野中央的侧边向外移动；玩家转头让目标进入视野后，粒子群逐渐移到目标前方聚集。只移动粒子，不转动主摄像机；Desktop 鼠标拖动和 VR 头部追踪共用同一实现。笔→背包沿用现有分句切换。现有声音、菜单位置和剧情顺序保持原配置。
+
+**当前参数：Experience → Attention Swarm Hint**：`Particle Count = 48`；`Particle Size = 0.011`（随距离缩放）；`Angular Radius = 0.15`（粒子群范围）；`Motion Speed = 1.4`；`Peripheral Angle = 27°`；面向目标 `15°` 范围内持续 `1.2s` 后确认，至少显示 `2s`；`Maximum Seconds = 12s`；淡入淡出 `0.65s`。暂停隐藏并冻结运动，结束清理，未转头不阻塞剧情。采用单个动态网格及支持双眼实例化的 URP shader，不增加摄像机、AudioListener 或 UI 射线拦截层。实际头显视觉强度和舒适度仍需 Quest 测试。
+
+**切换对比：**停止 Play 后，仅启用 `Attention Swarm Hint`、`Attention Direction Hint`、`Attention Closeup Window` 中的一个。现在场景选择 Desktop，可直接 Play → Begin 测试；头显测试前改 Requested Mode 为 VR。安装/验证脚本在工程根目录 `Tools/VRMigration/InstallSwarmHint.cs`、`VerifySwarmHint.cs`。
+
+以下为上一版方向光提示说明（组件现已停用）：现有事件声音播放时，视野侧边出现暖黄色光晕和小方向标记；玩家朝目标方向观察后淡出。
+
+**参数：**在 Experience 的 `Attention Direction Hint` 组件调整。默认侧边角度 `Peripheral Angle = 32°`（VR），目标朝向范围 `Acquired Angle = 18°`，持续朝向目标 `Acquired Seconds = 0.3s` 后消失，最多显示 `Maximum Seconds = 8s`，淡入淡出 `Fade Seconds = 0.35s`。一次目标确认后不会因再次转开而反复提示；没转向时剧情照常继续。暂停隐藏并冻结提示计时，继续后恢复，结束清除；提示不阻挡手柄/鼠标点击。现有录音、空间音源及音量保持原配置。
+
+**切换实验：**停止 Play 后停用 `Attention Direction Hint`；若要回看特写窗口，再启用 `Attention Closeup Window`，不要同时启用两者。两者均停用时 Desktop 恢复原有自动转向、VR 恢复自由转头和旧提示。当前场景选择 Desktop，直接 Play → Begin 后拖动鼠标可试；头显测试前将 Requested Mode 改为 VR。
+
+已通过编辑器运行检查：帧推进、背后左侧目标方向、摄像机不被转动、暂停/继续、VR 空间层位置、不拦截 UI、朝向目标后淡出且不重复出现、更换目标后重置、超时与结束清理。验证脚本位于工程根目录 `Tools/VRMigration/VerifyDirectionHint.cs`；VR 空间分支使用模拟头部提供器检查，实际双眼显示、声音方向感和舒适度仍需 Quest 实测。
 
 ## Desktop / VR 模式使用
 
@@ -9,7 +27,7 @@
 - **Desktop**：无需头显，Play → Begin。按住鼠标左键拖动观察，R / Face teacher 回正，Esc / Pause 暂停，Continue 继续。不会启动 OpenXR。
 - **VR**：先在头显中进入 Quest Link，再按 Unity Play；连接成功后由头显控制观察。未连接或未获得追踪时，Console 会说明原因并回退到 Desktop。重新连好后停止 Play 再运行。
 - 暂停、结束和开场只控制剧情交互，不停用相机或追踪组件。Desktop 暂停时停止拖动以便操作菜单；头部追踪接口独立于剧情状态。
-- 本轮保留 Desktop 的自动视线引导，十段事件、录音、分句、时间门槛和混音参数不变。自然注意力引导的设计改造安排在后续步骤。
+- 当前特写实验暂时代替 Desktop 的自动视线引导；十段事件、录音、分句、时间门槛和混音参数保留。窗口在 Cue 阶段出现，随后直接进入内容，不再等待原有转头耗时。
 
 `ClassroomViewController` 是剧情使用的统一观察接口；`ExperienceModeController` 负责选择控制器并转发事件。`StudentSeat/AttentionOffset/Main Camera` 上的 `DesktopLookController` 负责鼠标观察。`PhoneLookController` 仅保留给历史场景，当前主场景已移除该组件。开场的背景说明保存在 `PrototypeSession > Introduction Text`，操作说明按实际运行模式追加；结束页也使用对应设备的说明。
 
@@ -24,21 +42,35 @@
 5. 拿起任意手柄，将面板上的落点光标移到 **Begin**，扣下并松开食指扳机开始。命中可用按钮时射线和光标为绿色，命中卡片背景时为黄色，没有命中 UI 时射线为浅蓝色。两只手都可操作 **Pause / stop、Continue、End session、Start again**。按右手 **B** 或左手 **Y** 暂停/继续；开场和结束页仍保持菜单在座位正前方。
 6. 座位或朝向不合适时，坐好、看向前方，点击 **Recenter seat**，或按电脑键盘 **R** 校准。键盘 Space 开始/继续、Esc 暂停仍保留。暂停和结束不会冻结头部追踪；检测到追踪丢失或摘下头显时会暂停剧情，恢复后手动继续。
 
-开场/暂停/结束菜单固定在座位正前方约 2 米，中心与校准后的入座眼高一致，水平朝向黑板中心。位置由 `VRSeatAnchor` 决定，当前中心 `(0, 1.22, 0.85)`，不跟随头部旋转、倾斜或移动；暂停后仍在同一位置。菜单背景接受射线检测但不触发按钮，黄色光标表示背景，绿色光标表示可用按钮。光标位于实际 UI 命中点，并且不拦截点击；射线取消平滑延迟。Begin 之后卡片淡出，保持静音开场。电脑 R 仍可校准座位。对白字幕在视野偏上位置，MY THOUGHTS 在偏下位置，两者保留深色背景和各自标签/样式。字幕距离约 1.6 米，转头超过 20 度后平滑跟随，不随细微头动来回晃动。剧情中射线只在指到 UI 时出现，菜单打开时保持可见。VR 不执行自动视线拉动或抬头动画。
+开场/暂停/结束菜单固定在座位正前方约 2 米，中心与校准后的入座眼高一致，水平朝向黑板中心。位置由 `VRSeatAnchor` 决定，当前中心 `(0, 1.22, 0.85)`，不跟随头部旋转、倾斜或移动；暂停后仍在同一位置。菜单背景接受射线检测但不触发按钮，黄色光标表示背景，绿色光标表示可用按钮。光标位于实际 UI 命中点，并且不拦截点击；射线取消平滑延迟。Begin 之后卡片淡出，保持静音开场。电脑 R 仍可校准座位。对白字幕在视野偏上位置，MY THOUGHTS 在偏下位置，两者保留深色背景和各自标签/样式。字幕距离约 1.6 米，转头超过 20 度后平滑跟随，不随细微头动来回晃动。剧情中射线只在指到 UI 时出现，菜单打开时保持可见。VR 不执行自动转向或开场抬头动画。
 
 布局参数在 **Experience → VR Classroom UI**：`Menu Distance`、`Menu Seat Anchor`、`Subtitle Distance` 和 `Subtitle Follow Angle`。它复用现有 UI 与剧情引用，运行时按模式切换；Desktop 仍保留原 Overlay 布局和鼠标操作。分心提示圈已使用空间面板坐标计算，避免继续套用手机屏幕尺寸。面板渲染在场景物体之上，以免桌椅挡住文字和按钮。
 
 **BoardText** 是 `PlaceholderArt/Room/BoardText` 上的 TextMeshPro 3D 文字：已对齐实际黑板中心 `(0, 2.05, 5.64)`，与黑板表面相距 3 厘米；文字区为 4.8 × 1.4 米，自动字号范围 3.2–4，保持原文。它保留场景深度遮挡，不跟随头部。专用材质 `Art/Prototype/Materials/BoardTextVR.mat` 和 `Classroom/VR Text` shader 加入实例化双眼渲染支持，不修改默认字体材质。之后移动/替换黑板时，可以重新运行 **Prototype → 16 Prepare VR menus and subtitles** 对齐现有黑板；该菜单也可恢复手柄/UI 接线。
 
-第 3 步编辑器检查在 `Builds/Verification/VRMigrationStep3`：安装前后十段事件配置一致；两个手柄的射线经 XRUIInputModule 完成开始、暂停、继续、结束和重试；Y 输入、固定菜单、字幕跟随、分心提示和 Desktop 布局恢复通过。另已通过 Desktop 鼠标拖动、UI 排除、R/Esc、继续按钮和回退检查。初轮 Link 用户反馈射线可见，但 Begin 点不了、菜单与黑板文字角度异常；模拟测试通过不代表真机问题已解决。
+## 第 3 步验收与代码整理（2026-11-05）
 
-本轮修正：`ClassroomVRText.shader` 和 `ClassroomVRPanel.shader` 改用 URP `Core.hlsl` 的逐眼坐标变换，替换旧 `UnityCG` 渲染路径；旧管线与 URP 的立体矩阵缓冲布局不同。文字、背景及射线现在采用与教室一致的渲染管线。黑板文字本身的世界旋转已与黑板一致，因此保留现有几何对齐。参考 [Unity 官方 URP shader 迁移说明](https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/universal-render-pipeline/introduction/installing-and-configuring-urp/upgrading-from-birp/upgrade-shaders/birp-urp-custom-shader-upgrade-guide)。`UI-RawInput.txt` 记录补充检查：模拟原始扳机值通过实际 InputAction 绑定进入 XRUIInputModule；在头部俯仰 37°、水平 32°、侧倾 12° 时，菜单位于视线中心且朝向一致，Begin 和双手操作通过。Shader 编译及 Desktop 布局恢复通过；修复后的真实手柄点击、双眼对齐及佩戴舒适度仍待头显复测。
+用户已确认真实 Quest 手柄可以正常点击，黑板文字此前也已确认正常。主菜单固定于座位正前方；射线使用真实命中光标，黄色代表背景，绿色代表可用按钮。第 3 步交互基础已完成，完整剧情的 VR 注意力引导、舒适度和性能仍待下一步验收。
 
-后续用户已确认黑板文字正常，但菜单偏低且射线仍穿透，因此补做菜单跟随及卡片背景检测。`TrackedMenu.txt` 是最新检查，保留 QuestUIPointer 与 TrackedPoseDriver 启用，通过完整模拟追踪、姿态和扳机输入验证：朝下启动后回到视线前方、卡片空白命中、可见射线端点停在按钮、悬停及按住扳机时稳定、转头跟随、Begin/Pause/Continue/Y/End，以及追踪丢失后恢复点击、Desktop 布局恢复。真实 Quest 手柄点击仍需本轮头显复测，不能用模拟结果替代。
+已移除临时输入记录器、一次性射线/按键探针，以及检查旧菜单跟随行为的重复测试；不会再自动写入输入诊断日志。旧日志和验证报告保留为历史证据。当前菜单回归入口为 `Tools/VRMigration/VerifyFixedMenu.cs`：`PrepareDesktop` 在 Edit 模式准备，进入 Play 后运行 `Run`，检查双手点击、固定菜单、真实落点光标、追踪丢失/恢复和 Desktop 布局恢复。运行结束后停止 Play，并用 `InspectQuestLink.Prepare` 恢复保存的 VR 模式。测试为模拟输入，不能代替真实头显舒适度和性能验收。
 
-2026-11-02 真机诊断：原始左手扳机和 Unity 按键绑定均有正常按下值；用户操作期间的 UI DOWN/UP 命中对象为 `Card`，并非 `BeginOrContinue`。旧版任意 UI 命中都会变绿，无法区分背景与按钮。本轮增加真实命中光标和黄/绿区分，取消射线平滑，并按用户要求取消主菜单视线跟随。`FixedMenu.txt` 已通过完整模拟控制器检查：固定位置不随转头/移动变化、光标与命中点重合、不拦截射线、按钮操作及 Desktop 恢复。真实头显点击是否恢复仍待佩戴复测，不能用模拟结果替代。
+保留的工具入口：
 
-编辑器菜单 **Prototype → 17 Record VR UI diagnostics** 开启后记录每次 Play 的前 5 分钟，输出到工程根目录 `Logs/VR-UI-input.txt`；按项目保存开关，重开 Unity 后仍保留。记录在运行时输入阶段采样，避免 Editor 独立输入缓冲区产生假零值，包含追踪、扳机、实际 UI 命中对象和可见射线端点。通过 **Prototype → Stop VR UI diagnostics** 停止。专项点击记录工具 `Tools/VRMigration/WatchUIClick.cs` 可在 Play 中临时启用，输出 `Logs/VR-click-events.txt`，包含实际 DOWN/UP/CLICK 的目标；停止 Play 后自动解绑。
+- `InspectQuestLink`：设置 VR 模式、检查实际 Link 连接。
+- `InstallAndVerifyDesktop` / `InstallAndVerifyVRUI`：安装接线及验证；日常运行不需要重复安装。
+- `VerifyQuestPreviewSettings` / `VerifyQuestPreviewModes`：XR 配置和模式切换检查。
+- `VerifyViewModes` / `VerifyVRDesktopRegression`：视角输入、暂停、回退与追踪保护检查。
+- `InspectClassroomUI`：只读检查 UI 层级与布局。
+
+旧 `PhoneLookController` 与分阶段搭建工具仍有明确引用关系，因此保留；它不挂在当前主场景上。不要单独删除它，否则旧场景生成流程会编译失败。
+
+## 接下来的迁移顺序
+
+1. **第 4 步：VR 自然注意力引导。** 逐个检查十段事件的声源位置、人物动作、提示和触发时机。声音与动作先吸引注意，玩家自行转头；该方案使用自由转头的 VR 模式。重点验证后排聊天、桌面笔→地面背包、手机、老师与同学问答、喷嚏、时钟及窗外汽车。为“玩家没看向目标”增加明确的等待上限和继续策略，避免卡住或跳过关键对白。
+2. **完整流程与舒适度。** 戴头显从 Begin 到结束走完一轮，检查座位尺度、后排转头幅度、桌下目标可见性、字幕阅读、对白与内心声音的区分；覆盖暂停/继续、摘戴、重新开始。
+3. **PC VR 性能与发布包。** 在目标电脑上测量帧率、CPU/GPU 帧耗时和内存，检查声音及双眼渲染，再制作 Windows PC VR 包，通过 Quest Link 运行。Quest 一体机独立运行属于另一个构建目标，后续需要时再配置。
+
+美术可以在第 4 步确认后逐步替换：优先保证声源位置与可见角色/道具一致、人物动作清楚、教室尺度合理。先用现有占位素材验证体验。
 
 Touch / Touch Plus 配置已保存；手动 OpenXR 初始化退出清理已验证，停止 Play 后释放 loader。此前短暂连接等待后，已再次确认实际 Link 的追踪及立体渲染正常。布局预览为 `VR-Introduction.png`、`VR-Captions-Board.png`。实现参考 [Unity 官方 XR UI 示例](https://github.com/Unity-Technologies/XR-Interaction-Toolkit-Examples/blob/main/Documentation/UI-2D.md)，具体 API 以本工程 XRI 3.7.0 包源码为准。
 
