@@ -77,6 +77,7 @@ public static class ClassroomPrototypeStep5Setup
         Undo.CollapseUndoOperations(undoGroup);
         PlayerSettings.Android.bundleVersionCode = Mathf.Max(5, PlayerSettings.Android.bundleVersionCode);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = people[0].gameObject;

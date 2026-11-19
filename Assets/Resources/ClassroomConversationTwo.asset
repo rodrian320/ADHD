@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb4aed0cd354efa4898883d51ce29c5f, type: 3}
+  m_Name: ClassroomConversationTwo
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ClassroomConversation
+  schemaVersion: 3
+  conversationId: missing_assignment
+  difficultyLabel: Task paralysis / Time blindness / Executive dysfunction / Rejection
+    sensitivity
+  mode: 0
+  introductionSequence: {fileID: 0}
+  introduction:
+  - speaker: Teacher
+    role: 1
+    text: We don't have to figure everything out right now. Which part feels hardest?
+    voice: {fileID: 8300000, guid: 2f00a86536e818d42acba8d419559b3c, type: 3}
+    pose: 0
+    seconds: 0
+    pauseBeforeSeconds: 0
+    holdAfterSeconds: 0.4
+  - speaker: Aaron
+    role: 0
+    text: I don't really know where to start. I think about everything I have to
+      do, and then I run out of time.
+    voice: {fileID: 8300000, guid: 9d3ff6c15758107418cf1e5c8c4cb502, type: 3}
+    pose: 1
+    seconds: 0
+    pauseBeforeSeconds: 0.7
+    holdAfterSeconds: 0.4
+  - speaker: Aaron
+    role: 0
+    text: Then I know you'll be disappointed that it isn't done, so I keep avoiding
+      it.
+    voice: {fileID: 8300000, guid: 65e09e0fb22e82b45b7f765885c4f601, type: 3}
+    pose: 2
+    seconds: 0
+    pauseBeforeSeconds: 0.7
+    holdAfterSeconds: 0.4
+  responses:
+  - id: manage_time_better
+    text: You had enough time. You need to manage it better and make yourself start
+      earlier.
+    teacherVoice: {fileID: 8300000, guid: ff8519586c076ba43bd744f6ec1f2966, type: 3}
+    choiceText: 
+    consequence:
+    - speaker: Aaron
+      role: 0
+      text: I know. I'll try harder next time.
+      voice: {fileID: 8300000, guid: a4dbceaec4345a347b74a22efc4d32ea, type: 3}
+      pose: 2
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    finalPose: 2
+    explanationTitle: Still without a starting point
+    explanation: Aaron already knew that the assignment mattered. Starting felt overwhelming,
+      and judging how much time remained was difficult. General advice to try harder
+      or manage time better does not give him a clearer starting point. Feeling blamed
+      can also make him less willing to explain the problem or ask for help.
+    allowsProgress: 0
+    difficultyLabel: Task paralysis / Time blindness / Rejection sensitivity
+    primaryDifficultyLabel: Task paralysis
+    endAction: 2
+    reactionSeconds: 3.5
+  - id: choose_first_step_together
+    text: It sounds like getting started and organizing the steps felt overwhelming.
+      Would it help if we chose the first step together?
+    teacherVoice: {fileID: 8300000, guid: 70519e25dc3f9b44d9c63ad45caeef9d, type: 3}
+    choiceText: It sounds overwhelming. Would it help if we chose the first step
+      together?
+    consequence:
+    - speaker: Aaron
+      role: 0
+      text: I could read the first question and write down a few ideas.
+      voice: {fileID: 8300000, guid: 0f927208a57a2cd479b2d389c940ee5d, type: 3}
+      pose: 3
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    - speaker: Teacher
+      role: 1
+      text: Sounds like a good starting point. Let's check in again later.
+      voice: {fileID: 8300000, guid: 8e9bd2e461def354394870e4f4d22b41, type: 3}
+      pose: 3
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    finalPose: 3
+    explanationTitle: A first step and a check-in
+    explanation: Wanting to complete an assignment and being able to begin it are
+      not always the same. Choosing one first step reduces the number of decisions
+      Aaron must manage. The teacher avoids blame and offers a check-in, helping
+      Aaron stay involved in solving the problem and leave with a specific plan.
+    allowsProgress: 1
+    difficultyLabel: Task paralysis / Time blindness / Executive dysfunction / Rejection
+      sensitivity
+    primaryDifficultyLabel: Task paralysis
+    endAction: 2
+    reactionSeconds: 3.5
+  minimumTextSeconds: 3
+  charactersPerSecond: 14
+  audioReadingHoldSeconds: 0.25
+  minimumAdvanceSeconds: 0.25

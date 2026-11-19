@@ -79,6 +79,7 @@ public static class ClassroomPrototypeVRUISetup
         data.ApplyModifiedPropertiesWithoutUndo();
         FitBoardText(shader);
         EditorSceneManager.MarkSceneDirty(scene);
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
         Debug.Log("VR UI installed: spatial menus, subtitles, two controller pointers and fitted board text.");

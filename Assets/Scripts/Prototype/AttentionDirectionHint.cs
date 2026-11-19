@@ -20,6 +20,7 @@ namespace ClassroomPrototype
         private DirectionGlowGraphic glow;
         private Transform target;
         private int eventIndex = -1;
+        private int playbackRevision = -1;
         private float elapsed, dwell;
         private bool acquired;
         private Vector2 direction = Vector2.right;
@@ -54,10 +55,11 @@ namespace ClassroomPrototype
                 return;
             }
             Transform next = director.GuidanceTarget;
-            if (next != null && (next != target || eventIndex != director.DistractionIndex))
+            if (next != null && (next != target || eventIndex != director.DistractionIndex || playbackRevision != director.PlaybackRevision))
             {
                 target = next;
                 eventIndex = director.DistractionIndex;
+                playbackRevision = director.PlaybackRevision;
                 elapsed = dwell = 0;
                 acquired = false;
                 if (group != null) group.alpha = 0;

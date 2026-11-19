@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb4aed0cd354efa4898883d51ce29c5f, type: 3}
+  m_Name: ClassroomOpeningMeeting
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ClassroomConversation
+  schemaVersion: 3
+  conversationId: opening_missing_assignment
+  difficultyLabel: 
+  mode: 1
+  introductionSequence: {fileID: 11400000, guid: 01b703da8a856444192c9c808da2df37, type: 2}
+  introduction:
+  - speaker: Teacher
+    role: 1
+    text: Aaron, you're the only one who hasn't handed in the assignment. Can you
+      tell me what happened?
+    voice: {fileID: 8300000, guid: 794b615a7d503c5478b7af971946faeb, type: 3}
+    pose: 0
+    seconds: 0
+    pauseBeforeSeconds: 0
+    holdAfterSeconds: 0.4
+  - speaker: Aaron
+    role: 0
+    text: I'm sorry, Mr. Jason. I was going to do it.
+    voice: {fileID: 8300000, guid: 542c91b69e5def14ebfa20d0a15f3a9d, type: 3}
+    pose: 1
+    seconds: 0
+    pauseBeforeSeconds: 0
+    holdAfterSeconds: 0.4
+  - speaker: Teacher
+    role: 1
+    text: You seemed to understand it in class. I'm not sure what's getting in the
+      way.
+    voice: {fileID: 8300000, guid: 9f0abaa5612dfab4ba180b6622979ccb, type: 3}
+    pose: 1
+    seconds: 0
+    pauseBeforeSeconds: 0
+    holdAfterSeconds: 0.4
+  - speaker: Teacher
+    role: 1
+    text: Aaron?
+    voice: {fileID: 8300000, guid: afe3bf8bf1208244f99004192a1ee0b8, type: 3}
+    pose: 2
+    seconds: 0
+    pauseBeforeSeconds: 1.4
+    holdAfterSeconds: 0.4
+  - speaker: Teacher
+    role: 1
+    text: Are you listening?
+    voice: {fileID: 8300000, guid: a008c51ec852e9e40b42df3f5499a526, type: 3}
+    pose: 2
+    seconds: 0
+    pauseBeforeSeconds: 0.7
+    holdAfterSeconds: 0.4
+  responses: []
+  minimumTextSeconds: 3
+  charactersPerSecond: 14
+  audioReadingHoldSeconds: 0.25
+  minimumAdvanceSeconds: 0.25

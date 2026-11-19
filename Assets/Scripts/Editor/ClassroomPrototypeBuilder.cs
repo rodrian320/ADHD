@@ -145,6 +145,7 @@ public static class ClassroomPrototypeBuilder
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         PlayerSettings.productName = "Classroom Prototype";
         PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Android, "com.artistsv2.classroomprototype");
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(scene, ScenePath);
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) }
             .Concat(EditorBuildSettings.scenes.Where(s => s.path != ScenePath)).ToArray();

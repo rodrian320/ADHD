@@ -36,6 +36,7 @@ public static class ClassroomPrototypeStudentAppearance
         Style(people,"BackStudent1",coral,"Bob",brown);
         Style(people,"BackStudent2",plum,null,null);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Selection.activeGameObject=people.gameObject;
@@ -94,6 +95,7 @@ public static class ClassroomPrototypeStudentAppearance
             ConfigureBob(head,head.Find("HairStyle"),head.Find("Hair").GetComponent<Renderer>().sharedMaterial);
         }
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene()); AssetDatabase.SaveAssets();
     }
 

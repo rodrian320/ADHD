@@ -16,7 +16,10 @@ public static class ClassroomPrototypeBuild
             throw new BuildFailedException("Stop Play mode before building Android.");
         Scene scene = SceneManager.GetActiveScene();
         if (scene.path == ClassroomPrototypeBuilder.ScenePath && scene.isDirty)
+        {
+            PrototypeConfigurationSetup.ConfigureScene();
             EditorSceneManager.SaveScene(scene);
+        }
 
         string output = "Builds/Android/ClassroomPrototype.apk";
         string[] arguments = Environment.GetCommandLineArgs();

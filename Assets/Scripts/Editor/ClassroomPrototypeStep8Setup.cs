@@ -193,6 +193,7 @@ public static class ClassroomPrototypeStep8Setup
         data.ApplyModifiedProperties();
         PlayerSettings.Android.bundleVersionCode = Mathf.Max(8,PlayerSettings.Android.bundleVersionCode);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = director.gameObject;

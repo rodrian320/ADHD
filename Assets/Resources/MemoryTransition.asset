@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61efcf12751d1cc4188c7e9c2c833050, type: 3}
+  m_Name: MemoryTransition
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.MemoryTransitionProfile
+  fadeOutSeconds: 4.436269
+  revealSeconds: 1.7
+  soundLeadDelay: 0.45
+  soundFadeSeconds: 0.65
+  previewLectureGain: 0.18
+  edgeStrength: 0.8
+  desktopPushDistance: 0.18
+  desktopFocusBlend: 0.35
+  edgeColor: {r: 0.015, g: 0.025, b: 0.035, a: 1}
+  coverSortingOrder: 32761
+  vrCanvasSize: {x: 4096, y: 4096}
+  vrCanvasScale: 0.0002
+  vrCanvasDistance: 0.2
+  authoringRevision: 1

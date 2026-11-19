@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ff8464905b974245a8efc442ba12bb5, type: 3}
+  m_Name: ClassroomQuizTwo
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ClassroomQuiz
+  quizId: missing_assignment_understanding
+  title: Learning check 2
+  questions:
+  - id: starting_barrier
+    prompt: Why was telling Aaron to manage his time better not enough to help him?
+    answers:
+    - id: importance
+      text: Aaron did not know that the assignment was important.
+      correct: 0
+      feedback: Aaron already knew it mattered. He needed help identifying a manageable
+        starting point.
+    - id: starting_and_organizing
+      text: The advice did not address his difficulty beginning and organizing the
+        task.
+      correct: 1
+      feedback: Aaron already understood that the assignment mattered. He needed
+        help identifying a manageable starting point.
+    - id: longer_deadline
+      text: Aaron needed a longer deadline for every assignment.
+      correct: 0
+      feedback: 'A different deadline alone would not identify the barrier shown
+        here: getting started and organizing the work.'
+    - id: teacher_does_work
+      text: The teacher needed to complete the first question for him.
+      correct: 0
+      feedback: Aaron could do the work. Choosing a first step together offered structure
+        without doing it for him.
+  - id: missing_assignment_difficulties
+    prompt: Which difficulties contributed most directly to the missing assignment?
+    answers:
+    - id: task_and_time
+      text: Task paralysis and time blindness
+      correct: 1
+      feedback: Starting felt overwhelming, while judging how much time had passed
+        or remained was difficult.
+    - id: hearing_and_tiredness
+      text: Hearing loss and physical tiredness
+      correct: 0
+      feedback: The scene does not establish these as causes. It shows difficulty
+        beginning and tracking time.
+    - id: defiance
+      text: Lack of interest and defiance
+      correct: 0
+      feedback: Aaron wanted to do the work. Avoidance alone did not show a lack
+        of concern or deliberate defiance.
+    - id: reading_and_attendance
+      text: Reading difficulty and poor attendance
+      correct: 0
+      feedback: The scene does not establish these as causes. Aaron described getting
+        stuck before beginning and losing track of time.
+  - id: first_step_effect
+    prompt: What did choosing one first step help Aaron do?
+    answers:
+    - id: avoid
+      text: Avoid the assignment
+      correct: 0
+      feedback: The chosen step gave Aaron a place to begin the assignment rather
+        than avoid it.
+    - id: begin
+      text: Begin without organizing the entire task at once
+      correct: 1
+      feedback: Choosing one step reduced the number of decisions Aaron needed to
+        manage before beginning.
+    - id: teacher_responsibility
+      text: Make the teacher responsible for the work
+      correct: 0
+      feedback: Aaron still did the work. The teacher helped him identify a starting
+        point and offered a check-in.
+    - id: finish_immediately
+      text: Finish the complete assignment immediately
+      correct: 0
+      feedback: One step did not finish the whole task. It made beginning more manageable.
+  - id: supportive_response
+    prompt: What would be the most supportive response in a similar situation?
+    answers:
+    - id: try_harder
+      text: You need to try harder next time.
+      correct: 0
+      feedback: This does not identify what is making the task difficult. Ask about
+        the barrier and choose a manageable first step.
+    - id: compare
+      text: Everyone else completed the assignment.
+      correct: 0
+      feedback: Comparison can add embarrassment without clarifying the barrier.
+        Ask what feels difficult and offer structure.
+    - id: ask_and_choose
+      text: What part feels difficult, and can we choose the first step together?
+      correct: 1
+      feedback: Asking about the barrier and identifying one first step supports
+        the student without assuming a lack of effort.
+    - id: already_understand
+      text: You should already understand what to do.
+      correct: 0
+      feedback: Assuming understanding does not resolve the difficulty. A question
+        about the barrier can open a more useful conversation.

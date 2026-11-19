@@ -14,6 +14,9 @@ namespace ClassroomPrototype
         [SerializeField] private TMP_Text body;
         [SerializeField, Min(0.05f)] private float fadeSeconds = 0.2f;
         [SerializeField, Min(0)] private float holdAfterSpeech = 1f;
+        [SerializeField, Min(16)] private int maximumPhraseCharacters = 90;
+
+        [SerializeField] private SubtitleTypewriter typewriter = new SubtitleTypewriter();
 
         private string[] sentences = Array.Empty<string>();
         private float[] starts = Array.Empty<float>();
@@ -23,6 +26,20 @@ namespace ClassroomPrototype
         public int SentenceIndex { get; private set; } = -1;
 
         private void Awake() => Hide();
+
+        public bool ValidateText(string text, out string reason)
+        {
+            reason = string.Empty;
+            if (string.IsNullOrWhiteSpace(text)) return true;
+            var phrases = text.Contains("\n") ? text.Split('\n') : Regex.Split(text, @"(?<=[.!?。！？])\s*");
+            foreach (var phrase in phrases)
+            {
+                if (phrase.Trim().Length <= maximumPhraseCharacters && Regex.Matches(phrase, @"[.!?。！？]+").Count <= 2) continue;
+                reason = "Split the thought into shorter phrases, each with at most two sentences and " + maximumPhraseCharacters + " characters.";
+                return false;
+            }
+            return true;
+        }
 
         public void Show(string text, AudioSource source, float[] sentenceStarts, float availableSeconds)
         {
@@ -66,6 +83,7 @@ namespace ClassroomPrototype
             body.alpha = 1;
             card.alpha = 0;
             card.gameObject.SetActive(true);
+            typewriter.Apply(body, 0, starts.Length > 1 ? starts[1] : duration);
         }
 
         private void LateUpdate()
@@ -89,6 +107,7 @@ namespace ClassroomPrototype
                 SentenceIndex = index;
                 body.text = sentences[index];
             }
+            typewriter.Apply(body, elapsed - starts[index], (index + 1 < starts.Length ? starts[index + 1] : duration) - starts[index]);
             float fade = Mathf.Max(0.05f, fadeSeconds);
             card.alpha = Mathf.Min(Mathf.Clamp01(elapsed / fade), Mathf.Clamp01((duration - elapsed) / fade));
             float phraseIn = index == 0 ? 1 : Mathf.Clamp01((elapsed - starts[index]) / fade);

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abb97b66ca852a441ba5e34870525c23, type: 3}
+  m_Name: ExperienceComfort
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ExperienceComfortProfile
+  title: Open Tabs
+  setupTitle: Get comfortable
+  settingsTitle: Settings
+  instructions: Adjust your comfort settings.
+  practicePrompt: Point and select to practice.
+  practiceComplete: Ready when you are.
+  subtitleLabel: Subtitle size
+  dialogueLabel: Dialogue volume
+  effectsLabel: Sound effects
+  visualLabel: Reduced visual intensity
+  audioLabel: Reduced audio intensity
+  handLabel: Preferred controller
+  instantSubtitlesLabel: Instant subtitles
+  settingsAction: Settings
+  exitAction: Exit Experience
+  restartSceneAction: Restart Scene
+  resetAction: Reset seated view
+  practiceAction: Test selection
+  beginAction: Begin story
+  backAction: Back
+  enabledLabel: On
+  disabledLabel: Off
+  leftLabel: Left
+  rightLabel: Right
+  eitherLabel: Either
+  subtitleSizeNames:
+  - Small
+  - Standard
+  - Large
+  subtitleSizeScales:
+  - 0.85
+  - 1
+  - 1.15
+  defaultDialogueVolume: 1
+  defaultEffectsVolume: 1
+  defaultSubtitleSize: 1
+  volumeStep: 0.1
+  reducedVisualScale: 0.35
+  reducedEffectVolume: 0.45
+  reducedAudioFadeRate: 1
+  audioGainFadeSeconds: 0.15
+  preferredPointerScale: 1.2

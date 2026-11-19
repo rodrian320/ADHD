@@ -39,6 +39,7 @@ public static class ClassroomPrototypeClockSetup
         Undo.RecordObject(secondMesh,"Improve second hand visibility");
         var scale = secondMesh.localScale; scale.x = .018f; secondMesh.localScale = scale;
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = clock;

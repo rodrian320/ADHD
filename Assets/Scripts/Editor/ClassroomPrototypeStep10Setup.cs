@@ -64,6 +64,7 @@ public static class ClassroomPrototypeStep10Setup
         for(int col=0;col<3;col++) Quiet(people,"BackStudent"+col,new Vector3((col-1)*2.5f,0,-5.65f),4+col);
         PlayerSettings.Android.bundleVersionCode=Mathf.Max(10,PlayerSettings.Android.bundleVersionCode);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene()); AssetDatabase.SaveAssets();
         Selection.activeGameObject=Require("StudentSeat").gameObject;
     }

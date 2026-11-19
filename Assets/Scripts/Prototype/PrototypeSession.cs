@@ -22,22 +22,52 @@ namespace ClassroomPrototype
         [SerializeField] private ClassroomOpeningSequence opening;
         [SerializeField] private CanvasGroup sessionPanelGroup;
         [SerializeField] private CanvasGroup arrivalHint;
-        [SerializeField] private string introductionTitle = "Classroom Experience - Context";
-        [SerializeField, TextArea(5, 10)] private string introductionText = IntroductionText;
+        [SerializeField] private ExperienceUIContent presentation;
+        [SerializeField] private string introductionTitle;
+        [SerializeField, TextArea(5, 10)] private string introductionText;
+        [SerializeField] private bool showSceneBehindIntroduction;
+        [SerializeField, Min(.01f)] private float arrivalHintSeconds = 2.5f, arrivalHintFadeSeconds = .7f;
+        [SerializeField] private Key pauseKey = Key.Escape;
+        [SerializeField] private ClassroomPerspectiveController perspective;
+        [SerializeField] private ExperienceMenuController menus;
+        [SerializeField] private GameObject conversationPanel;
+        [SerializeField] private UnityEngine.UI.Button conversationContinue;
+        [SerializeField] private UnityEngine.UI.Button conversationPause;
+        [SerializeField] private UnityEngine.UI.Button conversationRecenter;
 
         private bool paused;
         private Rect previousSafeArea;
         private Vector2Int previousScreenSize;
         private string previousHint;
         private float arrivalHintRemaining;
+        private System.Action flowContinue;
+        private string flowTitle, flowMessage, flowAction;
+        private bool flowUsesConversation;
+        private GameObject customFlowPanel;
+        private GameObject completionDisplay;
+        public bool IsCompletionMenuOpen { get; private set; }
 
         public bool IsRunning { get; private set; }
         public bool IsOpening { get; private set; }
+        public bool IsClassroomPreview { get; private set; }
         public bool IsPaused => paused;
+        public bool IsFlowStep => flowContinue != null;
+        public bool IsSettingsOpen => menus != null && menus.IsOpen;
+        public bool CanInteractWithFlow => IsFlowStep && !paused && !IsDeveloperMenuOpen && !IsTransitioning && !IsSettingsOpen;
+        public bool IsClassroomActive => !IsFlowStep && (IsRunning || IsOpening || paused || IsTransitioning);
+        public bool CanPause => IsRunning || IsOpening || IsFlowStep || IsTransitioning;
+        public bool IsTransitioning { get; private set; }
+        public bool IsViewReady => !(look is ExperienceModeController mode) || mode.IsReady;
+        public bool IsDeveloperMenuOpen { get; internal set; }
         public event System.Action SessionStarted;
         public event System.Action SessionPaused;
         public event System.Action SessionResumed;
         public event System.Action SessionEnded;
+        public event System.Action ClassroomExited;
+        public event System.Action ClassroomCompleted;
+        public event System.Action FlowStepExited;
+        public event System.Action ExperienceStartRequested;
+        public event System.Action ClassroomPreviewStarted;
 
         private void OnEnable()
         {
@@ -47,19 +77,28 @@ namespace ClassroomPrototype
             endButton.onClick.AddListener(EndSession);
             recenterButton.onClick.AddListener(look.Recenter);
             pauseButton.onClick.AddListener(PauseSession);
+            if (conversationContinue != null) conversationContinue.onClick.AddListener(BeginOrResume);
+            if (conversationPause != null) conversationPause.onClick.AddListener(PauseSession);
+            if (conversationRecenter != null) conversationRecenter.onClick.AddListener(look.Recenter);
             ShowIntroduction();
         }
 
         private void OnDisable()
         {
+            HideCompletionPanel();
             if (look is ExperienceModeController mode) mode.Ready -= OnViewReady;
             primaryButton.onClick.RemoveListener(BeginOrResume);
             endButton.onClick.RemoveListener(EndSession);
             recenterButton.onClick.RemoveListener(look.Recenter);
             pauseButton.onClick.RemoveListener(PauseSession);
+            if (conversationContinue != null) conversationContinue.onClick.RemoveListener(BeginOrResume);
+            if (conversationPause != null) conversationPause.onClick.RemoveListener(PauseSession);
+            if (conversationRecenter != null) conversationRecenter.onClick.RemoveListener(look.Recenter);
             // Opening callbacks cannot survive a script reload. Restart from Begin
             // instead of leaving the panel waiting for a callback that was discarded.
             IsRunning = IsOpening = paused = false;
+            flowContinue = null;
+            if (perspective != null) perspective.CancelTransition();
             if (opening != null)
                 opening.Cancel();
             look.SetSessionInputEnabled(false);
@@ -69,7 +108,7 @@ namespace ClassroomPrototype
         private void Update()
         {
             ApplySafeArea();
-            string hint = IsOpening ? "Settling into your seat..." : look.InputHint;
+            string hint = IsOpening ? presentation.openingHint : look.InputHint;
             if (previousHint != hint)
             {
                 previousHint = hint;
@@ -80,15 +119,37 @@ namespace ClassroomPrototype
             if (arrivalHint != null && IsRunning && arrivalHintRemaining > 0)
             {
                 arrivalHintRemaining = Mathf.Max(0, arrivalHintRemaining - Time.unscaledDeltaTime);
-                arrivalHint.alpha = Mathf.Clamp01(arrivalHintRemaining / 0.7f);
+                arrivalHint.alpha = Mathf.Clamp01(arrivalHintRemaining / arrivalHintFadeSeconds);
             }
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && (IsRunning || IsOpening))
+            if (Keyboard.current != null && Keyboard.current[pauseKey].wasPressedThisFrame && CanPause)
                 PauseSession();
         }
 
         public void BeginOrResume()
         {
+            if (IsDeveloperMenuOpen || IsCompletionMenuOpen || IsSettingsOpen) return;
             if (look is ExperienceModeController mode && !mode.IsReady) return;
+            if (IsTransitioning)
+            {
+                if (paused)
+                {
+                    paused = false;
+                    HidePresentation();
+                    SessionResumed?.Invoke();
+                }
+                return;
+            }
+            if (IsFlowStep)
+            {
+                if (paused)
+                {
+                    paused = false;
+                    ShowCurrentFlowStep();
+                    SessionResumed?.Invoke();
+                }
+                else flowContinue.Invoke();
+                return;
+            }
             if (paused && IsOpening)
             {
                 paused = false;
@@ -106,6 +167,12 @@ namespace ClassroomPrototype
             }
             if (IsRunning)
                 return;
+            if (!paused && ExperienceStartRequested != null)
+            {
+                if (menus != null && menus.TryOpenSetup()) return;
+                ExperienceStartRequested.Invoke();
+                return;
+            }
             if (!paused && opening != null)
             {
                 IsOpening = true;
@@ -119,6 +186,18 @@ namespace ClassroomPrototype
 
         private void BeginLesson(bool resuming, bool resetView)
         {
+            if (!resuming && perspective != null && perspective.IsTeacherView)
+            {
+                IsOpening = false;
+                perspective.EnterStudentView(() => BeginLessonCore(false, resetView));
+                return;
+            }
+            BeginLessonCore(resuming, resetView);
+        }
+
+        private void BeginLessonCore(bool resuming, bool resetView)
+        {
+            IsClassroomPreview = false;
             IsOpening = false;
             look.SetSessionInputEnabled(true);
             if (resetView)
@@ -127,11 +206,12 @@ namespace ClassroomPrototype
             IsRunning = true;
             sessionPanel.SetActive(false);
             hud.SetActive(true);
+            if (conversationPanel != null) conversationPanel.SetActive(false);
             primaryButton.interactable = true;
             recenterButton.interactable = true;
             if (!resuming && arrivalHint != null)
             {
-                arrivalHintRemaining = 2.5f;
+                arrivalHintRemaining = arrivalHintSeconds;
                 arrivalHint.alpha = 1;
             }
             if (resuming)
@@ -142,55 +222,184 @@ namespace ClassroomPrototype
 
         public void PauseSession()
         {
-            if (paused || (!IsRunning && !IsOpening))
+            if (paused || !CanPause)
                 return;
             IsRunning = false;
             paused = true;
             look.SetSessionInputEnabled(false);
             if (IsOpening)
                 opening.Pause();
-            ShowPanel("Paused", "Take a break whenever you need.\nYou can continue or end the session here.", "Continue", true);
+            ShowPanel(presentation.pausedTitle, presentation.pausedMessage, presentation.continueAction, true);
             if (!IsOpening)
                 SessionPaused?.Invoke();
         }
 
         public void EndSession()
         {
+            IsClassroomPreview = false;
+            if (menus != null) menus.Close(false);
+            HideCompletionPanel();
+            if (perspective != null) perspective.CancelTransition();
             HideArrivalHint();
             IsRunning = false;
             paused = false;
             IsOpening = false;
+            flowContinue = null;
             if (opening != null)
                 opening.Cancel();
             look.SetSessionInputEnabled(false);
-            ShowPanel("Session ended", look.EndInstructions, "Start again", false);
+            ShowPanel(presentation.endedTitle, look.EndInstructions, presentation.restart, false);
             SessionEnded?.Invoke();
+        }
+
+        // Classroom completion is a hand-off, not the end of the whole experience.
+        public void CompleteClassroom()
+        {
+            if (!IsClassroomActive) return;
+            StopClassroom();
+            if (ClassroomCompleted != null) ClassroomCompleted.Invoke();
+            else EndSession(); // Preserve older scenes without a flow controller.
+        }
+
+        public void ShowFlowStep(string heading, string body, string action, System.Action onContinue, bool useConversation = false, GameObject customPanel = null, bool preservePreview = false)
+        {
+            if (onContinue == null) throw new System.ArgumentNullException(nameof(onContinue));
+            StopClassroom(preservePreview);
+            flowTitle = heading;
+            flowMessage = body;
+            flowAction = action;
+            flowContinue = onContinue;
+            flowUsesConversation = useConversation;
+            customFlowPanel = customPanel;
+            ShowCurrentFlowStep();
+        }
+
+        private void ShowCurrentFlowStep()
+        {
+            if (customFlowPanel != null)
+            {
+                sessionPanel.SetActive(false);
+                hud.SetActive(false);
+                if (conversationPanel != null) conversationPanel.SetActive(false);
+                customFlowPanel.SetActive(!IsTransitioning);
+                look.SetSessionInputEnabled(!IsTransitioning && !paused);
+                return;
+            }
+            if (flowUsesConversation && conversationPanel != null)
+            {
+                sessionPanel.SetActive(false);
+                hud.SetActive(false);
+                conversationPanel.SetActive(!IsTransitioning);
+                look.SetSessionInputEnabled(!IsTransitioning && !paused);
+            }
+            else ShowPanel(flowTitle, flowMessage, flowAction, true);
+        }
+
+        private void HidePresentation()
+        {
+            if (customFlowPanel != null) customFlowPanel.SetActive(false);
+            sessionPanel.SetActive(false);
+            hud.SetActive(false);
+            if (conversationPanel != null) conversationPanel.SetActive(false);
+            look.SetSessionInputEnabled(false);
+        }
+
+        public void SetViewTransition(bool active)
+        {
+            IsTransitioning = active;
+            primaryButton.interactable = !active && IsViewReady;
+            if (active) HidePresentation();
+            else if (!paused)
+            {
+                if (IsFlowStep) ShowCurrentFlowStep();
+                else if (!IsRunning && !IsOpening) sessionPanel.SetActive(true);
+            }
+        }
+
+        private void StopClassroom(bool preservePreview = false)
+        {
+            if (menus != null) menus.Close(false);
+            HideCompletionPanel();
+            bool wasActive = IsClassroomActive || (IsClassroomPreview && !preservePreview);
+            if (!preservePreview) IsClassroomPreview = false;
+            if (IsFlowStep) FlowStepExited?.Invoke();
+            if (customFlowPanel != null) customFlowPanel.SetActive(false);
+            customFlowPanel = null;
+            if (perspective != null) perspective.CancelTransition();
+            IsRunning = IsOpening = paused = false;
+            if (opening != null) opening.Cancel();
+            HideArrivalHint();
+            look.SetSessionInputEnabled(false);
+            if (wasActive) ClassroomExited?.Invoke();
+        }
+        public void ShowCompletionPanel(GameObject panel)
+        {
+            HidePresentation(); completionDisplay = panel; IsCompletionMenuOpen = true; panel.SetActive(true);
+        }
+        private void HideCompletionPanel()
+        {
+            if (completionDisplay != null) completionDisplay.SetActive(false);
+            completionDisplay = null; IsCompletionMenuOpen = false;
+        }
+
+        public void StartClassroomImmediately(System.Action afterStarted = null)
+        {
+            if (!IsViewReady) return;
+            StopClassroom(true);
+            flowContinue = null;
+            if (perspective != null)
+                perspective.EnterStudentView(() => { BeginLessonCore(false, true); afterStarted?.Invoke(); });
+            else { BeginLessonCore(false, true); afterStarted?.Invoke(); }
+        }
+
+        public void BeginClassroomPreview()
+        {
+            if (IsClassroomPreview || !IsFlowStep) return;
+            IsClassroomPreview = true;
+            ClassroomPreviewStarted?.Invoke();
+        }
+        public void CancelClassroomPreview()
+        {
+            if (!IsClassroomPreview) return;
+            IsClassroomPreview = false;
+            ClassroomExited?.Invoke();
+        }
+
+        public void ReturnToIntroduction()
+        {
+            EndSession();
+            if (menus != null) menus.ResetSetup();
+            ShowIntroduction();
+            if (perspective != null) perspective.EnterInitialView();
         }
 
         private void ShowIntroduction()
         {
+            flowContinue = null;
             IsRunning = false;
             IsOpening = false;
             paused = false;
             if (opening != null)
-                opening.PrepareIntroduction();
+            {
+                if (showSceneBehindIntroduction) opening.Cancel();
+                else opening.PrepareIntroduction();
+            }
             look.SetSessionInputEnabled(false);
-            ShowPanel(introductionTitle, IntroductionWithControls, "Begin", false);
+            ShowPanel(introductionTitle, IntroductionWithControls, presentation.begin, false);
             HideArrivalHint();
         }
 
-        private const string IntroductionText = "You're a student in a classroom setting, and your teacher says \"get ready to listen carefully.\" Your goal is to pay attention to the teacher.";
         private string IntroductionWithControls => introductionText.TrimEnd() + "\n\n" +
-            look.IntroductionInstructions + "\nYou can pause or stop at any time.";
+            look.IntroductionInstructions + "\n" + presentation.canPauseMessage;
 
         private void OnViewReady()
         {
-            if (!IsRunning && !IsOpening && !paused) ShowIntroduction();
+            if (!IsRunning && !IsOpening && !paused && !IsFlowStep && !IsTransitioning) ShowIntroduction();
         }
 
         private void ShowOpeningCard()
         {
-            ShowPanel(introductionTitle, IntroductionWithControls, "Pause", true);
+            ShowPanel(introductionTitle, IntroductionWithControls, presentation.pauseAction, true);
         }
 
         private void RevealStudentView(bool resetView)
@@ -206,15 +415,27 @@ namespace ClassroomPrototype
 
         private void ShowPanel(string heading, string body, string action, bool canEnd)
         {
+            if (customFlowPanel != null) customFlowPanel.SetActive(false);
+            if (conversationPanel != null) conversationPanel.SetActive(false);
             if (sessionPanelGroup != null)
                 sessionPanelGroup.alpha = 1;
             title.text = heading;
             message.text = body;
             primaryLabel.text = action;
             primaryButton.interactable = !(look is ExperienceModeController mode) || mode.IsReady;
-            endButton.gameObject.SetActive(canEnd);
+            endButton.gameObject.SetActive(canEnd && menus == null);
+            if (menus != null) menus.SetContext(!CanPause && !IsCompletionMenuOpen, paused);
             hud.SetActive(false);
             sessionPanel.SetActive(true);
+        }
+
+        public void HideForOverlay() => HidePresentation();
+        public void CloseSettings() { if (menus != null && menus.IsOpen) menus.Close(); }
+        public void RestorePresentation()
+        {
+            if (paused) ShowPanel(presentation.pausedTitle, presentation.pausedMessage, presentation.continueAction, true);
+            else if (IsFlowStep) ShowCurrentFlowStep();
+            else if (!IsRunning && !IsOpening) ShowIntroduction();
         }
 
         private void HideArrivalHint()

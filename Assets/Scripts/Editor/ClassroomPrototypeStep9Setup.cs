@@ -83,6 +83,7 @@ public static class ClassroomPrototypeStep9Setup
         panel.SetActive(false);
         PlayerSettings.Android.bundleVersionCode = Mathf.Max(9,PlayerSettings.Android.bundleVersionCode);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = panel;
@@ -102,6 +103,7 @@ public static class ClassroomPrototypeStep9Setup
             throw new InvalidOperationException("Install the spoken subtitles first.");
         StyleSubtitlePanel(panel, body, speaker);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = panel;

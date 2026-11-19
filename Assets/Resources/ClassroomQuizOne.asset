@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ff8464905b974245a8efc442ba12bb5, type: 3}
+  m_Name: ClassroomQuizOne
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ClassroomQuiz
+  quizId: classroom_understanding
+  title: Learning check 1
+  questions:
+  - id: hiding_confusion
+    prompt: Why did Aaron say that he understood even though he was still confused?
+    answers:
+    - id: no_longer_cared
+      text: He no longer cared about the assignment.
+      correct: 0
+      feedback: Aaron was still trying to follow the lesson. In this scene, saying
+        he understood helped him avoid more attention while feeling embarrassed.
+    - id: avoid_attention
+      text: He felt embarrassed and wanted to avoid more attention.
+      correct: 1
+      feedback: Aaron was still confused, but the teacher's response made admitting
+        that feel embarrassing. Saying he understood allowed him to avoid further
+        attention.
+    - id: remembered_all
+      text: He remembered all the instructions.
+      correct: 0
+      feedback: Aaron had missed information and was still confused. His answer concealed
+        that confusion because admitting it felt embarrassing.
+    - id: leave_classroom
+      text: He wanted to leave the classroom.
+      correct: 0
+      feedback: This scene shows Aaron trying to avoid further attention, rather
+        than trying to leave. He still needed help returning to the instructions.
+  - id: holding_instructions
+    prompt: Which ADHD-related difficulty made it harder for Aaron to hold and return
+      to the instructions?
+    answers:
+    - id: time_blindness
+      text: Time blindness
+      correct: 0
+      feedback: 'Time blindness relates to judging or tracking time. Here the question
+        is about holding instructions in mind and returning after an interruption:
+        executive functioning.'
+    - id: executive_dysfunction
+      text: Executive dysfunction
+      correct: 1
+      feedback: Executive functioning includes skills such as working memory and
+        managing attention. Difficulties with these skills can make it harder to
+        hold instructions in mind and return after an interruption.
+    - id: physical_tiredness
+      text: Physical tiredness
+      correct: 0
+      feedback: The scene does not establish tiredness as the cause. It shows difficulty
+        holding instructions in mind and returning after an interruption, which involves
+        executive functioning.
+    - id: lack_of_interest
+      text: Lack of interest
+      correct: 0
+      feedback: Aaron repeatedly tried to return to the lesson. Difficulty holding
+        and returning to instructions does not by itself show a lack of interest.
+  - id: current_step
+    prompt: Why was offering Aaron one current step more supportive?
+    answers:
+    - id: completed_for_him
+      text: It completed the assignment for him.
+      correct: 0
+      feedback: Aaron still did the work himself. The teacher helped him identify
+        a manageable place to restart.
+    - id: clear_reentry
+      text: It gave him a clear place to return without blaming him.
+      correct: 1
+      feedback: The response gave Aaron one manageable point of re-entry while reducing
+        embarrassment and blame. He could begin the current step and ask for further
+        help.
+    - id: ignore_lesson
+      text: It allowed him to ignore the rest of the lesson.
+      correct: 0
+      feedback: The aim was to help Aaron return to the task. A clear current step
+        reconnects him with the lesson rather than asking him to ignore it.
+    - id: no_responsibility
+      text: It removed all responsibility from him.
+      correct: 0
+      feedback: Aaron remained responsible for doing the work. The teacher offered
+        structure and a check-in so that he could get started.

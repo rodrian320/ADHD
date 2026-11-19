@@ -68,7 +68,7 @@ public static class VerifyParticipantRecordings
         {
             lines.Clear();
             Log("Accelerated cue verification: seeks through idle lecture sections in this Play session only; scene timings unchanged.");
-            session.BeginOrResume();
+            session.StartClassroomImmediately();
             while(!session.IsRunning && EditorApplication.timeSinceStartup-start<3) await Task.Delay(30);
             Check(session.IsRunning,"Opening did not complete.");
             int lastEvent=-1;
@@ -141,7 +141,15 @@ public static class VerifyParticipantRecordings
             Check(peak>0.001f && peak<0.99f,"Mixed output silent or clipping: "+peak);
             Log($"PASS: 9 complete recorded thoughts; 18 phrases; 3 students; pen-to-backpack; humming; natural end. Measured output peak={peak:F4}.");
             Log($"PASS: car={carPlayed:F3}/{events[8].sound.clip.length:F3}s; sneeze={sneezePlayed:F3}/{events[5].sound.clip.length:F3}s; humming={humPlayed:F3}/{events[8].hummingClip.length:F3}s.");
-            session.BeginOrResume(); await Task.Delay(850);
+            var flow = UnityEngine.Object.FindFirstObjectByType<ExperienceFlowController>();
+            if (flow != null)
+            {
+                flow.RestartExperience();
+                while (session.IsTransitioning) await Task.Delay(25);
+            }
+            session.StartClassroomImmediately();
+            while (session.IsTransitioning) await Task.Delay(25);
+            await Task.Delay(850);
             Check(session.IsRunning && teacher.time<1.2f && director.DistractionIndex==0,"Replay failed.");
             session.EndSession();
             Log("PASS: replay and cleanup.");

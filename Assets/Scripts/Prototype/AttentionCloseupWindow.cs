@@ -20,8 +20,10 @@ namespace ClassroomPrototype
         private Camera insertCamera;
         private RenderTexture texture;
         private Transform target;
+        private RectTransform frameRect, liveRect;
         private Vector3 observerPosition;
         private int eventIndex = -1;
+        private int playbackRevision = -1;
         public bool IsVisible => group != null && group.alpha > 0;
 
         private void CreateWindow()
@@ -52,6 +54,7 @@ namespace ClassroomPrototype
             var frame = new GameObject("Frame", typeof(RectTransform), typeof(UnityEngine.UI.Image));
             frame.layer = 5;
             frame.transform.SetParent(root.transform, false);
+            frameRect = (RectTransform)frame.transform;
             var border = frame.GetComponent<UnityEngine.UI.Image>();
             border.color = new Color(.035f, .05f, .055f, 1);
             border.material = panelMaterial;
@@ -60,6 +63,7 @@ namespace ClassroomPrototype
             var image = new GameObject("Live View", typeof(RectTransform), typeof(UnityEngine.UI.RawImage));
             image.layer = 5;
             image.transform.SetParent(root.transform, false);
+            liveRect = (RectTransform)image.transform;
             var raw = image.GetComponent<UnityEngine.UI.RawImage>();
             raw.texture = texture;
             raw.material = panelMaterial;
@@ -85,7 +89,8 @@ namespace ClassroomPrototype
                 canvas.worldCamera = view.ViewCamera;
                 rect.sizeDelta = new Vector2(1024, 576);
                 rect.localScale = Vector3.one * (windowWidth / 1024);
-                foreach (RectTransform child in rect) Stretch(child, child.name == "Frame" ? 0 : 8);
+                Stretch(frameRect, 0);
+                Stretch(liveRect, 8);
                 // Fix the insert in space for this event; do not chase the user's head.
                 var rotation = Quaternion.LookRotation(view.ViewCamera.transform.forward, Vector3.up);
                 rect.SetPositionAndRotation(observerPosition + rotation * Vector3.forward * windowDistance, rotation);
@@ -103,7 +108,7 @@ namespace ClassroomPrototype
                 foreach (RectTransform child in rect)
                 {
                     child.anchorMin = child.anchorMax = new Vector2(.5f, .53f);
-                    child.sizeDelta = child.name == "Frame" ? new Vector2(720, 405) : new Vector2(704, 389);
+                    child.sizeDelta = child == frameRect ? new Vector2(720, 405) : new Vector2(704, 389);
                     child.anchoredPosition = Vector2.zero;
                 }
             }
@@ -119,9 +124,10 @@ namespace ClassroomPrototype
                 if (!showing) return;
                 CreateWindow();
             }
-            if (showing && (eventIndex != director.DistractionIndex || target == null))
+            if (showing && (eventIndex != director.DistractionIndex || target == null || playbackRevision != director.PlaybackRevision))
             {
                 eventIndex = director.DistractionIndex;
+                playbackRevision = director.PlaybackRevision;
                 observerPosition = view.ViewCamera.transform.position;
                 PlaceWindow();
             }

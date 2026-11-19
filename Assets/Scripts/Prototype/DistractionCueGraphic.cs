@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace ClassroomPrototype
 {
+    // TEMPORARY prototype cue geometry, retained for the Desktop/legacy guidance fallback.
     [DefaultExecutionOrder(200)]
     public sealed class DistractionCueGraphic : UnityEngine.UI.MaskableGraphic
     {

@@ -21,11 +21,12 @@ namespace ClassroomPrototype
         public string FallbackReason { get; private set; }
         public bool IsReady { get; private set; }
         public event Action Ready;
+        public Transform SeatAnchor { get; private set; }
         public override Camera ViewCamera => activeView != null ? activeView.ViewCamera : desktopView != null ? desktopView.ViewCamera : null;
         public override bool IsAvailable => activeView != null && activeView.IsAvailable;
         public override bool IsHeadTracked => activeView != null && activeView.IsHeadTracked;
         public override bool AllowsScriptedRotation => activeView != null && activeView.AllowsScriptedRotation;
-        public override string InputHint => !IsReady ? "Connecting to headset..." : activeView != null ? activeView.InputHint : "";
+        public override string InputHint => !IsReady ? presentation != null ? presentation.connectingHint : string.Empty : activeView != null ? activeView.InputHint : string.Empty;
         public override string IntroductionInstructions => activeView != null ? activeView.IntroductionInstructions : base.IntroductionInstructions;
         public override string EndInstructions => activeView != null ? activeView.EndInstructions : base.EndInstructions;
 
@@ -63,6 +64,7 @@ namespace ClassroomPrototype
                 SetViewActive(activeView, true);
                 activeView.Recentered += NotifyRecentered;
                 activeView.SetSessionInputEnabled(SessionInputEnabled);
+                if (SeatAnchor != null) activeView.SetSeatAnchor(SeatAnchor);
             }
             else Debug.LogError("Desktop preview is missing its view controller.", this);
             Application.targetFrameRate = IsHeadTracked ? -1 : 60;
@@ -99,8 +101,15 @@ namespace ClassroomPrototype
         }
 
         public override void Recenter() { if (activeView != null) activeView.Recenter(); }
-        protected override void ApplyGuidedYaw(float degrees) => activeView.AddGuidedYaw(degrees);
-        protected override void ApplyGuidedPitch(float degrees) => activeView.AddGuidedPitch(degrees);
+        public override void SetSeatAnchor(Transform anchor)
+        {
+            SeatAnchor = anchor;
+            if (activeView != null) activeView.SetSeatAnchor(anchor);
+        }
+        public override void SetTransitionPose(Vector3 position, Quaternion rotation)
+        {
+            if (!IsHeadTracked && activeView != null) activeView.SetTransitionPose(position, rotation);
+        }
         protected override void ApplyOpeningPitch(float degrees) => activeView.SetOpeningPitch(degrees);
     }
 }

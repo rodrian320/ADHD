@@ -28,6 +28,7 @@ public static class ClassroomPrototypeBackpackSetup
         item.FindPropertyRelative("guideVertically").boolValue = true;
         data.ApplyModifiedProperties();
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = director.gameObject;

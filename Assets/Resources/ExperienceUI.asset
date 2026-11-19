@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ad2e538d8da6594689ed18b76986017, type: 3}
+  m_Name: ExperienceUI
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ExperienceUIContent
+  schemaVersion: 1
+  begin: Begin Experience
+  continueAction: Continue
+  retry: Try again
+  nextLine: Next
+  nextQuestion: Next question
+  restart: Start again
+  pauseAction: Pause
+  pausedTitle: Paused
+  endedTitle: Session ended
+  pausedMessage: Take your time.
+  canPauseMessage: 
+  openingHint: Settling into your seat...
+  chooseResponse: How would you respond?
+  teacherName: Teacher
+  correctFeedback: That's right
+  incorrectFeedback: Let's look again
+  humming: "Humming\u2026"
+  replayHeading: Try a different response
+  replayAction: Try again
+  replayPrompt: Try another response.
+  answerFeedbackFormat: '{1}'
+  questionProgressFormat: "{0}  \xB7  {1}/{2}"
+  recenterSeat: Recenter seat
+  desktopIntroduction: 'Drag to look. Esc: pause. R: recenter.'
+  vrIntroduction: 'Look around. Trigger: select. B / Y: pause.'
+  desktopEnd: 'Thank you.
+
+    You can restart or close the experience.'
+  vrEnd: 'Thank you.
+
+    You can take off your headset now.'
+  desktopHint: 'Drag to look around. R: face teacher. Esc: pause.'
+  vrHint: 'Point and press trigger to select. B / Y: back when available.'
+  connectingHint: Connecting to headset...
+  phoneMotionHint: Turn your phone to look around.
+  phoneStartingHint: Motion input unavailable or starting. Drag to look around.
+  phoneDesktopHint: Drag to look around. Press R to face the teacher.

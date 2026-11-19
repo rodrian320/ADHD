@@ -99,6 +99,7 @@ public static class ClassroomPrototypeStep3Setup
         ImprovePlaceholderCarVisibility();
         PlayerSettings.Android.bundleVersionCode = 3;
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = director.gameObject;

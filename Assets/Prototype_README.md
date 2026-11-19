@@ -1,6 +1,345 @@
-﻿# 教室原型：VR 迁移第 3 步 — 空间界面、手柄和黑板文字
+﻿# Open Tabs 原型：完整体验与 Quest Link 开发说明
 
-**当前工程支持 Quest Link 的头显预览、空间菜单/字幕和手柄射线，并保留 Desktop 模式。** 迁移前源码基线为 Git 提交 `46d1195`（Version 2）。第 3 步完成 UI 适配和 BoardText 修正；剧情、录音、音量和事件顺序不变。自然注意力引导、舒适度和性能验收仍需后续完善。
+**当前支持 Quest Link 头显预览、空间菜单/字幕、双手柄射线及 Desktop 模式。** 当前正常路线为：舒适度设置 → 教师身份开场与会谈 → Aaron 的课堂回忆 → 回到原会谈 → 第二次对话及重试 → 第二次测验 → 反思 → 结束与概念回顾。Scene 3 的第一次对话和测验暂时跳过，内容和开发入口保留。当前沿用 placeholder 美术，开场与两轮会谈已接入现有配音；正式声音与角色表演仍需最终验收。
+
+## 当前有效状态（2026-11-18）
+
+- 本轮体验微调：`Earlier that day` 显示 3.2 秒（含两侧各 0.45 秒淡变）；课堂收尾为 1.25 秒纸面停顿加 0.25 秒等待，再开始原有淡出转场。两位聊天同学平时面向讲台，对白播放时转向彼此，结束后约 0.75 秒转回，暂停与重播会正确冻结／重置姿态。
+- 教室现为三列四排，列距 2.5 米、排距 1.8 米；保留 Aaron 的桌面与玩家座位，其他学生、桌椅及空间声源同步对齐。聊天、回答和喷嚏目标位于前方约 31°、50°、33°。布局预览和验证见 `Builds/Verification/FiveRefinements`。
+- Scene 4 射线：用户确认延迟发生在选项卡已经显示之后。射线组件现保持初始化，只在可交互界面且手柄追踪有效时开放 UI 交互和显示；更新顺序位于对白及 VR 布局更新之后，避免切到选项时重新初始化射线采样和输入。模拟测试中双手射线与选项同帧出现，单手追踪丢失／静止恢复、另一手保持显示、实际点击及对白期间隐藏均通过。原报告 `PointerLatency.json` 与修改后 `PointerLatencyAfter.json` 保留在上述验证目录；入口为 `VerifyExperienceFlow.PointerLatency`。真实 Quest 的数秒延迟未在模拟环境复现，仍需真机复测，不能据此判定已彻底修复。
+- 设计依据为 `Open Tabs Narrative` 与 `Open Tabs User Experience`；以文档要求和用户后续明确决定为准。
+- 课堂保留原有 10 个事件及顺序，背景讲课使用 Dylan 短版录音（155.18 秒），字幕资源为 52 段。旧报告中的 47 段不是当前完整覆盖结论。
+- 逐字效果默认保留。显示窗口不超过 3 秒的短字幕，显现过程最多占 0.3 秒；录音、切句时码及事件节奏不变。设置页新增 `Instant subtitles`：On 时口头对白、课堂讲课、附近同学对白及内心文字立即显示全文。偏好在本次运行内保留，重启故事保留，退出 Play 后重置。
+- Scene 3 暂停、反思第二题组合规则、分支测验适配、数据保存和导出继续按此前决定暂缓。
+- 新字幕设置的增量接线入口为 **Prototype → 39 Apply subtitle accessibility**，重复执行保留现有布局调整。菜单 26 也包含这项接线。
+- 当前验证入口：`Tools/ExperienceFlow/VerifyOptimizationReview.cs` 的 `Start`；在 Play 中启动后读取 `Builds/Verification/OptimizationReview/Progress.txt` 与 `Result.json`。本轮已通过自然完整路线、52/52 段字幕、10 个课堂事件、负面重试、首次支持性分支、测验答错重试、暂停恢复、章节重启、完整重启及偏好保留。
+- `VerifyDocumentOptimizations.SubtitleSettings` 与 `.Reading` 已通过 Desktop / 模拟 VR 布局验证：新增设置无文字溢出，两轮最大字号卡片各不超过三行且不遮脸，内心文字能避让受保护目标。报告及预览在 `Builds/Verification/DesignOptimizations`。
+- XR 显示失焦现在会调用现有暂停流程，恢复焦点不自动继续。`VerifyXRFocusPause.Run` 已通过回调注入验证，覆盖开场、课堂和测验；报告为 `Builds/Verification/OptimizationReview/FocusPause.json`。真实 Quest 系统菜单触发、摘戴、动态阅读、混音及帧稳定性仍需实际佩戴验收，模拟测试不替代这些结果。
+- 迁移前源码基线为 Git 提交 `46d1195`（Version 2）。
+
+以下各日期章节为实施历史；录音、字幕数量、流程和操作说明如与上面的当前状态不同，以当前状态为准。
+
+
+
+
+## 字幕打字机预览（2026-11-18）
+
+口头对白、课堂讲课、附近同学对白及 Aaron 想法已启用逐字显现；说话者、说明卡、选项仍立即完整显示。使用 TMP 的 maxVisibleCharacters 保持完整文本排版，切句不遗留上句字符，不改变音频或事件时机。
+
+在 LectureSubtitlePresenter、ClassroomExperienceDirector、ClassroomConversationController 和 InnerThoughtPresentation 的 Inspector 中展开 Typewriter / Subtitle Typewriter 可调节：Enabled 为开关，Characters Per Second 默认 55，Maximum Reveal Fraction 默认 0.5，Full Text Hold Seconds 默认 0.75。显示窗口不足时自动加快，最多用前半段时间打字，并尽量留出至少 0.75 秒完整阅读；极短窗口直接显示全文。新增 Short Caption Seconds 默认 3、Short Caption Reveal Seconds 默认 0.3，短字幕最多用 0.3 秒显现。参与者可在设置中启用 Instant subtitles，开发者仍可用 Enabled 控制各呈现器。
+
+编辑器验证覆盖逐字显示、固定换行、切句、暂停恢复、同学对白、提问、想法、普通会谈和 Timeline、关闭效果。报告：Builds/Verification/SubtitleTypewriter/Result.json。VR 模式已恢复，实际头显阅读节奏仍需试听。
+
+
+## Scene 3 暂停使用（2026-11-18）
+
+正常流程暂时跳过文档 Scene 3 的第一次对话、两条分支、说明页、重试和第一次测验。课堂结束直接进入 ReturnToMeeting（Scene 4 的回到原会谈过渡），随后继续第二次对话、第二次测验、反思和结束。原有内容、音频、场景对象及 GM 的 Conversation 1 / Quiz 1 入口均保留。
+
+恢复方式：在 `Assets/Resources/ExperienceFlow.asset` 的 Inspector 中，将 `First After Classroom` 从 `ReturnToMeeting` 改回 `DialogueOne`。Scene 3 内部的 DialogueOne → QuizOne → ReturnToMeeting 连线没有修改，无需重新接入素材。
+
+
+## 短版课堂配音与节奏（2026-11-18）
+
+课堂讲课、提问和收尾已接入用户提供的 Dylan 短版录音；开场与会谈沿用现有音色。三位同学、Aaron 的九段想法和哼唱、喷嚏与其他音效保留现状。背景讲课为 155.18 秒，提问与结尾独立播放，讲课字幕已按自然分句优化为 52 段，每段最多 79 个字符；保留完整短语，避免单独出现 that page 或 them 等尾词。新的分句时码已逐词对齐并通过资源有效性检查。
+
+事件仍为原有 10 个，顺序不变。各事件完成后至少留 3 秒等待，触发同时遵守讲课进度门槛；录音、想法和回看老师阶段不会被下一个事件打断。时码保存在 `Tools/PrototypeAudio/ShortTeacherVoiceMapping.json`，场景参数可在 Experience 的 ClassroomExperienceDirector 中调整，无新增运行时硬编码或强制相机移动。
+
+编辑器 Desktop 模式不使用 GM 跳转的一轮自然播放实测为 171.16 秒（约 2 分 51 秒，不含开场会谈及课堂后的流程）。10 个节点从课堂开始起约在 6.4 / 23.6 / 42.5 / 63.0 / 84.4 / 103.4 / 118.4 / 132.4 / 143.9 / 161.6 秒触发。实际时长会随暂停与回看老师用时变化。47 段字幕、提问接同学回答、自然收尾验证通过，控制台无错误；真实 Quest Link 听感和舒适度仍需头显确认。验证报告位于 `Builds/Verification/ShortTeacherReview/Playback.json` 与 `Pacing.json`。
+
+当前完整老师配音稿见 `Tools/PrototypeAudio/Teacher_RecordingText.txt`。`InstallShortTeacher.cs` 是本次素材接入用的临时工具，正常预览不需要运行。
+
+## 无障碍设置与配音清单检查（2026-11-17）
+
+字幕字号、对白音量、音效音量、低视觉强度、低声音强度、控制器偏好、重置坐姿和选择练习均已检查接线。音频实测覆盖独立静音与恢复：降低音效强度不会降低对白通道。控制器偏好会放大对应手的落点光标，两只手仍可操作；设置只在本次运行中保留。
+
+修复自动缩字抵消字幕字号选择的问题，并让说话者与想法标签随字号变化。调整课堂字幕区域，给最大字号及说话者单独留出空间；在 Settings 中完成 Test selection 后也会显示确认。字幕版式迁移包含在菜单 34 的版本 12 中。
+
+配音文本见项目根目录 `Tools/PrototypeAudio/TemporaryVoiceScript.txt`：A 为 15 条缺少音频的对白；B 为 6 条已有临时配音；C 为 7 条当前仅显示文字的可选旁白；D 为现有课堂录音的文字参考。每条包含说话者、场景、完整文本、录音状态与接入位置。
+
+验证入口 `Tools/ExperienceFlow/VerifyAccessibilitySettings.cs` 的 `Run`，报告位于 `Builds/Verification/AccessibilitySettings/Functional.json`。最大字号另外覆盖全部想法、讲课字幕、附近对白、说明与反思的 Desktop / 模拟 VR 布局；实际头显的阅读舒适度和听感仍需佩戴确认。
+
+## 已确定的文档优化（2026-11-17）
+
+两轮对话采用左右选项卡，约 1.5 米处显示在 Aaron 脸下方。选择与解释分别读取 `ConversationPresentation.asset` 的 `choiceMin/Max` 和 `informationMin/Max`，最大字号的两轮卡片均控制在三行内。聊天目标调整到左前约 25°，喷嚏目标调整到右前约 26°，对应角色、桌椅和空间声源已一并调整。书包移到左前约 47°、下方约 28°。
+
+讲课字幕仍为 57 段，保留全部文字，重新平衡长句末尾的短碎片，最短显示约 1.2 秒。来源脚本为 `Tools/PrototypeAudio/PrepareLectureSubtitles.py`，导入使用 `TeacherLectureSubtitles.asset` 的版本 2。笔尖音效使用新生成的 `PenScratch_TEMP.wav`，供原型验证。
+
+手机使用单次通知，事件字段 `maximumSoundSeconds` 控制声音时限，`AttentionCues.asset` 的 `phoneScreenSeconds` 控制二级提示亮屏时间。注视同学后对白提高增益并放开低通滤波，低声音强度模式会进一步降低同学的重叠声音。参数位于 `AttentionCues.asset`。
+
+VR 想法文字会根据角色头部和当前注意力目标，在配置的位置间缓慢避让。`VRInterfaceLayout.asset` 配置候选偏移，`VRClassroomUI` 保存关键目标引用。当前采用有限位置避让，完整物体遮挡和舒适度需要佩戴确认。内心文字增加短句长度校验。课堂结语之后增加约 3.5 秒的纸面引导，通过现有轻提示引导玩家自行看向纸面，再进入第一次对话。
+
+恢复接线使用 **Prototype → 38 Apply confirmed document optimizations**，重复执行保留已迁移的场景和配置调整。专项验证入口为 `Tools/ExperienceFlow/VerifyDocumentOptimizations.cs` 的 `Authoring`、`Reading`、`Attention`，报告及桌面/模拟 VR 预览位于 `Builds/Verification/DesignOptimizations`。完整流程继续使用 `VerifyExperienceFlow.Desktop` / `.VR`。
+
+反思第二题的组合规则及分支测验题适配按用户要求暂缓。数据保存和导出暂缓，过程状态继续在运行内存中支持重试与反馈。
+
+## 按 Narrative / UX 文档修正体验（2026-11-12）
+
+**当前预览入口：Play → Begin Experience → Get comfortable → Begin story。** 舒适度页可以调整字幕大小、对白音量、音效音量、视觉/声音低强度模式和控制器主手，支持重置坐姿与 Test selection 练习。练习可以自由尝试，Begin story 不要求先完成练习。设置在本次 Play 内保留，完整重启故事也保留；退出 Play 后不写入磁盘。
+
+主手设置会放大所选手的落点光标，两只手都可以继续操作。
+
+`ExperienceLearningSession` 为每轮体验生成匿名随机编号，并提供 `Capture()` 汇总该轮对话、测验、反思和完成状态。捕获结果与后续重试/重启独立，供后续确定报告规则时使用。当前汇总只在运行内存中保留。
+
+故事开始后，缺交作业的短句自动淡入淡出，随后播放教师视角的线性会谈。在“Aaron?”及“Are you listening?”期间开始回忆过渡：边缘收暗、会谈淡出，课堂声音先行进入，再于遮盖下换到 Aaron 的座位并慢慢显现。短暂显示 Earlier that day 后自动继续；课堂录音在交接处连续播放。测验一后自动显示 Same moment. A different understanding.，再接第二轮会谈。第一次选择对话仍位于完整课堂段结束之后，沿用用户确认的安排。
+
+- **开始与暂停菜单**提供 Settings、退出；暂停时另外提供 Reset seated view、Restart Scene。重启当前段与结束页的 Restart Experience 分别作用于当前章节和整轮故事。Quest 的 B / Y 在播放时打开暂停菜单，也用于关闭设置、返回回顾页、关闭 GM 和恢复；Desktop 保留 Esc 暂停与 R 回正。课堂、字幕和自动过场不显示常驻按钮。
+- **持续讲课字幕**使用独立面板，附近同学的对白与 Aaron 的内心文字各自保留。`TeacherLectureSubtitles.asset` 包含 57 条连续字幕，长句分成较短片段，当前片段结束后不保留历史文本。时间点来自现有录音转写，句内分界使用估计，需要后续试听精调。源数据与重新整理入口为 `Tools/PrototypeAudio/PrepareLectureSubtitles.py`、`teacher-lecture-subtitles.json`。
+- **对话与解释**使用各自的布局。选项卡位于约 1.5 米处；解释页提供更大的阅读区域，大字幕不会沿用紧凑对白框的高度。第二轮较长的支持性选项配置了短卡片文字 `Choice Text`，选择后仍播放完整 `Text`。所有台词、短卡片文字和分支标签都可在对白资源中修改。
+- **重试**先显示解释，再显示明确的重试提示，随后回到选择前的状态。首次选择、重试次数与最终选择继续分别记录。自动对白期间隐藏逐句 Next；GM 的 Next dialogue line 继续可用。
+- **角色后果**增加犹豫停顿、回到纸面及写字标记、两轮不同后果的停留，以及第二轮的占位离场。重播会恢复位置和可见性，暂停会冻结动作。`AaronConversationPose` 及离场路线、纸面标记仍为明确的临时几何表现。
+- **注意力提示**从自然声音开始，约两秒未注意到才加入轻微视觉提示，之后再增强；看向目标后降低提示。声音增益保持在作者配置的最大值内。低声音强度会进一步降低干扰和重叠背景声音，低视觉强度降低粒子、暗化与手机亮屏的强度。返回老师时可显示延迟提示。所有阈值、强度与提示文字配置在 `AttentionCues.asset`。
+- **交互反馈**为按钮增加独立悬停边框，支持双手同时指向。射线与 UI 射线交互器只在菜单、对话选项、解释页、测验及反思等交互界面启用；播放字幕、课堂和自动过场时关闭。
+- **课堂结尾**已明确告诉学生开始写 essay，开发事件名称同步为 Begin essay。对应素材为 `Audio/Prototype/TemporaryNarrative/TeacherEssayClosing_TEMP.wav`，使用本机语音合成生成的临时配音，等待正式录音替换。开场与两轮会谈仍使用文字和动作占位。
+
+运行配置入口为 `Resources/ExperienceComfort.asset`、`TeacherLectureSubtitles.asset`、`ConversationPresentation.asset`、`AttentionCues.asset`、`MemoryTransition.asset` 及原有对白/流程资源。播放代码读取配置，`Scripts/Editor` 中的初始文案和几何样式只用于临时搭建。恢复顺序为 **Prototype → 26 → 27 → 28 → 29 → 30 → 31 → 34 → 35**，每个菜单保存对应接线；重复运行保留已迁移的对白、流程和配置内容。
+
+当前验证入口为 `Tools/ExperienceFlow/VerifyDesignCorrections.cs` 的 `Menus`、`Story`、`Dialogue`、`Cues`、`Typography`、`LearningData`，以及 `VerifyExperienceFlow.Desktop` / `.VR` 与 `VerifyEnding.Run`。报告和截图在 `Builds/Verification/DesignCorrections`、`ExperienceFlow`、`Ending`。完整 VR 回归需要更长超时，命令尾部使用 `-- --timeout 120`。这些验证覆盖状态、音频控制、界面布局、模拟双手柄与完整流程；真实 Quest 佩戴的舒适度和声音效果仍需验收。
+
+仍待敲定的内容包括反思第二题的选项组合与互斥规则、最终台词与教育解释/答案审核、学习数据的保存和报告规则。当前反思第二题保留上一版多选配置，学习记录仍只保存在运行内存中。正式资产仍需角色模型、表情与口型、写字/离场动画、会谈与课堂环境美术、界面美术和教师/Aaron 的对白录音。
+
+### Desktop 视角转换与过场实现状态
+
+教师座位目前正对 Aaron，眼高比学生座位高 0.2 米，桌上增加 `TeacherContextProps` 缺交作业文件夹作为临时身份线索。课堂回忆仍从 Aaron 自己的课桌看向讲台；返回会谈时回到相同教师座位。教师座位、道具和临时几何造型可在场景中调整。
+
+`ClassroomPerspectiveController` 的 `Animate Desktop Transitions`、`Desktop Travel Seconds`、`Desktop Travel Height` 继续控制普通桌面开发跳转。正式开场进入回忆改由 `ClassroomMemoryTransition` 处理，不使用穿过教室的位移/转向：Desktop 只有凝视 Aaron 的轻微靠近，Quest 保留自由头部追踪；换位在遮盖下完成。
+
+恢复入口 **Prototype → 30 Prepare desktop perspective camera and teacher framing**。教师机位和时长只进行一次初始迁移，重复执行保留后续 Inspector 调整；道具仅在缺失时建立。
+
+**开场会谈已接入 Timeline 样板（2026-11-14）。** `ExperienceFlowController` 和流程资源决定章节与交接，`ClassroomPerspectiveController` 控制视角与淡出。开场由 `ConversationSequencePlayer` 播放真正的 Timeline 片段；两轮选择对话继续由 `ClassroomConversationController` 播放，并使用 `AaronConversationPose` 的临时几何动作。
+
+后续可按独立片段扩展 Timeline：到选择点交还互动，选定后播放对应的后果片段，外层流程继续处理重试、测验与 GM。当前样板完成后，通过原有章节回调进入 Classroom memory，视角移动仍由 `ClassroomPerspectiveController` 负责；样板中没有相机动画轨，也没有强制转动 Quest 头部。正式动作、表情/口型和新对白录音仍需替换 placeholder。
+
+验证入口 `Tools/ExperienceFlow/VerifyPerspectiveMotion.cs` 的 `Run` 覆盖可见移动与转向、教师构图、暂停、GM、遮盖下切换、低视觉强度和中断恢复。截图和报告在 `Builds/Verification/PerspectiveMotion`。`VerifyTeacherPerspective.Run` 专门关闭桌面镜头以验证淡出换位回退；`RigMath` 检查实际 Quest 座位计算与头部姿态保留。完整流程继续使用 `VerifyExperienceFlow.Desktop` / `.VR`。
+
+### 开场 Timeline 的预览与编辑
+
+正常预览：**Play → Begin Experience → Get comfortable → Begin story**；直接预览：**Play → P → Opening meeting**。开场会自动播放全部五句对白，然后换到 Aaron 的课堂记忆。暂停、Settings、GM 会同步暂停时间轴、动作与声音；GM 的 Next dialogue line 跳到下一句在时间轴中的位置，Replay dialogue 从头重播；跳转或结束会销毁旧播放图并取消完成回调。
+
+打开时间轴：**Prototype → 32 Open opening meeting Timeline**，自动选择场景中的 `OpeningMeetingSequence` 和对应的 `PlayableDirector`。在 Edit 模式可拖动时间轴预览角色动作；要同时查看会谈界面，先进入 Play 的 Opening meeting，可暂停体验后拖动时间轴检查不同位置。暂停期间主动拖动时间轴会改变预览位置，恢复体验后从该位置继续。
+
+| 资产 / 轨道 | 编辑内容 |
+| --- | --- |
+| `Sequences/OpeningMeeting/OpeningMeeting_TEMP.playable` | 整段时间轴：对白开始、停顿、音频和动画的相对位置。移动片段后，同时调整相关音轨；延长片段后调整时间轴右侧结束标记。 |
+| `Dialogue and subtitles` | 每个 `ConversationLineClip` 引用原对白资源和句子编号；文字在 `Resources/ClassroomOpeningMeeting.asset` 的 Introduction 中修改，无需重复粘贴。片段起止时间决定字幕显示。 |
+| `Teacher voice` / `Aaron voice (spatial)` | 原生 AudioTrack：替换 AudioClip、调整开始/结束和音量。教师声音跟随玩家，Aaron 声音来自角色位置，继续遵循对白音量设置。 |
+| `Aaron placeholder performance` | 原生 AnimationTrack，当前使用 `AaronOpeningPerformance_TEMP.anim`，包含倾听、犹豫及回避视线的几何动作。播放期间暂停旧姿态脚本的写入，结束后交回旧系统。 |
+| `Aaron visible` | 原生 ActivationTrack，用于 Edit 模式预览。运行时角色可见性统一由视角控制器管理，避免时间轴停止时把 Aaron 的外部模型恢复到学生第一人称画面里。 |
+| `Sequences/OpeningMeeting/OpeningMeetingSequence.asset` | 时间轴及各轨道的角色绑定配置；运行时按引用绑定，不依赖轨道名字。 |
+
+`ClassroomOpeningMeeting.asset` 的 `Introduction Sequence` 选择该片段；留空则使用原有脚本播放线性对白。接入时间轴后，Introduction 中的 `Seconds`、停顿和 `Voice` 用于首次搭建参考，实际时序与声音以时间轴为准。当前仅接入线性开场，选择对话仍使用原有资源的时长和录音。
+
+当前五句开场使用本机 System.Speech 生成的 TEMP 配音，放在 `Audio/Prototype/TemporaryNarrative/OpeningMeeting`，用于同步检查，不代表最终角色表演。重新生成入口：先在编辑器调用 `OpeningSequenceSetup.ExportNarration()` 导出当前对白，再运行 `Tools/PrototypeAudio/GenerateOpeningNarration.ps1`；脚本保留已有录音文件。录音替换后在 Timeline 对应音轨更新引用和时长。准备菜单 **Prototype → 31 Prepare opening meeting Timeline** 只在首次缺失时创建片段，后续执行保留手动修改。
+
+验证入口 `Tools/ExperienceFlow/VerifyOpeningSequence.cs`：`Authoring` 检查时间轴、音轨、绑定及重复安装保留修改；`Run` 在 Play 中检查真实播放、字幕/动作/音频、音量、暂停、GM、自然完成、取消和已有选择对话衔接；`Preview` 在 Edit 模式检查时间轴预览以及关闭后的姿态/可见性/文字恢复。报告和截图在 `Builds/Verification/OpeningSequence`。开场专项、完整 Desktop 与模拟双手柄 VR 流程已通过；真实 Quest 佩戴的声音与舒适度仍需实机验收。
+
+### 信息、字幕与回忆转场修正（2026-11-14）
+
+信息 UI 与字幕 UI 使用不同的对象和版式：`InformationSurface` 居中显示选择、解释和重试；`SubtitleSurface` 位于下方，显示说话者和当前台词。VR 中字幕进入独立的字幕画布，信息卡保持在座位前方；课堂讲课、附近对白、内心文字的显示区域彼此错开。字号已增大，长正文开启换行；测验和反思保留必要的题目、反馈及选择，扩大阅读与答案区域。开场说明、操作提示、重试和设置提示压缩为短句，教育解释与叙事对白保留原文。
+
+常驻 Pause/Recenter 已从课堂、对白、测验和反思移到统一暂停菜单。无交互内容时，不显示按钮、控制器射线及落点光标；需要做选择或继续阅读时才启用。Quest 使用 B/Y 打开暂停菜单，Desktop 使用 Esc；回正与重启在暂停菜单中可用。
+
+回忆的声音桥接参考影视的 J-cut：下一场声音先于画面进入，例如《拯救大兵瑞恩》开场通过海浪声连接墓园与诺曼底的剪辑方式。这里只借用剪辑思路，场景与素材仍为项目 placeholder。[Artlist 的示例说明](https://artlist.io/blog/j-cut-vs-l-cut/)、[Adobe 的 J-cut/L-cut 说明](https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/l-and-j-cut.html)。
+
+时间轴新增 `Enter Aaron's memory` Signal 轨，初始标记位于“Aaron?”开始处。标记触发后，会谈在最后两句期间逐渐收暗；约 0.45 秒后课堂录音低音量进入；遮盖下换到学生座位，再用约 1.7 秒显现课堂，录音保持连续并恢复正常音量。低视觉强度关闭边缘效果与桌面靠近，只保留柔和淡出和声音桥接。没有载入新关卡、白色闪光、画面扭曲或强制转动头显。
+
+`MemoryTransition.asset` 提供淡出/显现时间、声音提前量、预听音量、边缘强度、桌面靠近距离与 VR 遮盖尺寸。调整最后两句对白的位置后，也应移动时间轴中的 Signal 标记。暂停和 GM 冻结整段过渡；重播、跳转和结束会取消旧遮盖、声音与完成回调。恢复入口为 **Prototype → 34 Separate information and subtitle presentation → 35 Prepare memory sound bridge and veil**。
+
+专项验证入口为 `Tools/ExperienceFlow/VerifyReadingMemory.cs` 的 `Run`、`CaptionGeometry`，报告与截图在 `Builds/Verification/ReadingMemory`。已通过大字号说明/选项/测验、57 条课堂字幕及显示区域、回忆音画顺序、暂停/重播/跳转清理、完整 Desktop 与模拟双手柄 VR 流程；退出 Play 后控制台错误为 0。完整流程使用 `VerifyExperienceFlow.Desktop` / `.VR`；旧的仅淡出/移动镜头测试代表历史样式，回忆效果以新专项验证为准。真实 Quest 的阅读位置、音量和舒适度仍需佩戴验收。
+
+内心文字已进一步调整：VR 中卡片中心在自然视线下方约 12°，距离约 1.64 米，约 2° 的小幅转头即可触发平缓跟随。老师字幕放在更低处，附近对白另占一行，三个区域互不重叠。Desktop 同样使用中下方的想法区和更低的老师字幕区。想法保留紫色斜体和 `Aaron's thoughts` 标签；关闭自动缩字及省略号截断，当前每次只显示一个分句，录音结束后保留约 .35 秒再淡出，下一句或新想法会替换旧文字。
+
+这些位置保证默认坐姿下想法不挡老师的脸，尚未实现对场景中所有角色/物体的动态避让。布局通过场景中的 `VRClassroomUI` 的 `Rect Layouts`、`Subtitle Follow Angle`，及其引用的 `VRInterfaceLayout` 资源调整；停留时间在 `InnerThoughtPresentation` 上调整。`Prototype → 34` 会首次安装此版布局，重复执行保留配置。新增验证 `Tools/ExperienceFlow/VerifyThoughtReadability.cs` 的 `Run`，覆盖 Desktop/模拟 VR 下现有 18 段想法与 57 条讲课字幕的大字号适配、区域间距、视线角度、缓慢跟随、字幕共存、替换/暂停/结束清理；报告和截图在 `Builds/Verification/ThoughtReadability`。台词大幅加长后应重新运行此检查，实际 Quest 佩戴效果仍需确认。
+
+### 注意力分级与返回老师（2026-11-14）
+
+注意力事件不会转动 Desktop 或 Quest 的摄像机。导演已删除自动转向分支，旧 `AttentionPullController.Begin` 和 `AddGuidedYaw/Pitch` 仅保留无动作的兼容入口；即使禁用全部视觉提示也不会启用自动转向。此前已接入的 Desktop 叙事过场镜头、玩家主动观察与回正操作继续保留。
+
+提示从空间声音和自然动作开始。未注意到目标约两秒后，`AttentionTargetVisual` 平滑提亮配置的角色/物体，手机通知屏幕才开始亮起；约 4.5 秒后进一步增强局部视觉和声音，粒子仅作为较弱的第三级补充。看向目标约 18° 范围并停留 .4 秒后，额外视觉逐渐消退，非对白刺激声减弱。手机振动、普通角色动作和时钟走动属于自然事件，不必等待第二级。当前物体、材质变化仍为 TEMP placeholder，可直接替换渲染器绑定，不依赖运行时对象名字。
+
+音频增益统一由 `AttentionCueController` / `ComfortAudioOutput` 应用，想法开始时不再直接压低刺激音源并破坏分级增强。老师录音保留原始音源音量，默认混音增益下限为参与者对白音量的 .85，刺激增益上限 .65；参与者的音量选择仍生效，低声音强度进一步减弱效果声。老师和刺激的实际清晰度仍需 Quest Link 试听；这些数值不是耳机声压保证。
+
+`ReturningToTeacher` 是可复用的事件收尾：停止原事件声音/动作/想法，以老师为唯一提示目标并继续播放讲课。约三秒后仍未看回时显示右上方的小提示；已看回且最短 .75 秒结束，未看回最长约六秒也会继续。若下一段本身是已编排的返回老师事件，则保留那段而不重复插入。全局开关、持续时间、局部视觉/粒子强度、混音在 `Resources/AttentionCues.asset` 中配置；每个 `AttentionDistraction.Return To Teacher` 可单独关闭自动收尾。暂停/GM 冻结计时，跳转、重播和结束清理旧提示、音频与材质覆盖。
+
+场景迁移入口 **Prototype → 36 Unify attention cues and teacher return**，在已有 29/34/35 接线之后执行；重复执行保留已配置的参数与渲染器。新专项验证入口 `Tools/ExperienceFlow/VerifyAttentionMechanics.cs` 的 `Run` 与 `Bindings`，报告/截图在 `Builds/Verification/AttentionMechanics`。绑定检查确认所有目标都有渲染器、老师对应老师模型、不同目标不同时覆盖同一渲染器；车辆和背包通过明确的物体引用提亮。完整流程继续使用 `VerifyExperienceFlow.Desktop` / `.VR`；旧的自动偏转检查代表历史行为，不再是本版验收标准。
+
+本版已通过注意力专项、渲染器绑定检查、完整 Desktop 与模拟双手柄 VR 流程，包括旧转向接口禁用、关闭视觉后的镜头保护、两级额外提示、音量限制、注视减弱、暂停、返回老师的注视/超时/跳转/重启清理。真实 Quest 的音量、提示观感和舒适度仍需佩戴确认。
+
+### 反思与说明页阅读布局（2026-11-14）
+
+反思卡片改用纵向布局组安排进度、题目、选择提示、答案及底部按钮。选择提示位于答案上方，提示字号 24、答案字号 32；文字行按实际换行高度排布，答案区域使用剩余空间。移除了这些子节点的旧绝对 VR 布局，Desktop 和 VR 使用同一套排列规则，避免“Optional · Choose one”压进最后一项。迁移由 **Prototype → 34** 自动安装，重复执行保留已迁移设置。
+
+四条对话后的教育说明正文分别为 50、48、51、50 词，均为一页，保留短标题、独立困难标签和 Continue。`ConversationResponse.Primary Difficulty Label` 用于显示简短主标签；首次迁移采用原分类列表中排在首位的概念，原完整分类及正文不变，之后可在对白资源中独立编辑。说明时场景保持可见，背景遮罩为 .18 alpha。说明页不自动跳过，也不强制锁定 Continue；按每分钟 120 词作为设计估算，正文约需 24–26 秒，真实阅读时间因人而异。
+
+验证入口 `Tools/ExperienceFlow/VerifyInformationReading.cs` 的 `Run`，报告与截图在 `Builds/Verification/InformationReading`；检查普通/大字号、两题及选中状态、Desktop/模拟 VR 的区域互斥和文字适配，并以逻辑画布模拟 16:9、16:10、4:3、2:1 比例。四条说明另检查词数、单一主标签、标题/正文/标签/按钮间距、可用的 Continue 和轻度背景暗化。
+
+本版已通过该阅读专项及完整模拟双手柄 VR 流程；反思选项、说明 Continue、暂停、模式还原及后续结束流程均可正常操作。退出 Play 后控制台错误为 0；真实阅读速度与头显佩戴效果仍需实际体验。
+
+### 后续过场与 VR 坐姿连续性
+
+课堂结束回到教师视角、第一次测验后的会谈重现，以及第二轮对话/测验、反思、结束界面已按 VR 舒适度复查。VR 不执行 Desktop 的插值移动和旋转；确实需要更换角色座位时，先完全遮盖，再一次性移动坐姿 rig 并淡入。切换同一座位的场景状态或界面不会重新校准朝向，也不会因为玩家正转头而产生额外的 Desktop 过场运动。第一次进入 Aaron 回忆的原有声音桥接、边缘效果和揭示时间继续保留。
+
+`QuestPreviewViewController` 在首次连接、玩家主动回正和跨座位叙事切换时，按目标座位对齐 XR Origin 的水平朝向和眼睛位置：老师面对 Aaron，学生面对黑板，panel 位于目标座位前方。跨座位切换只在全遮盖下发生，保持追踪相机的 local position/rotation 不变，抬头低头和侧倾继续由玩家控制。同一座位内的对话、测验和场景重现不会自动回正。
+
+暂停、GM 或设置打开时，过场时间和遮盖透明度冻结，遮盖移到菜单画布下方绘制，避免突然撤掉遮盖露出新场景；恢复后继续淡变。场景接线入口 **Prototype → 37 Prepare transition pause and seated VR continuity**，重复执行保留原有时间参数。
+
+验证入口 `VerifyTransitionComfort.VR` 使用实际 Quest provider 与 XROrigin 的位置计算及模拟追踪，逐帧检查换位时遮盖、目标朝向、panel 在前方、同座位朝向保留、暂停和取消；`VerifyTeacherPerspective.RigMath` 检查跨座位朝向对齐、追踪姿态保留与显式回正。结果和截图在 `Builds/Verification/TransitionComfort`，首次回忆回归继续使用 `VerifyReadingMemory.Run`。实际头显的舒适度仍需 Quest Link 佩戴确认。
+
+本轮已通过实际 Quest 视角脚本的 rig 计算、模拟 VR 过场专项、首次回忆 Desktop 回归及完整模拟双手柄 VR 流程。专项记录的未遮盖 rig 换位数与 Desktop 镜头 API 调用数均为 0，并检查了全遮盖截图的实际场景像素及暂停菜单的显示层级；退出 Play 后控制台错误为 0。
+
+以下第 1–7 步为之前各阶段的实现记录；当前操作和验证入口以上述文档修正版为准。
+
+## 完整体验第 7 步：教师身份开场、最初会谈与课堂回忆（历史阶段记录）
+
+**预览：Play → Begin。** 玩家现在一开始就在课后教室的教师座位，面对 Aaron；其他同学隐藏，讲台老师的几何外观隐藏，黑板显示 AFTER CLASS / Missing assignment。开场卡片明确玩家是 Aaron 的老师 Mr. Jason，并说明 Aaron 再次缺交作业。开场可看到卡片外的会谈环境，不再从学生身份说明或全黑背景开始。
+
+Begin 后先播放五句线性会谈：老师询问缺交作业、Aaron 道歉、老师表示不理解原因，再以“Aaron?”和“Are you listening?”尝试唤回他的注意。Aaron 使用犹豫、回避的占位坐姿。当前只有文字，没有新正式录音；可以自动播放或点 Next，暂停与 GM 会冻结计时、声音和姿态。该段没有选择题，不生成首次/最终选择或作答次数记录；对话结果保留完成状态及开发重播次数。
+
+会谈结束后淡出，在全黑时恢复课堂同学和黑板原文、隐藏 Aaron 并切到学生座位，再淡入 **Earlier, in Aaron's classroom** 身份提示。提示页等待玩家点击 **Listen to the teacher**，之后才启动原有讲课、独白和十段分心流程。转场和提示期间讲课保持停止；再次跳转或结束会取消旧回调。课堂后的第一次对话仍安排在完整课堂结束之后。
+
+测验一后的 Return to meeting 会回到与开场相同的教师座位、Aaron 和课后环境。结束页 Restart Experience、GM Return to start、以及中途结束后重新 Begin 都会回到教师身份；开始新一轮时清空上轮学习记录。GM 原有 Start / restart classroom 与事件按钮仍可直接绕过开场。
+
+**修改内容：**`Resources/ClassroomOpeningMeeting.asset` 是可编辑的线性会谈资源，使用 `ClassroomConversation` 的 `Linear` 模式，支持每句文字、时长、姿态和可选 AudioClip。`Resources/ExperienceFlow.asset` 中的 `Opening Stage`、Opening meeting、Classroom memory 配置开场入口、身份提示和目的地。原有枚举编号保持不变，新阶段追加在末尾；历史阶段跳转不会错位。开场背景说明在 PrototypeSession 的 Introduction Title / Text，初始位置与环境由 ClassroomPerspectiveController 的 Start In Meeting 控制。
+
+**GM 新入口：Opening meeting / Classroom memory**，位于阶段列表上方。Next dialogue line 和 Replay dialogue 同样支持开场；两轮评估对话的分支、题库和记录保持独立。安装已保存，恢复入口为 **Prototype → 25 Prepare teacher opening and classroom memory**；已有开场对白资源不会被重新创建。
+
+验证入口 `Tools/ExperienceFlow/VerifyOpeningMeeting.cs` 的 `VerifyOpeningMeeting.Run` 检查教师开场、自动/手动对白、线性录音完整播放与路由、暂停/GM、遮盖切座位、讲课启动门槛、返回原会谈、完整后半段、重启和中途跳转取消；报告与四张预览在 `Builds/Verification/Opening`。`VerifyExperienceFlow.Desktop` / `.VR` 已适配自然开场并覆盖开场到结束，实际 Quest 座位计算另由 `VerifyTeacherPerspective.RigMath` 检查，模拟测试不代替真实佩戴验收。
+
+目前叙事主线已闭合。后续主要是 Quest 实机阅读/声音/舒适度走查、节奏与内容调整、正式角色/会谈美术和新增对白录音替换；舒适度/无障碍独立设置页和工作坊数据持久化尚未接入。
+
+## 完整体验第 6 步：测验二、可选反思与结束回顾（2026-11-12）
+
+**快速预览：Play → P → Quiz 2。** 也可以正常完成第二次对话后进入；P → Reflection / Experience complete 可直接测试反思与结束页。当前后半段已接通：第二次对话 → 测验二 → 反思 → 结束页 → 可选概念回顾／结束／重新开始。仍通过 Quest Link 开发，继续使用现有几何教室、纯色面板与字体作为 placeholder，没有新增正式美术或录音。
+
+- **测验二：**四道单选题，一次一题、无倒计时，每个答案都有反馈。答错点击 Try again 重试当前题，答对后继续。题目检查开始/组织任务的困难、task paralysis 与 time blindness、一个具体起点的作用，以及类似情境中的支持性回应。题库在 `Resources/ClassroomQuizTwo.asset`，流程中的两次测验通过各自章节的 `Quiz` 引用配置。
+- **反思：**两道可跳过、不判分的选择题，不要求文字输入。第一题单选，第二题支持多选，可同时选择“询问困难”与“帮助确定一个起点”；再次点击已选卡片可以取消。可点击 Skip question，也可以不选答案直接 Continue / Finish reflection。无选择或主动跳过会明确记录为 Skipped，不会生成默认答案。单/多选和是否可跳过均由 `Resources/ClassroomReflection.asset` 控制。
+- **结束页：**提供 End Experience、Review Key Ideas 和 Restart Experience，并展示一个可选的带领者讨论问题。回顾包含七张短卡，覆盖四个困难标签、询问障碍、一个可执行步骤和避免责备，可随时返回结束页。内容与按钮文案在 `Resources/ClassroomEnding.asset`。编辑器里的 End Experience 显示结束提示并保持 Play 方便测试；Windows 播放器里会退出应用。Restart Experience 回到当前教师身份开始页，并清空本轮对话、测验与反思记录。
+
+**数据与状态：**`LearningQuizController.ResultsByQuiz` 按 `quizId` 分别保存两份测验的首次/最终答案、每次尝试、有效作答时间、正确状态和开发跳过标记；第二份测验不会覆盖第一份。`ExperienceEndingController.Results` 保存反思选项 ID、跳过标记和有效作答时间，反思不设正确答案。记录只在本次运行内存中保留，回顾概念时保留，完整重启时清空；没有磁盘保存或上传。暂停、GM、转场和阅读反馈不计入作答时间。
+
+**交互与 GM：**测验与反思均支持暂停/恢复及回正；结束和回顾仍使用任一手柄射线＋扳机。结束页不会被 Space / Continue 意外重新启动。GM 的 Skip question 自动作用于当前测验，Reflection 和 Experience complete 阶段按钮可跳过后续流程；跳转后会关闭旧面板和取消待完成的转场回调。
+
+接线已保存在主场景；恢复入口为 **Prototype → 24 Prepare quiz two reflection and ending**，重复运行保留已有题库和文案。`ExperienceEndingController` 管理反思和结束界面，`LearningQuizController` 由流程传入题库。后续需替换的资产：测验/反思/结束面板与按钮美术、可选题目和回顾旁白、正式会谈场景和角色动画；本步不依赖这些素材。
+
+验证入口 `Tools/ExperienceFlow/VerifyEnding.cs` 的 `VerifyEnding.Run` 覆盖四题及所有反馈、重试、两份记录独立、反思单/多选/跳过、重复点击保护、结束/全部回顾/返回/重启、暂停与 GM、转场取消和配置不被修改；报告与五张预览在 `Builds/Verification/Ending`。`VerifyExperienceFlow.Desktop` / `.VR` 已覆盖完整后半段与模拟双手柄。真实 Quest 双眼可读性和舒适度仍需佩戴检查。
+
+教师身份开场、最初会谈与进入 Aaron 课堂回忆的过渡已在第 7 步接入。
+
+## 代码整理与当前维护入口（2026-11-12）
+
+本次只整理已有功能，未新增剧情。流程、通用界面文本、角色音源路由和 VR 布局已从控制代码中拆开；课堂事件的录音引用、顺序和时间表保留。整理前的 Scripts、Resources、主场景、README 和流程验证工具备份在 `Builds/Verification/CodeMaintenance/BeforeRefactor.zip`。
+
+| 代码职责 | 当前入口 | 修改位置 |
+| --- | --- | --- |
+| 会话、暂停、课堂开始/结束、菜单显示 | `PrototypeSession` | Inspector 引用、开场文案和提示时长；共享文案见下方配置 |
+| 章节推进与转场调度 | `ExperienceFlowController` | `Resources/ExperienceFlow.asset`：章节类型、下一阶段、转场环境、卡片文字、两轮对话资源 |
+| 课堂事件、讲课/独白/同学声音、音量压低 | `ClassroomExperienceDirector` | 场景中的事件数组、混音与阅读/等待时长参数 |
+| 两轮对白、选择、后果、解释、局部重试和内存记录 | `ClassroomConversationController` | `ClassroomConversationOne.asset` / `ClassroomConversationTwo.asset`；角色字段与显示名字独立 |
+| 测验作答、反馈、当前题重试与独立内存记录 | `LearningQuizController` | `ClassroomQuizOne.asset` / `ClassroomQuizTwo.asset` |
+| 可选反思、结束页及概念回顾 | `ExperienceEndingController` | `ClassroomReflection.asset` / `ClassroomEnding.asset` |
+| Desktop / Quest Link 生命周期及观察输入 | `ExperienceModeController`、Desktop / Quest view | 原有 Inspector 参数；不改变头显追踪生命周期 |
+| 教师/学生座位、淡出和课后环境恢复 | `ClassroomPerspectiveController` | 座位/场景对象引用、转场时长、课后黑板文字 |
+| VR 菜单、字幕布局与 Desktop 恢复 | `VRClassroomUI` | `VRInterfaceLayout.asset` 和组件上的目标引用、布局/字号数组、暂停 InputAction |
+| 通用 UI 文案 | `ExperienceUIContent` | `Resources/ExperienceUI.asset`；按钮、反馈格式、设备说明、哼唱字幕等 |
+| 开发跳转 | `DeveloperFlowPanel` | P / Esc 默认保持不变，可在 Inspector 改键；仅编辑器/Development Build 开放 |
+
+清理内容：删除已失效的已实现场景占位说明、重复的章节分支与停止调用；移除控制器内的默认第一轮对话资源，统一由流程配置提供；合并三处 EventSystem 清除选择逻辑和两处占位按钮创建逻辑；VR 不再通过对象名称或层级路径查找控件。对话音源按 `ConversationSpeaker` 角色路由，因此可修改显示名字而不改变 2D 老师/3D Aaron 音源。保留原组件 GUID，旧 `conversationOne` 字段通过 `FormerlySerializedAs` 迁移。
+
+**配置恢复/校验：Prototype → 23 Migrate runtime configuration and validate references。** 已应用并保存到主场景。迁移仅为缺失的配置创建初始资源，保留已有资产内容和 Inspector 调整；历史搭建菜单在保存前也会补上配置引用。对白角色进行一次有版本号的旧数据迁移，后续修改显示名字不会重新推断角色。章节配置检查重复 ID、缺失目标和环路。
+
+**硬编码边界：**正式流程的文案、章节目的地、音源角色、场景对象和 VR 设计参数使用资源或序列化字段；调整这些内容不需要修改播放代码。0/1、角度转换、Unity shader 属性名、诊断信息等属于算法或 API 契约。`Scripts/Editor` 中的场景路径、初始台词和几何 UI 样式是明确的临时搭建/迁移模板，只在手动执行菜单时使用；运行时不调用这些模板。`AaronConversationPose`、`PlaceholderCharacterMotion`、`ClassroomPropMotion` 及提示图形是明确的临时几何表现，替换正式角色/美术时应改接动画和资产。
+
+`PhoneLookController` 仍被历史手机搭建链引用；特写窗口、方向光和粒子群仍是可切换的注意力实验；旧阶段搭建菜单存在调用依赖。这些均保留，未按“当前场景未启用”误删。新剧情请沿用配置资源和现有播放控制器，不向播放代码添加场景名称判断或内容台词。
+
+验证工具：`VerifyExperienceFlow.Desktop` / `.VR` 检查完整流程与双手柄；`VerifyConversationOne.Run`、`VerifyQuizOne.Run`、`VerifyMeeting.Run` 检查各分支；`VerifyConfiguration.Run` 实际修改运行时配置副本，验证显示名字与音源解耦、流程目的地可改、UI 重命名后引用有效及 VR 尺寸可改；停止 Play 后的 `VerifyConfiguration.Authoring` 检查迁移幂等性和配置引用保留。`VerifyRefactorBaseline.py` 比较整理前备份：613 个场景物体、467 个 Transform、2 个场景相机、14 个 AudioSource、全部分心事件数据和原脚本 GUID 保持一致。报告保存在 `Builds/Verification/CodeMaintenance` 及各功能目录，不等于真实 Quest 舒适度验收。
+
+课堂录音回归使用 `Tools/PrototypeAudio/VerifyParticipantRecordings.cs`：九段独白、18 处分句、三位同学对白、笔→背包、完整汽车/喷嚏/哼唱、自然收尾和重新开始通过。验证只跳过讲课中的等待区段，不修改场景时间表；现有报告路径仍为 `Builds/Android/ParticipantRecordings-Verification.txt`，本次仅在 Desktop 编辑器播放，未生成 Android 包。
+
+## 完整体验第 5 步：返回课后谈话与第二次对话（2026-11-11）
+
+**预览：Play → P → Return to meeting → Continue。** 也可直接选择 **Conversation 2**，或正常完成 Quiz 1。测验一完成后，画面淡出，在全黑遮盖下隐藏其他同学、将黑板换为 AFTER CLASS / Missing assignment，再淡入原有教师座位。提示“Same moment. A different understanding.”，明确玩家回到本来与 Aaron 谈论缺交作业的时刻；点击 Continue 开始第二轮对话。转场可暂停，GM 跳转和结束会取消旧回调。
+
+第二轮复用现有 Aaron 几何模型、教师座位、文字面板和音源。Aaron 说明难以开始、时间流失以及害怕老师失望，随后显示两个同样式的回应：
+
+- **manage it better / start earlier**：Aaron 低头、回避，回答“I'll try harder next time”；解释页说明他仍缺少具体起点，点击 **Try again** 只重播本段。重复选择也可继续重试。
+- **choose the first step together**：Aaron 姿态放松，提出读第一题并写下几个想法，老师确认并约定再检查；解释页点击 **Continue** 进入第 6 步的 Quiz 2。首次选中无需重试。
+
+**修改内容：**`Assets/Resources/ClassroomConversationTwo.asset` 配置开场对白、回应、后续对白、姿态、解释、阅读时长和可选录音。没有接入新的正式录音。当前用坐姿变化表示后果，完整离场行走动画待角色素材到位后接入。两轮仍使用同一个 `ClassroomConversationController`，按不同 `conversationId` 保存独立的运行内存结果（`Results`），包含首次/最终选择、尝试次数、各次有效决策时间和完成状态；进入第二轮不会覆盖第一轮。GM 重新进入某一轮只重置该轮；回到开始或结束后重新开始课堂会清空整轮对话结果。无磁盘保存或上传。
+
+**GM：**已有 Return to meeting / Conversation 2 阶段按钮现已接通；**Next dialogue line** 和 **Replay dialogue** 自动作用于当前轮次，状态显示当前章节、对白阶段和尝试次数。暂停、GM、录音和局部重试规则与第一次对话一致。跳回课堂、Conversation 1 或 Quiz 1 时，通过遮盖转场恢复其他同学原先的可见状态及黑板原文；恢复不会强制启用原本停用的同学。
+
+接线已保存；恢复入口为 **Prototype → 22 Prepare return to meeting and second conversation**，重复运行保留已有第二轮对白资源。会议环境参数在 **Experience → Classroom Perspective Controller** 的 `Meeting Hidden Objects`、`Context Board`；当前复用课后空教室，后续可替换为独立会谈空间。待替换资产包括：课后会谈场景、Aaron 正式角色与犹豫/回避/放松/离场动画、老师与 Aaron 两轮对白录音、转场文字及对话界面美术；当前均使用 placeholder。
+
+验证入口 `Tools/ExperienceFlow/VerifyMeeting.cs` 的 `VerifyMeeting.Run`，报告和四张预览在 `Builds/Verification/Meeting`；覆盖第一轮＋测验一交接、全黑时切换环境、暂停/GM、转场早期/后期取消、第二轮两分支与重复重试、两轮记录互不覆盖、可选录音和课堂恢复。完整流程与模拟双手柄入口仍为 `VerifyExperienceFlow.Desktop` / `.VR`。真实 Quest 双眼阅读与舒适度仍需佩戴确认。
+
+测验二和反思/结束内容已在第 6 步接入，开场的教师身份介绍和最初会谈见第 7 步。
+
+## 完整体验第 4 步：测验一、逐题反馈与重试（2026-11-11）
+
+**预览：Play → P → Quiz 1。** 也可完成第一次对话的支持性回应，在解释页点击 Continue 自然进入。测验沿用教师座位，显示三道单选题，一次一题、每题四个选项，没有倒计时。背景教室保留并暗化，课堂讲解和分心流程停止；可用鼠标或任一手柄射线＋扳机作答，Recenter view / R 回正，Pause / stop 或 B / Y 暂停。
+
+- 每次选择后显示所选答案和对应解释。答错点击 **Try again** 只重试当前题，答对点击 **Next question**；最后一题答对后点击 **Continue**，进入上方第 5 步的 Return to meeting。答案页与反馈页均等待操作，Continue / Space 不能绕过未答题目。
+- 首次答案、最终答案、各次作答与有效决策时间保留在本次运行内存中；暂停、GM、转场与阅读反馈的时间不计入作答时间。重试保留首次答案，重新进入 GM 的 Quiz 1 则开始新一轮。未写入磁盘或上传。
+- **GM 新按钮 Skip question** 跳过当前题，最后一题跳到下一阶段。跳过会单独标记为 DeveloperSkipped，不会生成答案或伪装为答对；正式发布包不可使用。GM 状态显示题号、答题/反馈状态及当前题作答次数。
+
+**题库配置：**`Assets/Resources/ClassroomQuizOne.asset` 包含题目 ID、问题、答案 ID、答案内容、正确标记和每个选项的反馈。题目数量可改，每题支持 2–4 个选项且必须恰好一个正确答案；重新安装保留已有题库。当前三题基于 UX 文档，分别检查 Aaron 隐瞒困惑的原因、保持并返回指令的困难，以及一个当前步骤的作用。内容仍可调整。
+
+本步继续使用现有字体、纯色卡片和几何教室，没有新增正式美术、音效或录音。未来可替换资产：测验面板及按钮样式、通用答题/反馈图标、可选题目旁白及对应文本。颜色不承担唯一的正确/错误提示，当前使用明确的文字标题和解释。
+
+接线已保存到主场景；恢复入口为 **Prototype → 21 Prepare first learning quiz**。`LearningQuizController` 与 `ClassroomQuiz` 可复用于后续测验。验证入口 `Tools/ExperienceFlow/VerifyQuizOne.cs` 的 `VerifyQuizOne.Run`，结果及三张预览在 `Builds/Verification/QuizOne`；完整流程与模拟双手柄验证仍使用 `VerifyExperienceFlow.Desktop` / `.VR`。真实 Quest 阅读距离、双眼效果和舒适度仍需佩戴检查。
+
+返回原始谈话及第二次对话已在第 5 步接入，测验二和反思见第 6 步，教师身份开场见第 7 步。
+
+## 完整体验第 3 步：第一次对话分支、后果与局部重试（2026-11-11）
+
+**预览：Play → P → Conversation 1。** 切到教师座位后，自动播放老师询问与 Aaron 回答的文字对白，随后显示两张回应卡片。两张卡片使用相同样式，选择前不标好坏，也没有倒计时。当前新增对白以文字和几何人物动作为 placeholder，没有接入新的正式录音。
+
+- 选择“you need to pay attention / everyone else…”：老师说出所选回应，Aaron 低头、回避并说自己明白；随后显示解释页，点击 **Try again** 只重播本段对话，不重播课堂或重新切换座位。再次选择同一回应也可继续看到后果和解释，不会卡住。
+- 选择“Would it help if I repeated the current step?”：Aaron 承认没跟上，老师提供一个当前步骤，Aaron 转向纸张并做开始书写的占位动作；解释页点击 **Continue** 进入上方第 4 步的 Quiz 1。首次就选择该回应时不要求重试。
+- 普通对白会按文字长度自动推进，也可点击 **Next** 提前进入下一句；接入录音后会等待完整录音及短暂阅读时间。解释页和选择页始终等待操作，不能用 Continue / Space 跳过选择。
+- 暂停与 GM 会同时冻结对白计时、录音和人物姿态，恢复后接着播放；退出、跳到其他阶段、返回课堂会清理录音、暗化层和人物姿态。
+
+**修改内容：**`Assets/Resources/ClassroomConversationOne.asset` 是可编辑的对话配置，包含开场对白、两种回应、各自后续对白、结束姿态、解释和能否继续。所有台词、时长和可选 AudioClip 都在该资源中编辑；重新运行安装菜单会保留已有配置。老师录音从玩家位置播放（2D），Aaron 录音从头部位置播放（3D）。`Seconds = 0` 的无录音对白按文字长度估算，最少 3 秒；有录音时以录音长度为准。
+
+首次选择、最终选择、每次选择对应的尝试次数和有效决策时间仅保存在本次运行内存中，重试不会覆盖首次选择；暂停时间不计入决策时间。没有写入磁盘、上传或接入工作坊评估存储。重新进入 Conversation 1 开始一轮新测试时清空这些记录。解释和台词当前是原型内容，后续仍可修改并按设计文档安排内容审阅。
+
+**GM 新按钮：**`Next dialogue line` 立即跳过当前对白句；`Replay dialogue` 在当前教师座位重播对话并保留本轮首次选择。原有 `Conversation 1` 阶段按钮则开始一轮全新对话。面板状态显示当前对白阶段、尝试次数和首次选择 ID；下一句按钮在选择/解释页禁用，需要实际选择回应或使用已有阶段跳转按钮。
+
+安装已保存到主场景；恢复入口为 **Prototype → 20 Prepare first conversation branches**。`ClassroomConversationController` 管理对话状态，`AaronConversationPose` 仅适用于现有几何模型的轴点，替换带骨骼角色时需改接自己的动画。第二轮在第 5 步复用该内容格式和控制逻辑；测验一见第 4 步。
+
+验证入口 `Tools/ExperienceFlow/VerifyConversationOne.cs` 的 `VerifyConversationOne.Run` 覆盖两条分支、重复重试、首次选择保留、暂停/恢复、可选录音、GM 下一句/重播/离开和内容不被修改；结果与三张预览在 `Builds/Verification/ConversationOne`。原有流程和教师视角检查已适配完整对话，模拟双手柄验证了选择、重试、继续及 Desktop 恢复后的动态文字保留。编译和编辑器验证不代替真实 Quest 可读性、声音与舒适度测试。
+
+## 完整体验第 2 步：教师视角与 Aaron 占位角色（2026-11-11）
+
+课堂结束后，现在会通过柔和淡出切换到教师面对 Aaron 的座位。Aaron 坐在原来的玩家座位，复用现有学生的几何占位模型，使用深蓝衣服和 AARON 姓名牌。教师视角下隐藏原讲台老师的占位外观；返回学生视角时隐藏 Aaron、恢复讲台老师。仍使用原有活动相机和 AudioListener，VR 只移动/转动 XR Origin 来切换座位，不写入追踪相机的局部位置或旋转。
+
+**快速预览：**Play → **P → Conversation 1**，等待约 1.2 秒的淡出/淡入，即可从教师座位看 Aaron；也可正常完成课堂，或使用 **Finish classroom > Conversation 1**。底部面板不遮挡 Aaron 的脸，Desktop 可以拖动观察；Recenter view / R 回到当前教师座位的正前方。Pause / stop 可暂停。本步骤最初的 Continue 占位入口已由上方第 3 步的对白、选择与解释流程替换。教师身份开场和最初会谈已在第 7 步接入。
+
+**返回课堂：**GM 中选择 Start / restart classroom 或任一事件，会先淡出、恢复学生座位，再开始课堂或指定事件；转场期间不提前播放讲课。P / Esc / B / Y 与暂停菜单仍可使用。暂停或打开 GM 时转场计时冻结、黑幕隐藏以便操作；关闭后继续。再次跳转或结束会取消旧转场回调，避免稍后突然切回旧视角。回到开始会恢复第 7 步配置的教师座位与课后环境。
+
+参数在 **Experience → Classroom Perspective Controller**：Fade Out Seconds = 0.45、Black Hold Seconds = 0.12、Fade In Seconds = 0.6。学生座位继续使用 `VRSeatAnchor`；教师座位在 `ExperienceSeats/TeacherConversationSeat`，当前 `(1.15, 1.22, 0.8)`，朝向 Aaron，两者水平距离约 2.26 米。Aaron 位于 `PlaceholderArt/People/AaronPlaceholder`，仅教师视角显示；替换美术时保留该根节点。教师观察点可以在停止 Play 后调整，重新运行安装菜单不会重置已存在的座位或模型。
+
+接线已保存在主场景；恢复入口为 **Prototype → 19 Prepare teacher perspective and Aaron**。验证脚本为 `Tools/ExperienceFlow/VerifyTeacherPerspective.cs`：Play 后使用 Unity CLI 的 script run，入口 `VerifyTeacherPerspective.Run` 检查淡出切换、人物距离/可见范围、暂停、转场早期/后期取消、GM 跳回指定事件及重试；`VerifyTeacherPerspective.RigMath` 检查实际 Quest 控制器的 XR Origin 座位计算，确认追踪相机局部姿态不变。上一阶段的 Desktop / 模拟双手柄流程检查已适配转场，并验证教师小面板的真实 XR 射线点击路径。结果和预览在 `Builds/Verification/TeacherPerspective`，实际 Quest 双眼显示及舒适度仍需佩戴验收。
+
+## 完整体验第 1 步：流程控制与 GM 面板（2026-11-11）
+
+当前课堂完成后**不再直接结束整轮体验**，而是进入第一次对话阶段。后续顺序为第一次对话 → 测验一 → 返回课后谈话 → 第二次对话 → 测验二 → 反思 → 整轮结束。第一次对话见第 3 步，测验一见第 4 步，返回课后谈话与第二次对话见第 5 步；测验二、反思和结束/回顾见第 6 步。教师视角切换及 Aaron 占位角色见上方第 2 步；第 7 步已在课堂前补上教师开场、最初会谈和进入课堂回忆的转场。第一次对话安排在回忆中的课堂结束后，后续再回到开场的课后谈话；开发继续使用 Quest Link，暂不做一体机版。
+
+`ExperienceFlowController` 管理外层阶段，`ClassroomExperienceDirector` 继续管理现有十段事件。课堂的自然结束通过 `PrototypeSession.ClassroomCompleted` 交给外层流程；`SessionEnded` 只表示结束或主动退出整轮体验。离开课堂会停止声音、字幕、提示和车辆，并复位人物及道具姿态。旧场景没有外层控制器时仍按原方式结束。下方旧记录中的“课堂自动结束”以本节为准。
+
+**GM 使用：**打开 `Assets/Scenes/ClassroomPrototype.unity`，Play 后让 Game 窗口获得键盘焦点，按 **P** 打开或关闭面板，**Esc** 也可关闭。在 Quest Link 中可由电脑键盘按 P 打开，再用任意手柄射线＋扳机点击；B / Y 在 GM 打开时关闭面板。面板只在 Unity 编辑器和 Development Build 可用，普通发布包不可打开。
+
+- **FLOW STAGES：**回到开始、开始/重播课堂、直接进入各后续阶段、跳到整轮完成页。
+- **Skip event / next event：**清理当前事件并立即播放下一段；已在最后一段时直接进入第一次对话。
+- **Play current event now：**跳过等待和讲课进度门槛，从头播放当前事件。正在事件中点击也会重播该事件；已在收尾等待时重播最后一段。
+- **Finish classroom：**直接完成课堂，进入第一次对话。
+- **JUMP TO EVENT：**直接播放任一事件；从开场、结束页或后续阶段也可使用。
+- **Stop session：**结束当前整轮体验。所有跳转按钮点击后关闭 GM。
+
+打开 GM 会暂停正在播放的内容，关闭时只恢复由 GM 发起的暂停；如果打开前已经手动暂停，关闭后仍保持暂停。在占位页打开/关闭 GM 不会推进阶段。GM 中不能用 Continue / Space 绕过暂停。跳转不会修改事件台词、音频引用、时间表或场景模式，也不会记录学习数据。重复跳到同一事件会重置注意力提示计时。
+
+安装接线已保存在场景中，无需重复安装。需要重新接线时，停止 Play 后使用 **Prototype → 18 Prepare experience flow and GM panel**；它复用已有面板和组件。
+
+验证入口：在工程根目录、Desktop 模式进入 Play 后运行 `unity command script run --caller plugin --skill unity-cli --file Tools/ExperienceFlow/VerifyExperienceFlow.cs --entry VerifyExperienceFlow.Desktop --format json`。模拟 VR 检查将 entry 改为 `VerifyExperienceFlow.VR`。结果位于 `Builds/Verification/ExperienceFlow`；覆盖 P 输入、按钮范围、开场/课堂/占位页暂停、十段跳转、音频/车辆/提示清理、真实结尾对白后的课堂完成事件、占位流程、结束和重试，以及模拟左右手柄射线点击和 Desktop 布局恢复。离屏截图只用于布局检查，不代替真实 Quest 双眼显示与舒适度验收。
 
 2026-11-10 当前实验：**松散的方向性粒子群（PC）**。粒子形成大致的弯曲尖括号趋势，不再排列成两条清晰直线。通过错开的运动相位、宽粒子带、中央填充与轻微漂移打散轮廓，避免形成明确箭头或尖端；保持向目标方向流动、前端淡出后端淡入。保留48个小光点，尺寸0.011。强制转向、方向光和特写窗口停用；当前场景为Desktop。已通过编译和运行截图检查：Builds/Verification/SwarmHint/LooseSwarm.png。
 
@@ -35,14 +374,14 @@
 
 ## Quest Link 预览步骤
 
-1. 保持数据线连接，在电脑 Meta Horizon Link 的 **Settings → General → OpenXR Runtime** 设为 Meta。系统当前确认使用 `E:\Meta Horizon\Support\oculus-runtime\oculus_openxr_64.json`。
-2. 戴上头显，在头显设置中启动 **Quest Link**，选择电脑，进入 Link 环境。只插线、出现 USB 文件访问提示，不代表已进入 Link。
-3. 打开 `ClassroomPrototype` 场景，确认平台为 **Windows**。本项目已配置 Windows OpenXR、Oculus Touch / Meta Quest Touch Plus 两种手柄 Profile 和 Direct3D 11。**Initialize XR on Startup 不勾选是有意的**：模式控制器只在 VR 模式手动启动 XR，便于无头显开发。
-4. 将 **Experience → Experience Mode Controller → Requested Mode** 设为 **VR**。坐好、面向实际想作为正前方的方向，再按 **Play**。第一次获得追踪时会把当前位置校准到教室中间的学生座位。
-5. 拿起任意手柄，将面板上的落点光标移到 **Begin**，扣下并松开食指扳机开始。命中可用按钮时射线和光标为绿色，命中卡片背景时为黄色，没有命中 UI 时射线为浅蓝色。两只手都可操作 **Pause / stop、Continue、End session、Start again**。按右手 **B** 或左手 **Y** 暂停/继续；开场和结束页仍保持菜单在座位正前方。
-6. 座位或朝向不合适时，坐好、看向前方，点击 **Recenter seat**，或按电脑键盘 **R** 校准。键盘 Space 开始/继续、Esc 暂停仍保留。暂停和结束不会冻结头部追踪；检测到追踪丢失或摘下头显时会暂停剧情，恢复后手动继续。
+1. 在电脑打开 **Meta Horizon Link**，连接头显数据线。首次设置时，在 **Settings → General → OpenXR Runtime** 将运行时设为 Meta；本机已确认使用 `E:\Meta Horizon\Support\oculus-runtime\oculus_openxr_64.json`，以后通常不需要重复修改。
+2. **先戴上头显并启动 Link，再启动 Unity Play。** 在头显按 Meta 键打开导航栏，进入快捷设置/快捷控制，选择 **Link / Quest Link → 这台电脑 → Launch / 启动**，进入电脑 Link 环境。仅插线或允许 USB 文件访问还未完成此步骤。[Meta 官方连接说明](https://www.meta.com/help/quest/509273027107091/)。
+3. 在 Unity 打开 `Assets/Scenes/ClassroomPrototype.unity`，确认当前平台为 **Windows**。本项目已配置 Windows OpenXR、Touch 手柄 Profile 和 Direct3D 11，无需安装 APK。**Initialize XR on Startup 不勾选是有意的**：模式控制器只在 VR 模式手动启动 XR。[Unity Link 说明](https://docs.unity.cn/Packages/com.unity.xr.meta-openxr@2.1/manual/get-started/link.html)。
+4. 在停止 Play 的状态下，将 **Experience → Experience Mode Controller → Requested Mode** 设为 **VR**。坐好并看向希望作为正前方的方向，保持头显戴在头上，再按 **Play**。Console 出现 `Quest VR preview ready: ...` 表示真实追踪已就绪；启动时会校准到开场的教师座位。
+5. 用任意手柄的食指扳机点击 **Begin Experience → Begin story**；中间的舒适度页面可以调整设置、练习选择。右手 **B** / 左手 **Y** 打开暂停或返回上一级，暂停页有 **Reset seated view**。电脑键盘 **R** 可回正，**P** 可打开开发者 GM 面板。
+6. 结束测试时先停止 Unity Play，再退出 Link 或拔线。若出现 `Running Desktop preview` 或头显里没有项目画面，先确认已进入 Link 且头显有追踪，再停止 Play、重新 Play；连接完成后，已经回退到 Desktop 的那一轮不会自动变成 VR。
 
-开场/暂停/结束菜单固定在座位正前方约 2 米，中心与校准后的入座眼高一致，水平朝向黑板中心。位置由 `VRSeatAnchor` 决定，当前中心 `(0, 1.22, 0.85)`，不跟随头部旋转、倾斜或移动；暂停后仍在同一位置。菜单背景接受射线检测但不触发按钮，黄色光标表示背景，绿色光标表示可用按钮。光标位于实际 UI 命中点，并且不拦截点击；射线取消平滑延迟。Begin 之后卡片淡出，保持静音开场。电脑 R 仍可校准座位。对白字幕在视野偏上位置，MY THOUGHTS 在偏下位置，两者保留深色背景和各自标签/样式。字幕距离约 1.6 米，转头超过 20 度后平滑跟随，不随细微头动来回晃动。剧情中射线只在指到 UI 时出现，菜单打开时保持可见。VR 不执行自动转向或开场抬头动画。
+开场/暂停/结束菜单固定在当前座位正前方约 2 米，不随头部旋转、倾斜或移动；需要时通过暂停页或电脑 R 主动回正。菜单背景接受射线检测但不触发按钮，黄色光标表示背景，绿色光标表示可用按钮。射线只在菜单、选项、说明、测验、反思等交互页面启用，课堂和自动对白时关闭。当前故事入口、字幕、想法文字及 TEMP 配音以上方文档修正版为准：想法在视线下方约 12°，字幕距离约 1.6 米，约 2° 的转头开始平缓跟随。VR 不执行自动转向或开场抬头动画；摘下头显或丢失追踪会暂停剧情，重新戴好后手动继续。
 
 布局参数在 **Experience → VR Classroom UI**：`Menu Distance`、`Menu Seat Anchor`、`Subtitle Distance` 和 `Subtitle Follow Angle`。它复用现有 UI 与剧情引用，运行时按模式切换；Desktop 仍保留原 Overlay 布局和鼠标操作。分心提示圈已使用空间面板坐标计算，避免继续套用手机屏幕尺寸。面板渲染在场景物体之上，以免桌椅挡住文字和按钮。
 
@@ -92,7 +431,7 @@ Touch / Touch Plus 配置已保存；手动 OpenXR 初始化退出清理已验�
 
 APK SHA-256：`BA5D9751B01540649F6FC5926C3E45C8B38EAFC89D51DC85AF62EE8487D2C645`。构建日志：`Logs/Step13-Android-Build.log`。
 
-在 Unity 中预览：打开 `Assets/Scenes/ClassroomPrototype.unity`，点击 **Play → Begin**。下面的“当前流程”和“当前编辑方法”适用于新版本；后半部分阶段 1–7 记录保留作历史对照。
+在 Unity 中预览：打开 `Assets/Scenes/ClassroomPrototype.unity`，点击 **Play → Begin**。最新完整体验请使用本文顶部第 7 步说明；以下十段课堂、旧手机开场与阶段记录保留作历史对照，课堂录音和分心内容的编辑入口仍可参考。
 
 ## 当前流程
 

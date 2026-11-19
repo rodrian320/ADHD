@@ -12,6 +12,8 @@ namespace ClassroomPrototype
         [SerializeField] private ClassroomViewController view;
         [SerializeField] private ClassroomExperienceDirector director;
         [SerializeField] private Material swarmMaterial;
+        [SerializeField] private AttentionCueController guidance;
+        [SerializeField] private ExperienceComfortController comfort;
         [SerializeField, Range(16, 96)] private int particleCount = 48;
         [SerializeField, Range(15, 40)] private float peripheralAngle = 27;
         [SerializeField, Range(.06f, .3f)] private float angularRadius = .15f;
@@ -29,6 +31,7 @@ namespace ClassroomPrototype
         private Color[] colors;
         private Transform target;
         private int eventIndex = -1;
+        private int playbackRevision = -1;
         private float elapsed, dwell, alpha;
         private bool acquired;
         private Vector3 center;
@@ -82,11 +85,12 @@ namespace ClassroomPrototype
             }
             Camera camera = view.ViewCamera;
             Transform next = director.GuidanceTarget;
-            bool changed = next != null && (target != next || eventIndex != director.DistractionIndex);
+            bool changed = next != null && (target != next || eventIndex != director.DistractionIndex || playbackRevision != director.PlaybackRevision);
             if (changed)
             {
                 target = next;
                 eventIndex = director.DistractionIndex;
+                playbackRevision = director.PlaybackRevision;
                 elapsed = dwell = alpha = 0;
                 acquired = false;
                 previousSide = 1;
@@ -107,7 +111,9 @@ namespace ClassroomPrototype
                 center = Vector3.Lerp(center, DesiredCenter(camera, next), 1 - Mathf.Exp(-5 * dt));
             }
             bool showing = next != null && !acquired && elapsed < maximumSeconds;
-            alpha = Mathf.MoveTowards(alpha, showing ? 1 : 0, dt / Mathf.Max(.1f, fadeSeconds));
+            float strength = guidance != null && guidance.isActiveAndEnabled ? guidance.PeripheralStrength : 0;
+            if (comfort != null) strength *= comfort.VisualScale;
+            alpha = Mathf.MoveTowards(alpha, showing ? strength : 0, dt / Mathf.Max(.1f, fadeSeconds));
             meshRenderer.enabled = alpha > 0;
             if (alpha <= 0) return;
             DrawSwarm(camera);

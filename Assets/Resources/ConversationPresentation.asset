@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a75b1046aeff894428c418e36268842b, type: 3}
+  m_Name: ConversationPresentation
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ConversationPresentationProfile
+  readableRevision: 12
+  dialogueMin: {x: 0.1, y: 0.025}
+  dialogueMax: {x: 0.9, y: 0.3}
+  informationMin: {x: 0.05, y: 0.065}
+  informationMax: {x: 0.95, y: 0.935}
+  choiceMin: {x: 0.05, y: 0.02}
+  choiceMax: {x: 0.95, y: 0.29}

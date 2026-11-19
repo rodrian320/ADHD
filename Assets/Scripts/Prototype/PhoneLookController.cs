@@ -32,16 +32,12 @@ namespace ClassroomPrototype
         private float referencePitch;
         private float viewYaw;
         private float viewPitch;
-        private float guidedPitch;
 
         public bool UsingMotion => sensor != null && sensor.added && sensor.enabled && hasSample;
         public bool LookingEnabled => lookingEnabled;
         public override Camera ViewCamera => GetComponent<Camera>();
-        public override string InputHint => UsingMotion
-            ? "Turn your phone to look around."
-            : Application.isMobilePlatform
-                ? "Motion input unavailable or starting. Drag to look around."
-                : "Drag to look around. Press R to face the teacher.";
+        public override string InputHint => presentation == null ? string.Empty : UsingMotion
+            ? presentation.phoneMotionHint : Application.isMobilePlatform ? presentation.phoneStartingHint : presentation.phoneDesktopHint;
 
         private void OnEnable()
         {
@@ -77,25 +73,11 @@ namespace ClassroomPrototype
         {
             calibrateNextSample = true;
             preserveViewOnCalibration = false;
-            viewYaw = viewPitch = guidedPitch = 0f;
+            viewYaw = viewPitch = 0f;
             transform.localRotation = Quaternion.identity;
             if (attentionOffset != null)
                 attentionOffset.localRotation = Quaternion.identity;
             NotifyRecentered();
-        }
-
-        protected override void ApplyGuidedPitch(float degrees)
-        {
-            float current = Mathf.DeltaAngle(0, transform.localEulerAngles.x);
-            float next = Mathf.Clamp(current + degrees, -pitchLimit, pitchLimit);
-            guidedPitch = Mathf.Clamp(guidedPitch + next - current, -pitchLimit, pitchLimit);
-            transform.localRotation = Quaternion.Euler(next, transform.localEulerAngles.y, 0);
-        }
-
-        protected override void ApplyGuidedYaw(float degrees)
-        {
-            if (attentionOffset != null)
-                attentionOffset.localRotation = Quaternion.AngleAxis(degrees, Vector3.up) * attentionOffset.localRotation;
         }
 
         protected override void ApplyOpeningPitch(float degrees) => transform.localRotation = Quaternion.Euler(degrees, 0, 0);
@@ -126,7 +108,7 @@ namespace ClassroomPrototype
             }
 
             // Keep the horizon level; the parent is reserved for attention pulls.
-            Quaternion target = Quaternion.Euler(Mathf.Clamp(viewPitch + guidedPitch, -pitchLimit, pitchLimit), viewYaw, 0f);
+            Quaternion target = Quaternion.Euler(Mathf.Clamp(viewPitch, -pitchLimit, pitchLimit), viewYaw, 0f);
             float blend = 1f - Mathf.Exp(-responsiveness * Time.unscaledDeltaTime);
             transform.localRotation = Quaternion.Slerp(transform.localRotation, target, blend);
         }

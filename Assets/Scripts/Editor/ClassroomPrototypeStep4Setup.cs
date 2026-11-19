@@ -75,6 +75,7 @@ public static class ClassroomPrototypeStep4Setup
 
         PlayerSettings.Android.bundleVersionCode = 4;
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = experience.gameObject;

@@ -16,20 +16,19 @@ namespace ClassroomPrototype
         [SerializeField] private Transform seatAnchor;
         [SerializeField] private PrototypeSession session;
         [SerializeField, Min(1)] private float connectionTimeout = 12;
-        [SerializeField] private bool allowForcedAttentionRotation;
         private readonly List<XRDisplaySubsystem> displays = new List<XRDisplaySubsystem>();
         private XRManagerSettings manager;
         private bool ownsLoader, ready;
+        private bool seatCalibrated;
         private float trackingLostSeconds;
         private string status = "Connect Quest Link before selecting VR and pressing Play.";
 
         public override Camera ViewCamera => headsetCamera;
         public override bool IsHeadTracked => true;
-        public override bool AllowsScriptedRotation => allowForcedAttentionRotation && ready;
+        public override bool AllowsScriptedRotation => false;
         public override bool IsAvailable => ready && headsetCamera != null;
         public override string UnavailableReason => status;
-        public override string InputHint => "Point and press trigger to select. B / Y: pause. R: calibrate seat.";
-        public override string IntroductionInstructions => "Sit comfortably and look around by moving your head.\nPoint either controller at Begin and press the trigger.\nPress B or Y to pause.";
+        public override string InputHint => presentation != null ? presentation.vrHint : string.Empty;
 
         public override IEnumerator InitializeView()
         {
@@ -61,6 +60,11 @@ namespace ClassroomPrototype
                     // Wait for the Tracked Pose Driver to consume the first valid pose.
                     yield return null;
                     ready = true;
+                    foreach (var display in displays)
+                    {
+                        display.displayFocusChanged -= OnDisplayFocusChanged;
+                        display.displayFocusChanged += OnDisplayFocusChanged;
+                    }
                     CalibrateSeat();
                     status = "Connected: " + head.name;
                     Debug.Log("Quest VR preview ready: " + head.name, this);
@@ -74,12 +78,22 @@ namespace ClassroomPrototype
         public override void ShutdownView()
         {
             ready = false;
+            foreach (var display in displays) display.displayFocusChanged -= OnDisplayFocusChanged;
+            displays.Clear();
+            seatCalibrated = false;
             if (ownsLoader && manager != null && manager.isInitializationComplete)
             {
                 manager.StopSubsystems();
                 manager.DeinitializeLoader();
             }
             ownsLoader = false;
+        }
+
+        // System overlays can take XR focus while the headset remains tracked.
+        // Focus returning never resumes the story without the participant's choice.
+        private void OnDisplayFocusChanged(bool focused)
+        {
+            if (!focused && ready && session != null) session.PauseSession();
         }
 
         // The provider can be disabled/destroyed before the mode controller on exit.
@@ -94,24 +108,26 @@ namespace ClassroomPrototype
             NotifyRecentered();
         }
 
+        public override void SetSeatAnchor(Transform anchor)
+        {
+            if (anchor == null) return;
+            if (seatAnchor == anchor && seatCalibrated) return;
+            seatAnchor = anchor;
+            if (!ready) return;
+            // Initial placement and covered story seat changes share the same facing.
+            // Rotate the rig to face the destination, never the tracked head transform.
+            // The same-anchor guard above preserves free looking within a chapter.
+            CalibrateSeat();
+            NotifyRecentered();
+        }
+
         private void CalibrateSeat()
         {
-            if (origin == null || seatAnchor == null) return;
-            // Align the rig once; never overwrite the head camera's tracked transform.
+            if (origin == null || seatAnchor == null || headsetCamera == null) return;
+            // Align the rig's horizontal heading; preserve tracked head pitch and roll.
             origin.MatchOriginUpCameraForward(Vector3.up, seatAnchor.forward);
             origin.MoveCameraToWorldLocation(seatAnchor.position);
-        }
-
-        protected override void ApplyGuidedYaw(float degrees)
-        {
-            if (origin != null && headsetCamera != null)
-                origin.transform.RotateAround(headsetCamera.transform.position, Vector3.up, degrees);
-        }
-
-        protected override void ApplyGuidedPitch(float degrees)
-        {
-            if (origin != null && headsetCamera != null)
-                origin.transform.RotateAround(headsetCamera.transform.position, headsetCamera.transform.right, degrees);
+            seatCalibrated = true;
         }
 
         private void Update()

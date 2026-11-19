@@ -1,0 +1,226 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25f20c2fd3f0d034dbf00e537c8adaba, type: 3}
+  m_Name: TeacherLectureSubtitles
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.LectureSubtitleContent
+  clip: {fileID: 8300000, guid: 3c8d042812b445c4794887a827a58c7a, type: 3}
+  schemaVersion: 2
+  lines:
+  - speaker: Teacher
+    text: Alright class, settle in, because we're going to talk about the assignment,
+    startSeconds: 0
+    endSeconds: 3.3
+  - speaker: Teacher
+    text: so I want everyone to listen carefully.
+    startSeconds: 3.6
+    endSeconds: 5.72
+  - speaker: Teacher
+    text: For today's class, we're going to be working on the essay assignment,
+    startSeconds: 6.4
+    endSeconds: 9.28
+  - speaker: Teacher
+    text: which is worth 20% of your final grade in the course,
+    startSeconds: 9.52
+    endSeconds: 12.12
+  - speaker: Teacher
+    text: so everyone needs to pay attention.
+    startSeconds: 12.32
+    endSeconds: 14.04
+  - speaker: Teacher
+    text: There's a lot of info, so stick with me.
+    startSeconds: 14.62
+    endSeconds: 16.56
+  - speaker: Teacher
+    text: Let's talk about what you need to write this thing.
+    startSeconds: 17.1
+    endSeconds: 19
+  - speaker: Teacher
+    text: You're going to need a blue or black pen, so no red ink please.
+    startSeconds: 19.62
+    endSeconds: 22.9
+  - speaker: Teacher
+    text: You can use pencil for your rough draft if you want,
+    startSeconds: 23.62
+    endSeconds: 25.72
+  - speaker: Teacher
+    text: but your final copy needs to be in pen.
+    startSeconds: 25.84
+    endSeconds: 28
+  - speaker: Teacher
+    text: You'll also need lined paper, a ruler, and your assignment sheet,
+    startSeconds: 28.58
+    endSeconds: 32.24
+  - speaker: Teacher
+    text: so go ahead and get those out on your desk.
+    startSeconds: 32.38
+    endSeconds: 34.14
+  - speaker: Teacher
+    text: Next is formatting, just like we talked about in class.
+    startSeconds: 34.94
+    endSeconds: 37.4
+  - speaker: Teacher
+    text: In the top right corner of your first page, write today's date,
+    startSeconds: 38.1
+    endSeconds: 41.2
+  - speaker: Teacher
+    text: and under that, your full name and your student number.
+    startSeconds: 41.5
+    endSeconds: 44.26
+  - speaker: Teacher
+    text: Your title goes in the middle of the page.
+    startSeconds: 44.82
+    endSeconds: 46.72
+  - speaker: Teacher
+    text: Underline it, but don't write the whole thing in capitals.
+    startSeconds: 47.36
+    endSeconds: 49.9
+  - speaker: Teacher
+    text: Then on every page after that,
+    startSeconds: 50.64
+    endSeconds: 52.36
+  - speaker: Teacher
+    text: put your last name and the page number in the top right corner,
+    startSeconds: 52.54
+    endSeconds: 55.46
+  - speaker: Teacher
+    text: and try to keep your handwriting neat so it's easy to read.
+    startSeconds: 56.06
+    endSeconds: 58.52
+  - speaker: Teacher
+    text: For length, your essay should be between 500 and 700 words,
+    startSeconds: 59.22
+    endSeconds: 62.96
+  - speaker: Teacher
+    text: so I'd say aim for around 600.
+    startSeconds: 63.32
+    endSeconds: 65.32
+  - speaker: Teacher
+    text: That would have five paragraphs,
+    startSeconds: 66.02
+    endSeconds: 67.5
+  - speaker: Teacher
+    text: an intro, three body paragraphs, and a conclusion
+    startSeconds: 68
+    endSeconds: 70.82
+  - speaker: Teacher
+    text: with about five to seven sentences each.
+    startSeconds: 70.82
+    endSeconds: 73.16
+  - speaker: Teacher
+    text: Try to keep each paragraph to one main idea.
+    startSeconds: 73.86
+    endSeconds: 76.24
+  - speaker: Teacher
+    text: That should be around three to four pages, but four is the maximum.
+    startSeconds: 76.88
+    endSeconds: 80.22
+  - speaker: Teacher
+    text: The word count is what really matters, not how many lines you fill.
+    startSeconds: 80.82
+    endSeconds: 84.12
+  - speaker: Teacher
+    text: Alright, for your body paragraphs, each one needs a topic sentence,
+    startSeconds: 84.825
+    endSeconds: 88.105
+  - speaker: Teacher
+    text: some evidence, and at least one example.
+    startSeconds: 88.465
+    endSeconds: 90.605
+  - speaker: Teacher
+    text: You'll want at least two good sources, and remember, don't just copy from
+      them.
+    startSeconds: 91.225
+    endSeconds: 95.345
+  - speaker: Teacher
+    text: Explain how they back up your argument, just like we practiced.
+    startSeconds: 95.885
+    endSeconds: 98.725
+  - speaker: Teacher
+    text: Then, your conclusion will wrap up your main points,
+    startSeconds: 99.465
+    endSeconds: 102.025
+  - speaker: Teacher
+    text: so no new arguments at the end.
+    startSeconds: 102.245
+    endSeconds: 103.865
+  - speaker: Teacher
+    text: I'm going to be marking you on four things.
+    startSeconds: 104.405
+    endSeconds: 106.285
+  - speaker: Teacher
+    text: Your argument, your evidence,
+    startSeconds: 106.785
+    endSeconds: 108.325
+  - speaker: Teacher
+    text: how your paragraphs are organized, and your grammar and spelling.
+    startSeconds: 108.825
+    endSeconds: 111.945
+  - speaker: Teacher
+    text: Your sources will go on a separate page at the end,
+    startSeconds: 112.625
+    endSeconds: 114.925
+  - speaker: Teacher
+    text: and that page doesn't count toward your word count.
+    startSeconds: 115.205
+    endSeconds: 117.405
+  - speaker: Teacher
+    text: Use the citation format we practiced in class,
+    startSeconds: 118.045
+    endSeconds: 120.225
+  - speaker: Teacher
+    text: and make sure every source in your essay is on that page.
+    startSeconds: 120.565
+    endSeconds: 123.345
+  - speaker: Teacher
+    text: You've got the rest of the class to work on this.
+    startSeconds: 124.045
+    endSeconds: 125.845
+  - speaker: Teacher
+    text: I'd say 10 minutes should be for planning, 30 minutes for your first draft,
+    startSeconds: 126.325
+    endSeconds: 130.045
+  - speaker: Teacher
+    text: and then the rest of the time for checking your work.
+    startSeconds: 130.365
+    endSeconds: 132.205
+  - speaker: Teacher
+    text: Before you hand it in, double check you've got all five paragraphs,
+    startSeconds: 132.485
+    endSeconds: 135.505
+  - speaker: Teacher
+    text: you're in the word count, your sources are cited,
+    startSeconds: 135.945
+    endSeconds: 138.105
+  - speaker: Teacher
+    text: and your pages have numbers and your name on them.
+    startSeconds: 138.445
+    endSeconds: 140.665
+  - speaker: Teacher
+    text: If you need more paper, just raise your hand and I'll bring some over.
+    startSeconds: 140.665
+    endSeconds: 143.845
+  - speaker: Teacher
+    text: Oh, and take a quick look at the marking criteria
+    startSeconds: 144.505
+    endSeconds: 146.785
+  - speaker: Teacher
+    text: on your assignment sheet before you start.
+    startSeconds: 146.785
+    endSeconds: 148.585
+  - speaker: Teacher
+    text: If you have any questions, now's the time to ask,
+    startSeconds: 149.085
+    endSeconds: 151.625
+  - speaker: Teacher
+    text: because once we start writing, I want everyone working on their own.
+    startSeconds: 151.825
+    endSeconds: 154.885

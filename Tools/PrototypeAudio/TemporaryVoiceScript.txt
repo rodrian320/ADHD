@@ -1,0 +1,457 @@
+﻿OPEN TABS 临时语音文本清单
+整理日期 2026-11-17
+项目 E:/Unity Projects/ADHD
+
+优先级说明
+A 部分有 15 条本轮已补齐并接入 ElevenLabs 临时配音的对白。
+B 部分有 6 条原有 AI 占位语音，已替换为本轮 ElevenLabs 配音。
+C 部分是 7 条可选的画面文字或说明旁白备稿，当前采用文字呈现。
+D 部分列出课堂角色语音，共 14 项；九段 Aaron 想法及老师讲课、问句已接入 AI，三位同学按用户决定保留现有录音。补录正文及特殊声音说明见 AI_Voice_Replacement_Supplement.txt。
+测验、反思和设置界面当前采用文字交互。
+
+制作约定
+每个编号对应一段独立音频，只朗读“内容”字段。当前接入位置及文件见各条目。
+说话者、场景、语气、编号和接入位置用于制作与接线。
+当前课堂 Teacher 使用 Dylan，开场与会谈保留 Moti（用户已接受）；Aaron 的口头对白与内心声音保持现状。
+首次选择与重试复用相同音频，两条分支都需制作。
+第二次对话的支持性回应保留完整朗读文本，卡片使用的短文案仅供界面显示。
+当前英文内容直接取自工程资源，录音后可按实际时长调整播放和字幕时码。
+
+================================================================
+A 本轮已补齐语音的核心对白，共 15 条
+================================================================
+
+[01] ClassroomConversationOne_Intro01
+场景：第一次对话，课堂结束后的问询
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音
+语气参考：自然、克制，按当前会谈语境表演
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationOne_Intro01.wav
+接入位置：Assets/Resources/ClassroomConversationOne.asset / introduction[0]
+内容：
+Aaron, are you following along?
+
+[02] ClassroomConversationOne_Intro02
+场景：第一次对话，课堂结束后的问询
+说话者：Aaron
+状态：已接入 ElevenLabs 临时配音
+语气参考：自然、克制，按当前会谈语境表演
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationOne_Intro02.wav
+接入位置：Assets/Resources/ClassroomConversationOne.asset / introduction[1]
+内容：
+I think so.
+
+[03] ClassroomConversationOne_compare_with_classmates_Teacher
+场景：第一次对话，课堂结束后的问询 / 施压或比较的回应
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音
+语气参考：严肃、克制，有施压感
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationOne_compare_with_classmates_Teacher.wav
+接入位置：Assets/Resources/ClassroomConversationOne.asset / responses[compare_with_classmates].teacherVoice
+内容：
+Aaron, you need to pay attention. Everyone else seems to understand.
+
+[04] ClassroomConversationOne_compare_with_classmates_After01
+场景：第一次对话，课堂结束后的问询 / 施压或比较的回应的后果
+说话者：Aaron
+状态：已接入 ElevenLabs 临时配音
+语气参考：轻声、回避、退缩
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationOne_compare_with_classmates_After01.wav
+接入位置：Assets/Resources/ClassroomConversationOne.asset / responses[compare_with_classmates].consequence[0].voice
+内容：
+No, it's okay. I understand.
+
+[05] ClassroomConversationOne_repeat_current_step_Teacher
+场景：第一次对话，课堂结束后的问询 / 支持性回应
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音
+语气参考：温和、清楚、协作
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationOne_repeat_current_step_Teacher.wav
+接入位置：Assets/Resources/ClassroomConversationOne.asset / responses[repeat_current_step].teacherVoice
+内容：
+You may have lost track. Would it help if I repeated the current step?
+
+[06] ClassroomConversationOne_repeat_current_step_After01
+场景：第一次对话，课堂结束后的问询 / 支持性回应的后果
+说话者：Aaron
+状态：已接入 ElevenLabs 临时配音
+语气参考：逐渐坦诚、放松
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationOne_repeat_current_step_After01.wav
+接入位置：Assets/Resources/ClassroomConversationOne.asset / responses[repeat_current_step].consequence[0].voice
+内容：
+I heard the part about the essay, but I missed what we're supposed to do first.
+
+[07] ClassroomConversationOne_repeat_current_step_After02
+场景：第一次对话，课堂结束后的问询 / 支持性回应的后果
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音
+语气参考：逐渐坦诚、放松
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationOne_repeat_current_step_After02.wav
+接入位置：Assets/Resources/ClassroomConversationOne.asset / responses[repeat_current_step].consequence[1].voice
+内容：
+Start by writing the heading and reading the first question. I can check back with you in a few minutes.
+
+[08] ClassroomConversationTwo_Intro01
+场景：第二次对话，回到缺交作业的会谈
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音
+语气参考：自然、克制，按当前会谈语境表演
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationTwo_Intro01.wav
+接入位置：Assets/Resources/ClassroomConversationTwo.asset / introduction[0]
+内容：
+We don't have to figure everything out right now. Which part feels hardest?
+
+[09] ClassroomConversationTwo_Intro02
+场景：第二次对话，回到缺交作业的会谈
+说话者：Aaron
+状态：已接入 ElevenLabs 临时配音
+语气参考：自然、克制，按当前会谈语境表演
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationTwo_Intro02.wav
+接入位置：Assets/Resources/ClassroomConversationTwo.asset / introduction[1]
+内容：
+I don't really know where to start. I think about everything I have to do, and then I run out of time.
+
+[10] ClassroomConversationTwo_Intro03
+场景：第二次对话，回到缺交作业的会谈
+说话者：Aaron
+状态：已接入 ElevenLabs 临时配音
+语气参考：自然、克制，按当前会谈语境表演
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationTwo_Intro03.wav
+接入位置：Assets/Resources/ClassroomConversationTwo.asset / introduction[2]
+内容：
+Then I know you'll be disappointed that it isn't done, so I keep avoiding it.
+
+[11] ClassroomConversationTwo_manage_time_better_Teacher
+场景：第二次对话，回到缺交作业的会谈 / 施压或比较的回应
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音
+语气参考：严肃、克制，有施压感
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationTwo_manage_time_better_Teacher.wav
+接入位置：Assets/Resources/ClassroomConversationTwo.asset / responses[manage_time_better].teacherVoice
+内容：
+You had enough time. You need to manage it better and make yourself start earlier.
+
+[12] ClassroomConversationTwo_manage_time_better_After01
+场景：第二次对话，回到缺交作业的会谈 / 施压或比较的回应的后果
+说话者：Aaron
+状态：已接入 ElevenLabs 临时配音
+语气参考：轻声、回避、退缩
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationTwo_manage_time_better_After01.wav
+接入位置：Assets/Resources/ClassroomConversationTwo.asset / responses[manage_time_better].consequence[0].voice
+内容：
+I know. I'll try harder next time.
+
+[13] ClassroomConversationTwo_choose_first_step_together_Teacher
+场景：第二次对话，回到缺交作业的会谈 / 支持性回应
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音
+语气参考：温和、清楚、协作
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationTwo_choose_first_step_together_Teacher.wav
+接入位置：Assets/Resources/ClassroomConversationTwo.asset / responses[choose_first_step_together].teacherVoice
+卡片显示用短文案：It sounds overwhelming. Would it help if we chose the first step together?
+内容：
+It sounds like getting started and organizing the steps felt overwhelming. Would it help if we chose the first step together?
+
+[14] ClassroomConversationTwo_choose_first_step_together_After01
+场景：第二次对话，回到缺交作业的会谈 / 支持性回应的后果
+说话者：Aaron
+状态：已接入 ElevenLabs 临时配音
+语气参考：逐渐坦诚、放松
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationTwo_choose_first_step_together_After01.wav
+接入位置：Assets/Resources/ClassroomConversationTwo.asset / responses[choose_first_step_together].consequence[0].voice
+内容：
+I could read the first question and write down a few ideas.
+
+[15] ClassroomConversationTwo_choose_first_step_together_After02
+场景：第二次对话，回到缺交作业的会谈 / 支持性回应的后果
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音
+语气参考：逐渐坦诚、放松
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomConversationTwo_choose_first_step_together_After02.wav
+接入位置：Assets/Resources/ClassroomConversationTwo.asset / responses[choose_first_step_together].consequence[1].voice
+内容：
+Sounds like a good starting point. Let's check in again later.
+
+================================================================
+B 已替换原有 AI 占位的语音，共 6 条
+================================================================
+
+[01] ClassroomOpeningMeeting_Intro01
+场景：开场教师会谈
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音，当前由 Timeline 播放
+语气参考：自然、克制，按当前会谈语境表演
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomOpeningMeeting_Intro01.wav
+接入位置：Assets/Resources/ClassroomOpeningMeeting.asset / introduction[0]
+内容：
+Aaron, you're the only one who hasn't handed in the assignment. Can you tell me what happened?
+
+[02] ClassroomOpeningMeeting_Intro02
+场景：开场教师会谈
+说话者：Aaron
+状态：已接入 ElevenLabs 临时配音，当前由 Timeline 播放
+语气参考：自然、克制，按当前会谈语境表演
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomOpeningMeeting_Intro02.wav
+接入位置：Assets/Resources/ClassroomOpeningMeeting.asset / introduction[1]
+内容：
+I'm sorry, Mr. Jason. I was going to do it.
+
+[03] ClassroomOpeningMeeting_Intro03
+场景：开场教师会谈
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音，当前由 Timeline 播放
+语气参考：自然、克制，按当前会谈语境表演
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomOpeningMeeting_Intro03.wav
+接入位置：Assets/Resources/ClassroomOpeningMeeting.asset / introduction[2]
+内容：
+You seemed to understand it in class. I'm not sure what's getting in the way.
+
+[04] ClassroomOpeningMeeting_Intro04
+场景：开场教师会谈
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音，当前由 Timeline 播放
+语气参考：自然、克制，按当前会谈语境表演
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomOpeningMeeting_Intro04.wav
+接入位置：Assets/Resources/ClassroomOpeningMeeting.asset / introduction[3]
+内容：
+Aaron?
+
+[05] ClassroomOpeningMeeting_Intro05
+场景：开场教师会谈
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音，当前由 Timeline 播放
+语气参考：自然、克制，按当前会谈语境表演
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/ClassroomOpeningMeeting_Intro05.wav
+接入位置：Assets/Resources/ClassroomOpeningMeeting.asset / introduction[4]
+内容：
+Are you listening?
+
+[06] Event10_afterDialogue_01
+场景：课堂事件 10 / Begin essay
+说话者：Teacher
+状态：已接入 ElevenLabs 临时配音
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/TeacherClosing_Short_Dylan.wav
+接入位置：ClassroomPrototype.unity / distractions[9].afterDialogue[0]
+内容：
+Okay, if everyone's good, then let's get started!
+
+================================================================
+C 可选的画面文字与说明旁白备稿，共 7 条
+================================================================
+
+[01] StoryCaption_12
+场景：Missing assignment
+说话者：Narrator（画面文字旁白，可选）
+状态：可选备稿，当前作为自动淡入淡出的画面文字
+语气参考：简短、平静
+接入位置：Assets/Resources/ExperienceFlow.asset / stage 12 / body
+内容：
+Aaron hasn't handed in his assignment.
+Again.
+
+[02] StoryCaption_11
+场景：Aaron's classroom
+说话者：Narrator（画面文字旁白，可选）
+状态：可选备稿，当前作为自动淡入淡出的画面文字
+语气参考：简短、平静
+接入位置：Assets/Resources/ExperienceFlow.asset / stage 11 / body
+内容：
+Earlier that day
+
+[03] StoryCaption_4
+场景：Back with Aaron
+说话者：Narrator（画面文字旁白，可选）
+状态：可选备稿，当前作为自动淡入淡出的画面文字
+语气参考：简短、平静
+接入位置：Assets/Resources/ExperienceFlow.asset / stage 4 / body
+内容：
+Same moment. A different understanding.
+
+[04] ClassroomConversationOne_compare_with_classmates_Explanation
+场景：第一次对话，课堂结束后的问询 / 施压或比较的回应后的说明页
+说话者：Narrator（说明旁白，可选）
+状态：可选备稿，当前通过说明 UI 阅读
+语气参考：中性、清晰、平稳
+接入位置：Assets/Resources/ClassroomConversationOne.asset / explanationTitle + explanation
+内容：
+Why Aaron withdrew.
+Aaron was trying to follow the lesson, but competing information made the instructions hard to hold in mind. Comparing him with classmates can increase embarrassment. He says he understands to avoid more attention, while his confusion remains. A response that offers a current step can make asking for help easier.
+
+[05] ClassroomConversationOne_repeat_current_step_Explanation
+场景：第一次对话，课堂结束后的问询 / 支持性回应后的说明页
+说话者：Narrator（说明旁白，可选）
+状态：可选备稿，当前通过说明 UI 阅读
+语气参考：中性、清晰、平稳
+接入位置：Assets/Resources/ClassroomConversationOne.asset / explanationTitle + explanation
+内容：
+One clear point of re-entry.
+The teacher checks what Aaron needs instead of assuming he chose to ignore the lesson. Repeating one current step gives him a manageable place to restart. Responding without blame reduces embarrassment and makes it easier for him to explain what he missed and stay involved in the task.
+
+[06] ClassroomConversationTwo_manage_time_better_Explanation
+场景：第二次对话，回到缺交作业的会谈 / 施压或比较的回应后的说明页
+说话者：Narrator（说明旁白，可选）
+状态：可选备稿，当前通过说明 UI 阅读
+语气参考：中性、清晰、平稳
+接入位置：Assets/Resources/ClassroomConversationTwo.asset / explanationTitle + explanation
+内容：
+Still without a starting point.
+Aaron already knew that the assignment mattered. Starting felt overwhelming, and judging how much time remained was difficult. General advice to try harder or manage time better does not give him a clearer starting point. Feeling blamed can also make him less willing to explain the problem or ask for help.
+
+[07] ClassroomConversationTwo_choose_first_step_together_Explanation
+场景：第二次对话，回到缺交作业的会谈 / 支持性回应后的说明页
+说话者：Narrator（说明旁白，可选）
+状态：可选备稿，当前通过说明 UI 阅读
+语气参考：中性、清晰、平稳
+接入位置：Assets/Resources/ClassroomConversationTwo.asset / explanationTitle + explanation
+内容：
+A first step and a check-in.
+Wanting to complete an assignment and being able to begin it are not always the same. Choosing one first step reduces the number of decisions Aaron must manage. The teacher avoids blame and offers a check-in, helping Aaron stay involved in solving the problem and leave with a specific plan.
+
+================================================================
+D 课堂角色语音替换进度，共 14 项
+================================================================
+
+[01] Thought01
+场景：课堂事件 01 / Game conversation
+说话者：Aaron（内心声音）
+状态：已接入 Aaron AI 内心独白
+语气参考：内心声音，来自玩家自身位置
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/Thought01_AI.wav
+接入位置：ClassroomPrototype.unity / distractions[0].innerThought
+内容：
+I forgot that it was happening.
+I should maybe sign up for that!
+
+[02] Event01_Chat_01
+场景：课堂事件 01 / Game conversation
+说话者：Student 1
+状态：当前为原录音合成聊天，待补录同学 AI 语音并重新拼接、对齐字幕
+当前音频：Assets/Audio/RecordedVoices/GameConversation.wav
+接入位置：ClassroomPrototype.unity / stimulusSubtitles[0]
+内容：
+Yo bro, are you still signing up for the game this Friday?
+
+[03] Event01_Chat_02
+场景：课堂事件 01 / Game conversation
+说话者：Student 2
+状态：当前为原录音合成聊天，待补录同学 AI 语音并重新拼接、对齐字幕
+当前音频：Assets/Audio/RecordedVoices/GameConversation.wav
+接入位置：ClassroomPrototype.unity / stimulusSubtitles[1]
+内容：
+Uh, yeah! And there's still spots. You should join us.
+
+[04] Thought02
+场景：课堂事件 02 / Backpack
+说话者：Aaron（内心声音）
+状态：已接入 Aaron AI 内心独白
+语气参考：内心声音，来自玩家自身位置
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/Thought02_AI.wav
+接入位置：ClassroomPrototype.unity / distractions[1].innerThought
+内容：
+My pen is out of ink.
+Maybe I should look for a different one inside my bag.
+
+[05] Thought03
+场景：课堂事件 03 / Phone notification
+说话者：Aaron（内心声音）
+状态：已接入 Aaron AI 内心独白
+语气参考：内心声音，来自玩家自身位置
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/Thought03_AI.wav
+接入位置：ClassroomPrototype.unity / distractions[2].innerThought
+内容：
+Oh shoot, I should respond to my mom.
+I forgot about it this morning.
+
+[06] Thought04
+场景：课堂事件 04 / Return to teacher 1
+说话者：Aaron（内心声音）
+状态：已接入 Aaron AI 内心独白
+语气参考：内心声音，来自玩家自身位置
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/Thought04_AI.wav
+接入位置：ClassroomPrototype.unity / distractions[3].innerThought
+内容：
+Ah, I got distracted and I need to pay attention,
+but I feel kinda lost.
+
+[07] Thought05
+场景：课堂事件 05 / Question and answer
+说话者：Aaron（内心声音）
+状态：已接入 Aaron AI 内心独白
+语气参考：内心声音，来自玩家自身位置
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/Thought05_AI.wav
+接入位置：ClassroomPrototype.unity / distractions[4].innerThought
+内容：
+How is everything clear to them?
+I don't understand what's going on.
+
+[08] Event05_beforeDialogue_01
+场景：课堂事件 05 / Question and answer
+说话者：Teacher
+状态：已接入 Teacher AI 语音，字幕与事件时码已同步
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/TeacherQuestion_Short_Dylan.wav
+接入位置：ClassroomPrototype.unity / distractions[4].beforeDialogue[0]
+内容：
+Does anybody have any questions so far?
+
+[09] Event05_beforeDialogue_02
+场景：课堂事件 05 / Question and answer
+说话者：Student 3
+状态：当前为原录音，待补录并接入 AI 语音
+当前音频：Assets/Audio/RecordedVoices/Student3.wav
+接入位置：ClassroomPrototype.unity / distractions[4].beforeDialogue[1]
+内容：
+Ah, no. Everything's clear!
+
+[10] Thought06
+场景：课堂事件 06 / Sneeze
+说话者：Aaron（内心声音）
+状态：已接入 Aaron AI 内心独白
+语气参考：内心声音，来自玩家自身位置
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/Thought06_AI.wav
+接入位置：ClassroomPrototype.unity / distractions[5].innerThought
+内容：
+Oh, it must be the weather.
+I think I should get my flu shot soon.
+
+[11] Thought07
+场景：课堂事件 07 / Return to teacher 2
+说话者：Aaron（内心声音）
+状态：已接入 Aaron AI 内心独白
+语气参考：内心声音，来自玩家自身位置
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/Thought07_AI.wav
+接入位置：ClassroomPrototype.unity / distractions[6].innerThought
+内容：
+I need to get back on track,
+but I'm feeling very lost on today's lesson.
+
+[12] Thought08
+场景：课堂事件 08 / Ticking clock
+说话者：Aaron（内心声音）
+状态：已接入 Aaron AI 内心独白
+语气参考：内心声音，来自玩家自身位置
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/Thought08_AI.wav
+接入位置：ClassroomPrototype.unity / distractions[7].innerThought
+内容：
+The clock seems to be going super slow.
+I feel like the class is taking a lot of time.
+
+[13] Thought09
+场景：课堂事件 09 / Car music and humming
+说话者：Aaron（内心声音）
+状态：已接入 Aaron AI 内心独白
+语气参考：内心声音，来自玩家自身位置
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/Thought09_AI.wav
+接入位置：ClassroomPrototype.unity / distractions[8].innerThought
+内容：
+The music is so loud,
+but I really like this song!
+
+[14] Teacher_Lecture
+场景：Aaron 的课堂回忆，持续讲课
+说话者：Teacher
+状态：已接入 Teacher AI 语音，字幕与事件时码已同步
+当前音频：Assets/Audio/Prototype/TemporaryNarrative/ElevenLabs/TeacherLecture_Short_Dylan.wav
+接入位置：Assets/Resources/TeacherLectureSubtitles.asset / 当前 52 段字幕串接
+内容：
+Alright class, settle in, because we're going to talk about the assignment, so I want everyone to listen carefully. For today's class, we're going to be working on the essay assignment, which is worth 20% of your final grade in the course, so everyone needs to pay attention. There's a lot of info, so stick with me. Let's talk about what you need to write this thing. You're going to need a blue or black pen, so no red ink please. You can use pencil for your rough draft if you want, but your final copy needs to be in pen. You'll also need lined paper, a ruler, and your assignment sheet, so go ahead and get those out on your desk. Next is formatting, just like we talked about in class. In the top right corner of your first page, write today's date, and under that, your full name and your student number. Your title goes in the middle of the page. Underline it, but don't write the whole thing in capitals. Then on every page after that, put your last name and the page number in the top right corner, and try to keep your handwriting neat so it's easy to read. For length, your essay should be between 500 and 700 words, so I'd say aim for around 600. That would have five paragraphs, an intro, three body paragraphs, and a conclusion with about five to seven sentences each. Try to keep each paragraph to one main idea. That should be around three to four pages, but four is the maximum. The word count is what really matters, not how many lines you fill. Alright, for your body paragraphs, each one needs a topic sentence, some evidence, and at least one example. You'll want at least two good sources, and remember, don't just copy from them. Explain how they back up your argument, just like we practiced. Then, your conclusion will wrap up your main points, so no new arguments at the end. I'm going to be marking you on four things. Your argument, your evidence, how your paragraphs are organized, and your grammar and spelling. Your sources will go on a separate page at the end, and that page doesn't count toward your word count. Use the citation format we practiced in class, and make sure every source in your essay is on that page. You've got the rest of the class to work on this. I'd say 10 minutes should be for planning, 30 minutes for your first draft, and then the rest of the time for checking your work. Before you hand it in, double check you've got all five paragraphs, you're in the word count, your sources are cited, and your pages have numbers and your name on them. If you need more paper, just raise your hand and I'll bring some over. Oh, and take a quick look at the marking criteria on your assignment sheet before you start. If you have any questions, now's the time to ask, because once we start writing, I want everyone working on their own.
+

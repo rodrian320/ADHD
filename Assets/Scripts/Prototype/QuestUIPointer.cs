@@ -5,27 +5,35 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors.Visuals;
 
 namespace ClassroomPrototype
 {
+    [DefaultExecutionOrder(200)]
     public sealed class QuestUIPointer : MonoBehaviour
     {
         [SerializeField] private VRClassroomUI ui;
         [SerializeField] private XRRayInteractor ray;
         [SerializeField] private XRInteractorLineVisual line;
         [SerializeField] private InputAction tracked;
+        [SerializeField] private ExperienceComfortController comfort;
+        [SerializeField] private bool leftHand;
         private UnityEngine.UI.Image hitMarker, markerCenter;
-        private static readonly Color BackgroundColor = new Color(1f, .72f, .2f);
-        private static readonly Color ButtonColor = new Color(.3f, 1f, .8f);
-        private readonly Gradient backgroundGradient = Solid(BackgroundColor);
-        private readonly Gradient buttonGradient = Solid(ButtonColor);
+        [SerializeField] private Color backgroundColor = new Color(1f, .72f, .2f), buttonColor = new Color(.3f, 1f, .8f);
+        [SerializeField, Min(1)] private float markerSize = 14, markerCenterSize = 8;
+        [SerializeField, Min(0)] private float markerSurfaceOffset = .002f;
+        private Gradient backgroundGradient, buttonGradient;
         public InputAction TrackingInput { get => tracked; set => tracked = value; }
         private void OnEnable()
         {
+            backgroundGradient = Solid(backgroundColor); buttonGradient = Solid(buttonColor);
             tracked.Enable();
             // Aim feedback must match the ray used by the UI event system.
             line.smoothMovement = false;
+            ray.enableUIInteraction = false;
+            ray.enabled = true;
+            line.enabled = false;
         }
         private void OnDisable()
         {
             tracked.Disable();
+            ray.enableUIInteraction = false;
             ray.enabled = line.enabled = false;
             if (hitMarker != null) Destroy(hitMarker.gameObject);
             hitMarker = markerCenter = null;
@@ -35,10 +43,11 @@ namespace ClassroomPrototype
 
         private void Update()
         {
-            bool available = ui.IsVRLayout && tracked.ReadValue<float>() > .5f;
-            ray.enabled = available;
-            // Keep rays out of the lesson except when pointing at its controls.
-            line.enabled = available && (ui.IsMenuVisible || ray.TryGetCurrentUIRaycastResult(out _));
+            bool available = ui.IsVRLayout && ui.IsMenuVisible && tracked.ReadValue<float>() > .5f;
+            // Keep ray samples and input readers initialized through narration.
+            // Only UI participation and the visual follow interactive surfaces.
+            ray.enableUIInteraction = available;
+            line.enabled = available;
         }
 
         private void LateUpdate()
@@ -64,16 +73,20 @@ namespace ClassroomPrototype
             // clickable location even if the controller ray is hard to judge in VR.
             if (hitMarker == null)
             {
-                hitMarker = MakeMarker(name + " Hit Cursor", canvasTransform, 14, Color.black);
-                markerCenter = MakeMarker("Center", hitMarker.transform, 8, Color.white);
+                hitMarker = MakeMarker(name + " Hit Cursor", canvasTransform, markerSize, Color.black);
+                markerCenter = MakeMarker("Center", hitMarker.transform, markerCenterSize, Color.white);
             }
             // Reparent only when moving between the menu and subtitle canvases.
             if (hitMarker.transform.parent != canvasTransform)
                 hitMarker.transform.SetParent(canvasTransform, false);
-            hitMarker.transform.SetPositionAndRotation(hit.worldPosition - canvasTransform.forward * .002f,
+            bool preferred = comfort != null && comfort.PreferredHand != PreferredController.Either && comfort.IsPreferredHand(leftHand);
+            float scale = preferred ? comfort.Profile.preferredPointerScale : 1;
+            hitMarker.rectTransform.sizeDelta = Vector2.one * markerSize * scale;
+            markerCenter.rectTransform.sizeDelta = Vector2.one * markerCenterSize * scale;
+            hitMarker.transform.SetPositionAndRotation(hit.worldPosition - canvasTransform.forward * markerSurfaceOffset,
                 canvasTransform.rotation);
             hitMarker.material = markerCenter.material = graphic.material;
-            markerCenter.color = clickable ? ButtonColor : BackgroundColor;
+            markerCenter.color = clickable ? buttonColor : backgroundColor;
             hitMarker.gameObject.SetActive(true);
         }
 

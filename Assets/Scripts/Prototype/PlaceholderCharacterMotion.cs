@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace ClassroomPrototype
 {
-    // Lightweight motion for the separate primitive meshes, not a humanoid rig.
+    // TEMPORARY placeholder motion for separate primitive meshes; replace with rigged animations.
     [DisallowMultipleComponent]
     public sealed class PlaceholderCharacterMotion : MonoBehaviour
     {
@@ -20,11 +20,15 @@ namespace ClassroomPrototype
         [SerializeField] private Transform rightArm;
         [SerializeField, Range(0, 2)] private float motionAmount = 1;
         [SerializeField] private float phaseOffset;
+        [SerializeField] private Transform seatedFacingRoot;
+        [SerializeField] private float conversationYaw;
+        [SerializeField, Min(1)] private float turnDegreesPerSecond = 120;
 
         private Quaternion bodyRest, headRest, leftRest, rightRest;
         private Vector3 bodyPosition;
         private float elapsed, activity;
         private bool captured;
+        private Quaternion seatedRest;
 
         private void OnEnable()
         {
@@ -36,9 +40,14 @@ namespace ClassroomPrototype
                 rightRest = rightArm.localRotation;
                 bodyPosition = upperBody.localPosition;
                 captured = true;
+                if (seatedFacingRoot != null) seatedRest = seatedFacingRoot.localRotation;
             }
             if (session != null)
+            {
                 session.SessionEnded += ResetPose;
+                session.ClassroomExited += ResetPose;
+                session.SessionStarted += ResetPose;
+            }
         }
 
         private void LateUpdate()
@@ -53,6 +62,9 @@ namespace ClassroomPrototype
             elapsed += delta;
             bool performing = role == CharacterRole.FocusedStudent ||
                 (speech != null && speech.isPlaying) || (greeting != null && greeting.isPlaying) || (dialogue != null && dialogue.isPlaying);
+            if (seatedFacingRoot != null)
+                seatedFacingRoot.localRotation = Quaternion.RotateTowards(seatedFacingRoot.localRotation,
+                    performing ? Quaternion.Euler(0, conversationYaw, 0) : seatedRest, turnDegreesPerSecond * delta);
             activity = Mathf.MoveTowards(activity, performing ? 1 : 0, delta * 2);
             float time = elapsed + phaseOffset;
             float amount = motionAmount;
@@ -111,6 +123,7 @@ namespace ClassroomPrototype
             elapsed = activity = 0;
             if (!captured)
                 return;
+            if (seatedFacingRoot != null) seatedFacingRoot.localRotation = seatedRest;
             if (upperBody != null)
             {
                 upperBody.localPosition = bodyPosition;
@@ -124,7 +137,11 @@ namespace ClassroomPrototype
         private void OnDisable()
         {
             if (session != null)
+            {
                 session.SessionEnded -= ResetPose;
+                session.ClassroomExited -= ResetPose;
+                session.SessionStarted -= ResetPose;
+            }
             ResetPose();
         }
     }

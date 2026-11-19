@@ -14,6 +14,13 @@ namespace ClassroomPrototype
     {
         [SerializeField] private ExperienceModeController mode;
         [SerializeField] private PrototypeSession session;
+        [SerializeField] private DeveloperFlowPanel developerPanel;
+        [SerializeField] private GameObject conversationPanel;
+        [SerializeField] private GameObject quizPanel;
+        [SerializeField] private ExperienceEndingController ending;
+        [SerializeField] private ExperienceMenuController menus;
+        [SerializeField] private ClassroomConversationController conversation;
+        [SerializeField, Min(1)] private float conversationDistance = 1.5f;
         [SerializeField] private Canvas mainCanvas;
         [SerializeField] private RectTransform hud;
         [SerializeField] private RectTransform sessionPanel;
@@ -24,16 +31,25 @@ namespace ClassroomPrototype
         [SerializeField] private GameObject[] controllers;
         [SerializeField] private Shader textShader;
         [SerializeField] private Material panelMaterial;
+        [SerializeField] private VRInterfaceLayout layout;
+        [SerializeField] private ExperienceUIContent presentation;
+        [SerializeField] private RectTransform thoughtPanel;
+        [SerializeField] private Transform[] thoughtProtectedTargets = System.Array.Empty<Transform>();
+        [SerializeField] private AttentionCueController thoughtGuidance;
+        [SerializeField] private GameObject[] desktopOnlyElements;
+        [SerializeField] private VRRectLayout[] rectLayouts;
+        [SerializeField] private VRTextLayout[] textLayouts;
+        [SerializeField] private TMP_Text recenterLabel;
         [SerializeField, Min(1)] private float menuDistance = 2;
         [SerializeField] private Transform menuSeatAnchor;
         [SerializeField, Min(1)] private float subtitleDistance = 1.6f;
-        [SerializeField, Range(5, 40)] private float subtitleFollowAngle = 20;
+        [SerializeField, Range(.1f, 40)] private float subtitleFollowAngle = 2;
         private readonly List<RectState> rects = new List<RectState>();
         private readonly List<GraphicState> graphics = new List<GraphicState>();
         private readonly List<TextState> texts = new List<TextState>();
         private readonly Dictionary<Material, Material> fontMaterials = new Dictionary<Material, Material>();
         private readonly Dictionary<GameObject, bool> hidden = new Dictionary<GameObject, bool>();
-        private readonly InputAction pauseAction = new InputAction("VR pause", InputActionType.Button);
+        [SerializeField] private InputAction pauseAction = new InputAction("VR pause", InputActionType.Button);
         private GameObject subtitleObject;
         private Canvas subtitleCanvas;
         private bool converted, following;
@@ -42,16 +58,16 @@ namespace ClassroomPrototype
         private int originalSort;
         private bool originalScalerEnabled;
         private Quaternion subtitleRotation;
+        private Vector2 thoughtReadingPosition;
 
         public bool IsVRLayout => converted;
-        public bool IsMenuVisible => sessionPanel != null && sessionPanel.gameObject.activeInHierarchy;
+        public bool IsMenuVisible => (sessionPanel != null && sessionPanel.gameObject.activeInHierarchy) ||
+            (menus != null && menus.IsOpen) ||
+            (developerPanel != null && developerPanel.IsOpen) ||
+            (conversationPanel != null && conversationPanel.activeInHierarchy && (conversation == null || conversation.WantsPointer)) ||
+            (quizPanel != null && quizPanel.activeInHierarchy) ||
+            (ending != null && (ending.Panel.activeInHierarchy || ending.CompletionPanel.activeInHierarchy));
         public Canvas SubtitleCanvas => subtitleCanvas;
-
-        private void Awake()
-        {
-            pauseAction.AddBinding("<XRController>{LeftHand}/secondaryButton");
-            pauseAction.AddBinding("<XRController>{RightHand}/secondaryButton");
-        }
 
         private void OnEnable()
         {
@@ -78,7 +94,7 @@ namespace ClassroomPrototype
             if (converted) { Reposition(); return; }
             foreach (var rect in mainCanvas.GetComponentsInChildren<RectTransform>(true)) rects.Add(new RectState(rect));
             foreach (var graphic in mainCanvas.GetComponentsInChildren<UnityEngine.UI.Graphic>(true)) graphics.Add(new GraphicState(graphic));
-            foreach (var text in mainCanvas.GetComponentsInChildren<TMP_Text>(true)) texts.Add(new TextState(text));
+            foreach (var text in mainCanvas.GetComponentsInChildren<TMP_Text>(true)) texts.Add(new TextState(text, text == recenterLabel));
             originalRenderMode = mainCanvas.renderMode;
             originalCamera = mainCanvas.worldCamera;
             originalSort = mainCanvas.sortingOrder;
@@ -89,15 +105,15 @@ namespace ClassroomPrototype
 
             mainCanvas.renderMode = RenderMode.WorldSpace;
             mainCanvas.worldCamera = mode.ViewCamera;
-            mainCanvas.sortingOrder = 30;
+            mainCanvas.sortingOrder = layout.menuSortingOrder;
             var root = (RectTransform)mainCanvas.transform;
             root.anchorMin = root.anchorMax = root.pivot = Vector2.one * .5f;
-            root.sizeDelta = new Vector2(1280, 800);
-            root.localScale = Vector3.one * .002f;
+            root.sizeDelta = layout.canvasSize;
+            root.localScale = Vector3.one * layout.menuScale;
             Stretch((RectTransform)sessionPanel.parent);
             Stretch(sessionPanel);
-            menuCard.anchorMin = new Vector2(.08f, .05f);
-            menuCard.anchorMax = new Vector2(.92f, .95f);
+            menuCard.anchorMin = layout.menuAnchorMin;
+            menuCard.anchorMax = layout.menuAnchorMax;
             menuCard.offsetMin = menuCard.offsetMax = Vector2.zero;
             var background = sessionPanel.GetComponent<UnityEngine.UI.Image>();
             background.color = Color.clear;
@@ -111,29 +127,21 @@ namespace ClassroomPrototype
             subtitleCanvas = subtitleObject.GetComponent<Canvas>();
             subtitleCanvas.renderMode = RenderMode.WorldSpace;
             subtitleCanvas.worldCamera = mode.ViewCamera;
-            subtitleCanvas.sortingOrder = 20;
+            subtitleCanvas.sortingOrder = layout.subtitleSortingOrder;
             var subtitleRect = (RectTransform)subtitleObject.transform;
-            subtitleRect.sizeDelta = new Vector2(1280, 800);
-            subtitleRect.localScale = Vector3.one * .0016f;
+            subtitleRect.sizeDelta = layout.canvasSize;
+            subtitleRect.localScale = Vector3.one * layout.subtitleScale;
             ConfigureRaycaster(subtitleObject.GetComponent<TrackedDeviceGraphicRaycaster>());
             hud.SetParent(subtitleRect, false);
             Stretch(hud);
+            if (conversation != null && conversation.SubtitlePanel != null)
+                conversation.SubtitlePanel.transform.SetParent(subtitleRect, false);
 
-            Hide(hud.Find("Task").gameObject);
-            Hide(hud.Find("InputHint").gameObject);
-            Layout(hud.Find("SpokenDialogue"), new Vector2(1000, 150), new Vector2(0, 195));
-            Layout(hud.Find("InnerThoughtPanel"), new Vector2(1000, 166), new Vector2(0, -195));
-            Layout(hud.Find("ArrivalHint"), new Vector2(850, 92), Vector2.zero);
-            Layout(hud.Find("FaceTeacher"), new Vector2(340, 74), new Vector2(-190, -345));
-            Layout(hud.Find("Pause"), new Vector2(300, 74), new Vector2(150, -345));
-            hud.Find("FaceTeacher").GetComponentInChildren<TMP_Text>(true).text = "Recenter seat";
-
-            SetFont(menuCard.Find("Content/Title"), 38);
-            SetFont(menuCard.Find("Content/Message"), 30);
-            SetFont(hud.Find("InnerThoughtPanel/Thought"), 32);
-            SetFont(hud.Find("InnerThoughtPanel/SourceLabel"), 20);
-            SetFont(hud.Find("SpokenDialogue/Dialogue"), 32);
-            SetFont(hud.Find("SpokenDialogue/Speaker"), 20);
+            foreach (var element in desktopOnlyElements) Hide(element);
+            foreach (var item in rectLayouts) Layout(item.target, item.size, item.position);
+            if (thoughtPanel != null) thoughtReadingPosition = thoughtPanel.anchoredPosition;
+            foreach (var item in textLayouts) SetFont(item.target, item.fontSize);
+            recenterLabel.text = presentation.recenterSeat;
             foreach (var state in graphics)
             {
                 if (state.graphic is TMP_Text text)
@@ -161,8 +169,11 @@ namespace ClassroomPrototype
         private void Update()
         {
             if (!converted || !pauseAction.WasPressedThisFrame()) return;
-            if (session.IsRunning || session.IsOpening) session.PauseSession();
+            if (developerPanel != null && developerPanel.IsOpen) { developerPanel.Close(); return; }
+            if (menus != null && menus.Back()) return;
+            if (ending != null && ending.Phase == ExperienceEndingController.EndingPhase.Review) ending.BackToCompletion();
             else if (session.IsPaused) session.BeginOrResume();
+            else if (session.CanPause) session.PauseSession();
         }
 
         private void LateUpdate()
@@ -173,28 +184,76 @@ namespace ClassroomPrototype
             if (angle > subtitleFollowAngle) following = true;
             if (following)
             {
-                subtitleRotation = Quaternion.Slerp(subtitleRotation, desired, 1 - Mathf.Exp(-5 * Time.unscaledDeltaTime));
-                if (angle < 2) following = false;
+                subtitleRotation = Quaternion.Slerp(subtitleRotation, desired, 1 - Mathf.Exp(-layout.subtitleFollowSpeed * Time.unscaledDeltaTime));
+                if (angle < layout.subtitleSettleAngle) following = false;
             }
             subtitleObject.transform.SetPositionAndRotation(mode.ViewCamera.transform.position +
                 subtitleRotation * Vector3.forward * subtitleDistance, subtitleRotation);
+            PositionThoughts();
+        }
+
+        private void PositionThoughts()
+        {
+            if (thoughtPanel == null || layout.thoughtAvoidanceOffsets == null || layout.thoughtAvoidanceOffsets.Length == 0) return;
+            Vector2 best = thoughtReadingPosition;
+            int bestOverlaps = int.MaxValue;
+            float nearest = float.PositiveInfinity;
+            foreach (var offset in layout.thoughtAvoidanceOffsets)
+            {
+                Vector2 candidate = thoughtReadingPosition + offset;
+                int overlaps = 0;
+                foreach (var target in thoughtProtectedTargets)
+                    if (ThoughtCovers(target, candidate)) overlaps++;
+                if (thoughtGuidance != null && ThoughtCovers(thoughtGuidance.Target, candidate)) overlaps++;
+                if (overlaps < bestOverlaps || (overlaps == bestOverlaps && offset.sqrMagnitude < nearest))
+                {
+                    best = candidate;
+                    bestOverlaps = overlaps;
+                    nearest = offset.sqrMagnitude;
+                }
+            }
+            float blend = 1 - Mathf.Exp(-layout.subtitleFollowSpeed * Time.unscaledDeltaTime);
+            thoughtPanel.anchoredPosition = Vector2.Lerp(thoughtPanel.anchoredPosition, best, blend);
+        }
+
+        private bool ThoughtCovers(Transform target, Vector2 candidate)
+        {
+            if (target == null || !target.gameObject.activeInHierarchy) return false;
+            Vector3 relative = Quaternion.Inverse(subtitleRotation) * (target.position - mode.ViewCamera.transform.position);
+            if (relative.z <= mode.ViewCamera.nearClipPlane) return false;
+            float projection = subtitleDistance / (relative.z * layout.subtitleScale);
+            Vector2 point = new Vector2(relative.x, relative.y) * projection;
+            Rect area = thoughtPanel.rect;
+            area.position += candidate;
+            float margin = layout.protectedTargetRadius * projection;
+            area.min -= Vector2.one * margin;
+            area.max += Vector2.one * margin;
+            return area.Contains(point);
         }
 
         private Quaternion ReadingRotation()
         {
             var euler = mode.ViewCamera.transform.eulerAngles;
-            return Quaternion.Euler(Mathf.Clamp(Mathf.DeltaAngle(0, euler.x), -20, 25), euler.y, 0);
+            return Quaternion.Euler(Mathf.Clamp(Mathf.DeltaAngle(0, euler.x), layout.subtitlePitchRange.x, layout.subtitlePitchRange.y), euler.y, 0);
         }
 
         private void PositionMenu()
         {
             // The seat anchor faces the blackboard and defines the calibrated eye
             // height. Never use the current head pitch, roll or gaze for menus.
-            Transform anchor = menuSeatAnchor != null ? menuSeatAnchor : mode.ViewCamera.transform;
+            Transform anchor = mode.SeatAnchor != null ? mode.SeatAnchor : menuSeatAnchor != null ? menuSeatAnchor : mode.ViewCamera.transform;
             Vector3 forward = Vector3.ProjectOnPlane(anchor.forward, Vector3.up).normalized;
             if (forward.sqrMagnitude < .01f) forward = Vector3.forward;
             mainCanvas.transform.SetPositionAndRotation(anchor.position + forward * menuDistance,
                 Quaternion.LookRotation(forward, Vector3.up));
+            if (conversationPanel != null)
+            {
+                var rect = (RectTransform)conversationPanel.transform;
+                var position = rect.anchoredPosition3D;
+                position.z = (conversationDistance - menuDistance) / layout.menuScale;
+                rect.anchoredPosition3D = position;
+                rect.localScale = Vector3.one * conversationDistance / menuDistance;
+            }
         }
 
         private void Reposition()
@@ -231,7 +290,7 @@ namespace ClassroomPrototype
         }
 
         private void Hide(GameObject target) { hidden[target] = target.activeSelf; target.SetActive(false); }
-        private static void SetFont(Transform target, float size) { var text = target.GetComponent<TMP_Text>(); text.enableAutoSizing = false; text.fontSize = size; }
+        private static void SetFont(TMP_Text text, float size) { text.enableAutoSizing = false; text.fontSize = size; }
         private static void Stretch(RectTransform rect) { rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero; }
         private static void Layout(Transform target, Vector2 size, Vector2 position)
         {
@@ -281,7 +340,8 @@ namespace ClassroomPrototype
             private readonly float size;
             private readonly bool auto;
             private readonly string label;
-            public TextState(TMP_Text value) { text = value; font = value.fontSharedMaterial; size = value.fontSize; auto = value.enableAutoSizing; label = value.name == "Label" ? value.text : null; }
+            public TextState(TMP_Text value, bool restoreLabel) { text = value; font = value.fontSharedMaterial; size = value.fontSize; auto = value.enableAutoSizing;
+                label = restoreLabel ? value.text : null; }
             public void Restore() { if (text != null) { text.fontSharedMaterial = font; text.fontSize = size; text.enableAutoSizing = auto; if (label != null) text.text = label; } }
         }
     }

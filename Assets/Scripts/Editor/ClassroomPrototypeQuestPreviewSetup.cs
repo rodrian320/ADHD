@@ -75,6 +75,7 @@ public static class ClassroomPrototypeQuestPreviewSetup
         Assign(mode, "vrView", provider);
         // Mode selection remains under the developer's control.
         EditorSceneManager.MarkSceneDirty(scene);
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = mode.gameObject;

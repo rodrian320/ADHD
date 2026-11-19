@@ -15,10 +15,10 @@ namespace ClassroomPrototype
         private readonly List<RaycastResult> uiHits = new List<RaycastResult>();
         private bool pointerHeld, dragging;
         private Vector2 previousPointer;
-        private float viewYaw, viewPitch, guidedPitch;
+        private float viewYaw, viewPitch;
 
         public override Camera ViewCamera => GetComponent<Camera>();
-        public override string InputHint => "Drag to look around. R: face teacher. Esc: pause.";
+        public override string InputHint => presentation != null ? presentation.desktopHint : string.Empty;
 
         protected override void OnSessionInputChanged(bool enabled) => ResetPointer();
         private void OnDisable() => ResetPointer();
@@ -27,30 +27,32 @@ namespace ClassroomPrototype
 
         public override void Recenter()
         {
-            viewYaw = viewPitch = guidedPitch = 0;
+            viewYaw = viewPitch = 0;
             transform.localRotation = Quaternion.identity;
             if (attentionOffset != null) attentionOffset.localRotation = Quaternion.identity;
             ResetPointer();
             NotifyRecentered();
         }
 
-        protected override void ApplyGuidedYaw(float degrees)
+        public override void SetSeatAnchor(Transform anchor)
         {
-            if (attentionOffset != null)
-                attentionOffset.localRotation = Quaternion.AngleAxis(degrees, Vector3.up) * attentionOffset.localRotation;
+            if (anchor == null || attentionOffset == null || attentionOffset.parent == null) return;
+            attentionOffset.parent.SetPositionAndRotation(anchor.position, anchor.rotation);
+            Recenter();
         }
 
-        protected override void ApplyGuidedPitch(float degrees)
+        public override void SetTransitionPose(Vector3 position, Quaternion rotation)
         {
-            float current = Mathf.DeltaAngle(0, transform.localEulerAngles.x);
-            float next = Mathf.Clamp(current + degrees, -pitchLimit, pitchLimit);
-            guidedPitch = Mathf.Clamp(guidedPitch + next - current, -pitchLimit, pitchLimit);
-            transform.localRotation = Quaternion.Euler(next, transform.localEulerAngles.y, 0);
+            if (attentionOffset == null || attentionOffset.parent == null) return;
+            Transform rig = attentionOffset.parent;
+            Quaternion delta = rotation * Quaternion.Inverse(transform.rotation);
+            rig.rotation = delta * rig.rotation;
+            rig.position += position - transform.position;
         }
 
         protected override void ApplyOpeningPitch(float degrees)
         {
-            viewYaw = guidedPitch = 0;
+            viewYaw = 0;
             viewPitch = Mathf.Clamp(degrees, -pitchLimit, pitchLimit);
             transform.localRotation = Quaternion.Euler(viewPitch, 0, 0);
         }
@@ -60,7 +62,7 @@ namespace ClassroomPrototype
             if (!SessionInputEnabled) return;
             if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame) Recenter();
             ReadDrag();
-            var target = Quaternion.Euler(Mathf.Clamp(viewPitch + guidedPitch, -pitchLimit, pitchLimit), viewYaw, 0);
+            var target = Quaternion.Euler(viewPitch, viewYaw, 0);
             transform.localRotation = Quaternion.Slerp(transform.localRotation, target,
                 1 - Mathf.Exp(-responsiveness * Time.unscaledDeltaTime));
         }

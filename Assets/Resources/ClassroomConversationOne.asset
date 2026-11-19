@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb4aed0cd354efa4898883d51ce29c5f, type: 3}
+  m_Name: ClassroomConversationOne
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ClassroomConversation
+  schemaVersion: 3
+  conversationId: classroom_reentry
+  difficultyLabel: Executive dysfunction / Rejection sensitivity
+  mode: 0
+  introductionSequence: {fileID: 0}
+  introduction:
+  - speaker: Teacher
+    role: 1
+    text: Aaron, are you following along?
+    voice: {fileID: 8300000, guid: 03a6d7e60f6eb36419cd6ad974d33f96, type: 3}
+    pose: 0
+    seconds: 0
+    pauseBeforeSeconds: 0
+    holdAfterSeconds: 0.4
+  - speaker: Aaron
+    role: 0
+    text: I think so.
+    voice: {fileID: 8300000, guid: f482b2ecb764e0d4fa07d6fab4ed3643, type: 3}
+    pose: 1
+    seconds: 0
+    pauseBeforeSeconds: 0.7
+    holdAfterSeconds: 0.4
+  responses:
+  - id: compare_with_classmates
+    text: Aaron, you need to pay attention. Everyone else seems to understand.
+    teacherVoice: {fileID: 8300000, guid: 2ccc92dbee60105428455c6cf09982f4, type: 3}
+    choiceText: 
+    consequence:
+    - speaker: Aaron
+      role: 0
+      text: No, it's okay. I understand.
+      voice: {fileID: 8300000, guid: 29c7e107616800e47bb42fd60ccfeed8, type: 3}
+      pose: 2
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    finalPose: 2
+    explanationTitle: Why Aaron withdrew
+    explanation: Aaron was trying to follow the lesson, but competing information
+      made the instructions hard to hold in mind. Comparing him with classmates can
+      increase embarrassment. He says he understands to avoid more attention, while
+      his confusion remains. A response that offers a current step can make asking
+      for help easier.
+    allowsProgress: 0
+    difficultyLabel: 
+    primaryDifficultyLabel: Executive dysfunction
+    endAction: 0
+    reactionSeconds: 1.4
+  - id: repeat_current_step
+    text: You may have lost track. Would it help if I repeated the current step?
+    teacherVoice: {fileID: 8300000, guid: f42408a4cbc10c741b780be66f45fb5f, type: 3}
+    choiceText: 
+    consequence:
+    - speaker: Aaron
+      role: 0
+      text: I heard the part about the essay, but I missed what we're supposed to
+        do first.
+      voice: {fileID: 8300000, guid: 593dc2c293bfb874d877613d49a839eb, type: 3}
+      pose: 3
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    - speaker: Teacher
+      role: 1
+      text: Start by writing the heading and reading the first question. I can check
+        back with you in a few minutes.
+      voice: {fileID: 8300000, guid: ffb525b6a329b5545a95bd2207b1b566, type: 3}
+      pose: 4
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    finalPose: 4
+    explanationTitle: One clear point of re-entry
+    explanation: The teacher checks what Aaron needs instead of assuming he chose
+      to ignore the lesson. Repeating one current step gives him a manageable place
+      to restart. Responding without blame reduces embarrassment and makes it easier
+      for him to explain what he missed and stay involved in the task.
+    allowsProgress: 1
+    difficultyLabel: 
+    primaryDifficultyLabel: Executive dysfunction
+    endAction: 1
+    reactionSeconds: 2.5
+  minimumTextSeconds: 3
+  charactersPerSecond: 14
+  audioReadingHoldSeconds: 0.25
+  minimumAdvanceSeconds: 0.25

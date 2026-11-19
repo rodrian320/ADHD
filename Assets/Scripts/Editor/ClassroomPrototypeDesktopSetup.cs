@@ -69,6 +69,7 @@ public static class ClassroomPrototypeDesktopSetup
         }
         if (legacy != null) Undo.DestroyObjectImmediate(legacy);
         EditorSceneManager.MarkSceneDirty(scene);
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(scene);
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = mode.gameObject;

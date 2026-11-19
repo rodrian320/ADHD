@@ -1,0 +1,100 @@
+﻿当前决定（2026-11-18）：三位同学与喷嚏保留现有录音，不再待补录。课堂 Teacher 已接入 Dylan 短版，当前内容以 Teacher_RecordingText.txt 和 ShortTeacherVoiceMapping.json 为准。以下制作建议为历史参考。
+
+OPEN TABS 全 AI 人声替换补充稿与特殊声音检查
+检查日期 2026-11-17
+
+当前课堂场景、三份会谈资源及 57 段讲课字幕已逐项核对。
+Teacher_RecordingText.txt 覆盖老师的全部现用台词，讲课被课堂问句分成两个录制段。
+Aaron_RecordingText.txt 覆盖 Aaron 的全部现用台词，包含九段内心独白。
+当前共 35 项角色语音内容，包含 Teacher 15 项、Aaron 17 项及三位同学各一句。
+总清单中的七项过场与说明旁白目前通过文字呈现，属于可选配音。
+
+现有素材可用情况
+Teacher 的 ElevenLabs 长录音已切出讲课和课堂问句并接入，57 段字幕和课堂事件门槛已同步。
+Aaron 上次提供的短录音覆盖已接入的八段会谈对白，以及一小段零散想法。
+九段完整内心独白已从新录音切分并接入 AI，字幕分句起点已同步更新。下面保留这九段的连续正文。
+三位同学的三句台词已在总清单中，本文件补成独立角色正文，方便选择各自音色。
+人物标题和中文制作说明用于组织素材。角色配音朗读各角色下方的英文正文。
+
+================================================================
+Aaron 九段内心独白，按课堂事件顺序
+================================================================
+沿用当前 Aaron 的 AI 音色。以自然的内心语气表达，每个想法之间保留自然停顿。
+
+I forgot that it was happening. I should maybe sign up for that! My pen is out of ink. Maybe I should look for a different one inside my bag. Oh shoot, I should respond to my mom. I forgot about it this morning. Ah, I got distracted and I need to pay attention, but I feel kinda lost. How is everything clear to them? I don't understand what's going on. Oh, it must be the weather. I think I should get my flu shot soon. I need to get back on track, but I'm feeling very lost on today's lesson. The clock seems to be going super slow. I feel like the class is taking a lot of time. The music is so loud, but I really like this song!
+
+================================================================
+Student 1
+================================================================
+Yo bro, are you still signing up for the game this Friday?
+
+================================================================
+Student 2
+================================================================
+Uh, yeah! And there's still spots. You should join us.
+
+================================================================
+Student 3
+================================================================
+Ah, no. Everything's clear!
+
+Student 1 和 Student 2 在左前方轻声聊天。使用可分辨的音色，语气自然、随意。
+Student 3 对老师的问题作出简短、自然、自信的回应。
+
+================================================================
+非语言人声素材
+================================================================
+
+Aaron 的无词哼唱
+当前文件 Assets/Audio/SuppliedEffects/InnerHumming.wav，已接入用户提供的 ElevenLabs 音色转换版，长度约 7.42 秒。
+使用接近 Aaron 新音色的轻声闭口哼唱，短旋律对应车内音乐的旋律片段。
+可先准备约 5 至 7 秒的素材，具体时长在新独白完成后调整。
+当前哼唱在第九段内心独白结束约 0.2 秒后开始。
+新独白接入后，哼唱参考起点约为车事件开始后 4.63 秒，结束约 12.05 秒，车内音乐约 10.24 秒结束。
+制作时保留音乐退去后仍短暂哼唱的感觉，并按新独白时长重对起点。
+播放位置采用头内 2D 声源。当前与内心对白共用声源，受 Dialogue volume 控制。
+建议增加可配置的哼唱增益，让 Reduced audio intensity 对哼唱也能额外降强度。
+界面的 Humming… 是无语言声音提示。配音素材使用实际无词哼唱。
+
+同学喷嚏
+当前文件 Assets/Audio/SuppliedEffects/Sneeze.wav，长度约 2.55 秒。
+用户已决定保留现有喷嚏，不需要制作替换版本。
+制作一次自然、克制的喷嚏，包含短吸气和尾音；长度约 1 至 2.5 秒。
+保持右前方 3D 声源和单次播放，控制突然响起的峰值。当前波形未发现削波。
+
+================================================================
+环境音与音效检查
+================================================================
+
+时钟滴答
+当前文件 Assets/Audio/Sequence8/ClockTick.wav，是一秒一拍的合成滴答。
+一秒循环首尾衔接为零电平；当前波形未发现削波。
+非事件期为低背景音量 0.01，事件中平滑提高，注视后减弱。
+素材使用约 2.4 kHz 的快速衰减脉冲。建议试听更柔和的自然挂钟滴答素材。
+继续保持稳定节奏、空间位置和现有渐变音量机制。
+
+车辆音乐
+当前文件 Assets/Audio/SuppliedEffects/CarMusic.wav。
+音乐与车辆移动均约 10.24 秒，单次播放，3D 声源随车辆移动；当前波形未发现削波。
+现有素材与时长匹配可沿用。制作新哼唱时，把同一小段旋律作为对应参考。
+最终用新的 Teacher 与 Aaron 语音重新核听混音，重点检查老师和内心独白的清晰度。
+替换音乐片段时同步调整车辆移动时长，并保留老师的字幕。
+
+手机振动
+当前文件 Assets/Audio/Sequence8/PhoneVibration.wav 共 3.2 秒。
+运行时只播放前 0.8 秒，覆盖第一段短振动，关闭循环。当前第一段声音约在 0.75 秒结束。
+单次通知机制可沿用，最终随新对白一起校准感知音量。
+
+笔尖刮纸
+当前文件 Assets/Audio/Prototype/TemporaryNarrative/PenScratch_TEMP.wav，长度约 0.65 秒。
+当前为临时合成素材，平均电平较低。可以后续换成短促、自然的刮纸或缺墨笔划声。
+先核听普通强度下能否从老师讲话中辨认，再适度调整素材电平。
+
+新 AI 语音接入时需同步更新
+老师讲课的 57 段字幕时码和对应的课堂事件起始门槛。
+九段内心独白的分句起点，以及第二段想法触发的书包引导时机。
+Student 1 和 Student 2 合成聊天音频中的间隔及两句字幕边界。
+新独白结束到哼唱开始的间隔，以及音乐退去后的哼唱尾段。
+
+本次判断依据为当前保存的场景接线、脚本、素材波形及既有录音转写。
+整体混音和听感在新 AI 素材接入后进行运行检查与 Quest Link 佩戴确认。

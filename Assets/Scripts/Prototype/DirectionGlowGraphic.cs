@@ -2,6 +2,7 @@ using UnityEngine;
 
 namespace ClassroomPrototype
 {
+    // TEMPORARY direction-hint experiment graphic; retained for the existing comparison toggle.
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class DirectionGlowGraphic : UnityEngine.UI.MaskableGraphic
     {

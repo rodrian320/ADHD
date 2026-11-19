@@ -114,6 +114,7 @@ public static class ClassroomPrototypeStep6Setup
         panel.SetActive(false);
         PlayerSettings.Android.bundleVersionCode = Mathf.Max(6, PlayerSettings.Android.bundleVersionCode);
         EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
+        PrototypeConfigurationSetup.ConfigureScene();
         EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
         AssetDatabase.SaveAssets();
         Selection.activeGameObject = director.gameObject;
