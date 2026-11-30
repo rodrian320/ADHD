@@ -20,7 +20,8 @@ namespace ClassroomPrototype
         private Vector3 restPosition;
         private Quaternion restRotation;
         private float elapsed;
-        private void Awake() { restPosition = transform.localPosition; restRotation = transform.localRotation; }
+        private ClassroomPickupProp pickup;
+        private void Awake() { pickup = GetComponent<ClassroomPickupProp>(); restPosition = transform.localPosition; restRotation = transform.localRotation; }
         private void OnEnable() { if (session != null) { session.SessionEnded += ResetPose; session.ClassroomExited += ResetPose; } }
         private void LateUpdate()
         {
@@ -38,6 +39,7 @@ namespace ClassroomPrototype
                     notificationScreen.SetPropertyBlock(screenProperties);
                 }
             }
+            if (pickup != null && pickup.Manipulated) return;
             if (!session.IsRunning) { ResetPose(); return; }
             if (kind == PropKind.Phone)
             {
@@ -60,7 +62,7 @@ namespace ClassroomPrototype
                 transform.localRotation = restRotation * Quaternion.Euler(0, 0, -clockTime * clockDegreesPerSecond);
             }
         }
-        private void ResetPose() { elapsed = 0; transform.localPosition = restPosition; transform.localRotation = restRotation; }
+        private void ResetPose() { if (pickup != null && pickup.Manipulated) return; elapsed = 0; transform.localPosition = restPosition; transform.localRotation = restRotation; }
         private void OnDisable()
         {
             if (session != null) { session.SessionEnded -= ResetPose; session.ClassroomExited -= ResetPose; }

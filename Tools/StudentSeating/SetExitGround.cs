@@ -1,0 +1,2 @@
+var p=UnityEngine.Object.FindFirstObjectByType<ClassroomPrototype.AaronProceduralExit>(UnityEngine.FindObjectsInactive.Include);var s=new UnityEditor.SerializedObject(p);s.FindProperty("ankleHeight").floatValue=.1f;s.FindProperty("groundY").floatValue=.0003f;s.ApplyModifiedPropertiesWithoutUndo();UnityEditor.EditorUtility.SetDirty(p);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());UnityEditor.SceneManagement.EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());

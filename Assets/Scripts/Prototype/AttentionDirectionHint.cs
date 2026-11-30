@@ -48,7 +48,7 @@ namespace ClassroomPrototype
         private void LateUpdate()
         {
             if (session == null || view == null || director == null || view.ViewCamera == null) return;
-            if (!session.IsRunning)
+            if (!session.IsRunning || director.UsesDesktopAttention)
             {
                 if (group != null) group.alpha = 0;
                 if (!session.IsPaused) { target = null; eventIndex = -1; }

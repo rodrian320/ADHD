@@ -48,6 +48,7 @@ namespace ClassroomPrototype
             Level = Acquired ? 0 : elapsed >= profile.strongerDelay ? 3 : elapsed >= profile.visualDelay ? 2 : 1;
             if (director.Phase == ClassroomExperienceDirector.ExperiencePhase.ClosingBeat) Level = Mathf.Min(Level, 2);
             VisualStrength = Level == 3 ? profile.strongVisualStrength : Level == 2 ? profile.subtleVisualStrength : 0;
+            if (director.UsesDesktopAttention) VisualStrength = LocalVisualStrength = 0;
             LocalVisualStrength = Mathf.MoveTowards(LocalVisualStrength, VisualStrength, delta / Mathf.Max(.05f, profile.fadeSeconds));
             bool returning = target == teacherTarget && !Acquired && elapsed >= profile.returnPromptDelay;
             returnPromptText.text = profile.returnPrompt;

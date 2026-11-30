@@ -1,0 +1,1 @@
+return UnityEngine.Object.FindObjectsByType<TMPro.TMP_Text>(UnityEngine.FindObjectsSortMode.None).Where(t=>t.text=="AARON").Select(t=>new{pos=t.transform.position.ToString(),bounds=t.GetComponent<UnityEngine.Renderer>()?t.GetComponent<UnityEngine.Renderer>().bounds.ToString():"",parent=t.transform.parent.name,local=t.transform.localPosition.ToString()}).ToArray();

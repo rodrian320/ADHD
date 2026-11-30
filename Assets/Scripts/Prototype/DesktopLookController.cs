@@ -17,6 +17,16 @@ namespace ClassroomPrototype
         private Vector2 previousPointer;
         private float viewYaw, viewPitch;
 
+        public Transform AttentionOffset => attentionOffset;
+        public void AddAttentionPitch(float degrees)
+        {
+            if (!SessionInputEnabled) return;
+            float next = Mathf.Clamp(viewPitch + degrees, -pitchLimit, pitchLimit);
+            // Apply the delta after mouse smoothing so vertical guidance has no one-frame lag.
+            transform.localRotation *= Quaternion.Euler(next - viewPitch, 0, 0);
+            viewPitch = next;
+        }
+
         public override Camera ViewCamera => GetComponent<Camera>();
         public override string InputHint => presentation != null ? presentation.desktopHint : string.Empty;
 

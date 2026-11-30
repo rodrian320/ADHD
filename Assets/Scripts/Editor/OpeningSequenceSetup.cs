@@ -40,7 +40,10 @@ public static class OpeningSequenceSetup
         var conversation = UnityEngine.Object.FindFirstObjectByType<ClassroomConversationController>();
         var session = UnityEngine.Object.FindFirstObjectByType<PrototypeSession>();
         var actor = ExperienceComfortSetup.Ref<AaronConversationPose>(conversation, "aaronPose");
-        var animator = actor.GetComponent<Animator>();
+        var modelVisual = actor.transform.Find("AaronVisual");
+        var animator = modelVisual != null
+            ? modelVisual.GetComponentInChildren<Animator>(true)
+            : actor.GetComponent<Animator>();
         if (animator == null) animator = Undo.AddComponent<Animator>(actor.gameObject);
         animator.applyRootMotion = false; animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         var player = conversation.GetComponent<ConversationSequencePlayer>();

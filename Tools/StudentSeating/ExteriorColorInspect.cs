@@ -1,0 +1,2 @@
+using System.Linq;using UnityEngine;using UnityEditor;
+public static class ExteriorColorInspect{public static object Run(){return Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include,FindObjectsSortMode.None).Where(r=>r.transform.IsChildOf(GameObject.Find("Outdoors").transform)).SelectMany(r=>r.sharedMaterials).Where(m=>m).Distinct().Select(m=>new{name=m.name,path=AssetDatabase.GetAssetPath(m),color=m.HasProperty("_BaseColor")?m.GetColor("_BaseColor").ToString():""}).ToArray();}}

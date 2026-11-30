@@ -38,7 +38,8 @@ namespace ClassroomPrototype
             Bind(decreaseButtons[2], () => comfort.ChangeEffectsVolume(-1)); Bind(increaseButtons[2], () => comfort.ChangeEffectsVolume(1));
             Bind(visualsButton, comfort.ToggleVisuals); Bind(audioButton, comfort.ToggleAudio); Bind(handButton, comfort.ChangeHand);
             if (instantSubtitlesButton != null) Bind(instantSubtitlesButton, comfort.ToggleInstantSubtitles);
-            Bind(resetButton, view.Recenter); Bind(practiceButton, Practice); Bind(doneButton, Done);
+            resetButton.gameObject.SetActive(false);
+            Bind(practiceButton, Practice); Bind(doneButton, Done);
             comfort.Changed += Render;
             panel.SetActive(false);
         }
@@ -76,7 +77,7 @@ namespace ClassroomPrototype
         public void ResetSetup() => setupAccepted = false;
         public void SetContext(bool starting, bool paused)
         {
-            settingsButton.gameObject.SetActive(starting || paused);
+            settingsButton.gameObject.SetActive(paused);
             exitButton.gameObject.SetActive(starting || paused);
             restartSceneButton.gameObject.SetActive(paused);
             resetViewButton.gameObject.SetActive(paused);

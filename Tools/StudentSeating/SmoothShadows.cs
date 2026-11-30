@@ -1,0 +1,8 @@
+using System;using System.Linq;using UnityEngine;using UnityEngine.Rendering.Universal;using UnityEditor;using UnityEditor.SceneManagement;
+public static class SmoothShadows {
+public static object Apply(){if(EditorApplication.isPlaying)throw new Exception("Stop play first");foreach(var name in new[]{"Mobile","PC"}){var a=AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/"+name+"_RPAsset.asset");a.mainLightShadowmapResolution=4096;a.shadowDistance=20;a.shadowCascadeCount=2;a.renderScale=1;a.msaaSampleCount=2;var so=new SerializedObject(a);so.FindProperty("m_SoftShadowsSupported").boolValue=true;so.FindProperty("m_SoftShadowQuality").intValue=3;so.FindProperty("m_Cascade2Split").floatValue=.4f;so.FindProperty("m_CascadeBorder").floatValue=.2f;so.ApplyModifiedPropertiesWithoutUndo();EditorUtility.SetDirty(a);}
+var sun=GameObject.Find("Daylight").GetComponent<Light>();sun.shadows=LightShadows.Soft;var data=sun.GetUniversalAdditionalLightData();data.softShadowQuality=SoftShadowQuality.High;EditorUtility.SetDirty(sun);EditorUtility.SetDirty(data);
+var look=UnityEngine.Object.FindFirstObjectByType<ClassroomPrototype.ClassroomComicLook>();look.shadingBands=.22f;EditorUtility.SetDirty(look);
+AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());AssetDatabase.Refresh();return "4096 shadows, 20m, two cascades, high soft shadows, native resolution, 2x MSAA";}
+public static object Check(){return ShaderUtil.GetShaderMessages(Shader.Find("Classroom/Comic Look")).Select(m=>m.message).ToArray();}}
+

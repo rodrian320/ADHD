@@ -1,0 +1,1 @@
+var c=UnityEngine.GameObject.Find("LiveFadeCamera").GetComponent<UnityEngine.Camera>();var d=c.gameObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();d.renderPostProcessing=true;c.clearFlags=UnityEngine.CameraClearFlags.SolidColor;c.backgroundColor=UnityEngine.Color.gray;return true;

@@ -135,9 +135,11 @@ public static class ExperienceComfortSetup
         Set(menu, "audioButton", cardRoot.Find("Setting4/Controls/Change").GetComponent<UnityEngine.UI.Button>());
         Set(menu, "handButton", cardRoot.Find("Setting5/Controls/Change").GetComponent<UnityEngine.UI.Button>());
         Set(menu, "resetButton", cardRoot.Find("Actions/Reset").GetComponent<UnityEngine.UI.Button>()); Set(menu, "practiceButton", cardRoot.Find("Actions/Practice").GetComponent<UnityEngine.UI.Button>());
+        cardRoot.Find("Actions/Reset").gameObject.SetActive(false);
         Set(menu, "doneButton", cardRoot.Find("Done").GetComponent<UnityEngine.UI.Button>());
         var footer = Ref<UnityEngine.UI.Button>(session, "primaryButton").transform.parent;
         Set(menu, "settingsButton", Button("Settings", footer, profile.settingsAction, font));
+        footer.Find("Settings").gameObject.SetActive(false);
         var pauseActions = footer.parent.Find("PauseActions");
         if (pauseActions == null)
         {

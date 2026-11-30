@@ -2,8 +2,29 @@
 
 **当前支持 Quest Link 头显预览、空间菜单/字幕、双手柄射线及 Desktop 模式。** 当前正常路线为：舒适度设置 → 教师身份开场与会谈 → Aaron 的课堂回忆 → 回到原会谈 → 第二次对话及重试 → 第二次测验 → 反思 → 结束与概念回顾。Scene 3 的第一次对话和测验暂时跳过，内容和开发入口保留。当前沿用 placeholder 美术，开场与两轮会谈已接入现有配音；正式声音与角色表演仍需最终验收。
 
+## 抓笔调试（2026-11-26）
+
+捏合稳定性更新：抓笔时指尖距离 ≤25 mm 或 Meta 捏合任一成立即可触发；指尖张开到 ≥40 mm 必定释放，两阈值之间保持捏合状态，Meta OPEN 不再覆盖贴近的指尖。菜单仍使用原有判定。抓取范围为 30 cm 进入、35 cm 退出：未进入过 30 cm 的手不会直接获得缓冲，追踪丢失／菜单占用会清除缓冲。日志每次记录后关闭文件，不再跨生命周期持有 StreamWriter；禁用再启用工具会创建新日志。
+
+场景已启用 `HandGrabDebug`：Play 后在视线上方显示左右手状态，蓝色线圈表示抓取球体的一圈截面，不参与碰撞或拦截 UI。面板以 5 Hz 更新，日志记录诊断状态变化，并每两秒记录一次有效追踪手的空间采样；调试工具本身不修改抓取规则。
+
+坐姿交互已调整：课堂座位视点向桌边前移 22 cm，纸面与笔向座位侧移动 15 cm，纸面仍完整位于桌上。徒手抓笔球半径从 6 cm 放宽到 30 cm（`TrackedHandInteraction > Seated Grab Radius`），仅作用于笔交互层；仍需有效手追踪、课堂交互可用、菜单关闭和主动捏合。安装／重置入口为 `Prototype > 43 Apply seated desk reach`。日志新增 `GrabWorld`、`PenWorld`、`VisualPinchWorld`、`VisualGrabGapCm`，用于区分实际伸手距离与显示模型错位；采样位于 LateUpdate，快速移动时可能与后续渲染姿态有时间差。
+
+- **F8** 隐藏／显示面板和线圈（隐藏后仍记录）；**F9** 保存双手诊断快照。
+- 首行是当前首要阻塞原因，下方显示追踪、捏合来源、指尖间距、armed、select、到笔碰撞体的距离／抓取半径、XRI hover、held、交互层和输入模式。
+- `No running XRHandSubsystem`：没有手追踪子系统；`Hand not tracked`：当前手未追踪；`Open thumb/index to arm`：需先张开手；`Move pinch closer to pen`：距离太远；`In geometric reach; XRI has no hover`：已靠近但 XRI 没识别悬停；`Select sent; XRI has not selected`：输入已发出但未选中；`HELD`：抓取成功。
+- 日志位于 `Application.persistentDataPath/HandDebug`，本机是 `C:/Users/25018/AppData/LocalLow/DefaultCompany/Classroom Prototype/HandDebug`。Console 输出 `[HandDebug]` 和日志路径。失败时按 F9，退出 Play 后提供本次 `.log` 排查。
+- 可在 Experience Mode Controller 所在物体上禁用 `HandGrabDebug`。重新安装：`Prototype > 42 Enable hand grab debug`。使用现有英文字体避免中文缺字。已有发布 ZIP 不会自动更新。
+- 模拟关节测试覆盖抓取、写字、释放及距离不足／追踪丢失／恢复待松手的诊断；真实头显仍需试玩。
+
 ## 当前有效状态（2026-11-18）
 
+- 开始页仅保留 Begin / Exit Experience，Settings 入口只在暂停菜单出现。Begin 后仍进入无障碍设置；该界面的 Reset View 已移除，暂停菜单里的 Reset View 保留。验证与截图见 `Builds/Verification/MenuSimplification`。
+- 新增真正的裸手输入：安装 Unity XR Hands 1.10.0，并在 Windows OpenXR 开启 Hand Tracking Subsystem / Meta Hand Tracking Aim。双手模型来自官方 HandVisualizer 示例，骨骼跟随 XRHandSubsystem 的真实关节数据；拇指和食指靠近笔后捏合拿取，张开放下，纸面写画沿用既有实现。菜单支持手部指向＋捏合；有效追踪时隐藏同侧手柄射线／抓取提示，丢失追踪时隐藏手模型并释放抓取，恢复后需先张开手再捏合。未收到手部数据时保留手柄后备操作，不将手柄位置伪装成手部追踪。
+- 裸手安装入口为 **Prototype → 41 Install tracked hands**。关节数据注入测试 `Tools/ExperienceFlow/VerifyTrackedHands.cs` 已覆盖两手模型与指尖坐标一致性、菜单捏合选择、两手拿笔／写画／释放、追踪丢失与恢复、暂停保留笔迹；结果见 `Builds/Verification/TrackedHands`。真实 Quest 的追踪、捏合手感与握笔角度尚未验收。
+- Quest Link 裸手试玩前：头显启用手部追踪，电脑 Meta Horizon Link 使用 Meta OpenXR Runtime，并在 Settings → Developer 启用 Developer Runtime Features；旧版 Link 的入口可能在 Beta。更改后重启 Unity，再进入 Link、放下手柄并让双手处于头显可见范围。参见 [Meta Link 开发说明](https://developers.meta.com/vr/documentation/unity/unity-link/)；项目端就绪不等于运行时已经提供手部数据。
+- 新增可试玩的课堂桌面互动：复用 Aaron 桌上的笔和纸，VR 双手均可近距离按住握持键拿笔，笔尖接触纸面即可写画，松开握持键放下。手靠近笔时有小圆点提示；课堂仍不显示菜单射线。Desktop 用右键按住笔，拖到纸面写画，松开右键放下；左键拖动转头不变。课堂事件继续运行，互动不计分、不作为推进条件，手机尚未加入交互。
+- 暂停／设置／开发菜单及离开课堂时笔归位；暂停保留笔迹，重新开始课堂清空笔迹。掉出桌面范围的笔会自动归位。笔迹只存在于本次运行的内存中。安装入口为 **Prototype → 40 Install desk pen and writing**；鼠标输入、双手柄模拟抓取／写画／释放、追踪丢失、暂停、转场及重播测试见 `Tools/ExperienceFlow/VerifyDeskWriting.cs`，结果和预览见 `Builds/Verification/DeskWriting`。真实 Quest 上的握笔角度、伸手距离和书写手感待佩戴测试。
 - 本轮体验微调：`Earlier that day` 显示 3.2 秒（含两侧各 0.45 秒淡变）；课堂收尾为 1.25 秒纸面停顿加 0.25 秒等待，再开始原有淡出转场。两位聊天同学平时面向讲台，对白播放时转向彼此，结束后约 0.75 秒转回，暂停与重播会正确冻结／重置姿态。
 - 教室现为三列四排，列距 2.5 米、排距 1.8 米；保留 Aaron 的桌面与玩家座位，其他学生、桌椅及空间声源同步对齐。聊天、回答和喷嚏目标位于前方约 31°、50°、33°。布局预览和验证见 `Builds/Verification/FiveRefinements`。
 - Scene 4 射线：用户确认延迟发生在选项卡已经显示之后。射线组件现保持初始化，只在可交互界面且手柄追踪有效时开放 UI 交互和显示；更新顺序位于对白及 VR 布局更新之后，避免切到选项时重新初始化射线采样和输入。模拟测试中双手射线与选项同帧出现，单手追踪丢失／静止恢复、另一手保持显示、实际点击及对白期间隐藏均通过。原报告 `PointerLatency.json` 与修改后 `PointerLatencyAfter.json` 保留在上述验证目录；入口为 `VerifyExperienceFlow.PointerLatency`。真实 Quest 的数秒延迟未在模拟环境复现，仍需真机复测，不能据此判定已彻底修复。
@@ -743,6 +764,10 @@ StudentSeat                     固定学生眼睛的位置
 本原型不收集参与者数据，也不录音或录像。测试主持、问卷与体验后的说明由团队按原测试安排执行。
 
 ## 场景生成工具
+
+VR 课堂开始并关闭菜单后，手机和背包支持与笔相同的徒手捏合拿起、张开拇指和食指放下。沿用 30 cm 进入、35 cm 离开范围的坐姿辅助；物品已被一只手拿住时，另一只手不能抢走。松手后物品受重力影响，暂停、退出课堂或掉得过远时复位。手机首次拿起后停止原地震动位移动画，通知屏幕继续工作；复位后恢复原来的震动逻辑。
+
+手部测试面板和范围圈默认不再创建，F9 仍可写诊断快照。日志保存在 `Application.persistentDataPath/HandDebug`，包含笔、手机、背包的距离及 XRI 悬停/持有状态。`Tools/ExperienceFlow/VerifyTrackedHands.cs` 使用模拟手部关节验证交互，不能代替头显手感测试。安装工具为 `Prototype > 44 Install phone and backpack pickup`。
 
 `Prototype > 01 Create classroom` 用于首次创建场景，已有同名场景时会拒绝覆盖。之后使用 `Prototype > Open classroom` 打开并直接编辑场景。
 

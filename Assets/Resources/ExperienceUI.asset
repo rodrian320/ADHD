@@ -37,7 +37,9 @@ MonoBehaviour:
   questionProgressFormat: "{0}  \xB7  {1}/{2}"
   recenterSeat: Recenter seat
   desktopIntroduction: 'Drag to look. Esc: pause. R: recenter.'
-  vrIntroduction: 'Look around. Trigger: select. B / Y: pause.'
+  vrIntroduction: Look around naturally. Point your hand and pinch thumb and index
+    finger to select. Pinch near the pen to pick it up, then open your fingers to
+    release. Controllers remain available.
   desktopEnd: 'Thank you.
 
     You can restart or close the experience.'
@@ -45,7 +47,8 @@ MonoBehaviour:
 
     You can take off your headset now.'
   desktopHint: 'Drag to look around. R: face teacher. Esc: pause.'
-  vrHint: 'Point and press trigger to select. B / Y: back when available.'
+  vrHint: 'Point and pinch to select. Pinch near the pen to pick it up. Controllers:
+    trigger to select.'
   connectingHint: Connecting to headset...
   phoneMotionHint: Turn your phone to look around.
   phoneStartingHint: Motion input unavailable or starting. Drag to look around.

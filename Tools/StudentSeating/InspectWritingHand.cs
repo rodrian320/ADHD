@@ -1,0 +1,1 @@
+return UnityEngine.GameObject.Find("BackgroundStudent03").GetComponentsInChildren<UnityEngine.Transform>().Where(t=>t.name.Contains("RightHand")).Select(t=>new{t.name,pos=t.position.ToString("F3"),rot=t.localEulerAngles.ToString("F1")}).ToArray();

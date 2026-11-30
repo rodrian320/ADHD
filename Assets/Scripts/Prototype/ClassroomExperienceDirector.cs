@@ -126,6 +126,8 @@ namespace ClassroomPrototype
             (Phase == ExperiencePhase.Cue || Phase == ExperiencePhase.Pull || Phase == ExperiencePhase.Listening ||
              Phase == ExperiencePhase.Linger || Phase == ExperiencePhase.AfterDialogue)
             ? (followUpStarted && Current.followUpTarget != null ? Current.followUpTarget : Current.target) : null;
+        public bool UsesDesktopAttention => look != null && !look.IsHeadTracked && look.AllowsScriptedRotation
+            && look.ViewCamera != null && look.ViewCamera.GetComponent<DesktopLookController>() != null;
         private AttentionDistraction Current => distractions != null && DistractionIndex >= 0 && DistractionIndex < distractions.Length
             ? distractions[DistractionIndex] : null;
         private ClassroomDialogue[] Lines => Phase == ExperiencePhase.BeforeDialogue ? Current.beforeDialogue : Current.afterDialogue;
@@ -212,7 +214,15 @@ namespace ClassroomPrototype
                     break;
                 case ExperiencePhase.Cue:
                     if (PhaseElapsed >= Current.cueSeconds)
-                        BeginContent();
+                    {
+                        if (UsesDesktopAttention && !guidanceCancelled)
+                        {
+                            pull.Begin(Current.target, Current.pullSeconds, Current.maximumDegreesPerSecond,
+                                Current.maximumPullAngle, Current.guideVertically);
+                            Enter(ExperiencePhase.Pull);
+                        }
+                        else BeginContent();
+                    }
                     break;
                 case ExperiencePhase.Pull:
                     if (!pull.IsPulling) BeginContent();
@@ -295,7 +305,8 @@ namespace ClassroomPrototype
         {
             stimulusElapsed = 0;
             HideDialogue();
-            cue.Hide();
+            if (UsesDesktopAttention && !guidanceCancelled && Current.target != null) cue.Show(Current.target);
+            else cue.Hide();
             if (Current.movingCar != null) Current.movingCar.Play();
             if (!Current.continuousAmbient) PlaySound(Current.sound);
             Enter(ExperiencePhase.Cue);
@@ -333,7 +344,14 @@ namespace ClassroomPrototype
                 innerThoughtPresentation.SentenceIndex >= Current.followUpThoughtSentence)
             {
                 followUpStarted = true;
-                contentDuration = Mathf.Max(contentDuration, PhaseElapsed + Current.pullSeconds);
+                if (UsesDesktopAttention)
+                {
+                    cue.Show(Current.followUpTarget);
+                    pull.Begin(Current.followUpTarget, Current.pullSeconds, Current.maximumDegreesPerSecond,
+                        Current.maximumPullAngle, Current.guideVertically);
+                }
+                contentDuration = Mathf.Max(contentDuration, PhaseElapsed +
+                    (UsesDesktopAttention ? pull.DurationFor(Current.pullSeconds) + .5f : Current.pullSeconds));
             }
             if (followUpStarted && !pull.IsPulling) cue.Hide();
         }
@@ -358,7 +376,11 @@ namespace ClassroomPrototype
 
         private void ShowDialogue(string speaker, string text)
         {
-            if (dialogueSpeaker != null) dialogueSpeaker.text = speaker.ToUpperInvariant();
+            if (dialogueSpeaker != null)
+            {
+                dialogueSpeaker.text = speaker.ToUpperInvariant();
+                dialogueSpeaker.color = SpeakerNameColors.For(speaker);
+            }
             if (dialogueText != null) dialogueText.text = dialogueSpeaker != null ? text : speaker.ToUpperInvariant() + "\n" + text;
             if (dialoguePanel != null) dialoguePanel.SetActive(true);
         }

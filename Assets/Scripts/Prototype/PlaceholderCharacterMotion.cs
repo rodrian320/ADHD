@@ -29,6 +29,16 @@ namespace ClassroomPrototype
         private float elapsed, activity;
         private bool captured;
         private Quaternion seatedRest;
+        private float conversationTime, conversationSilence, conversationBlend, conversationArmBlend;
+        private bool IsConversation => role == CharacterRole.TalkingStudent || role == CharacterRole.TalkingFriend;
+        private float ConversationAngle => role == CharacterRole.TalkingStudent ? 72f : 52f;
+        public bool IsSpeaking => (speech != null && speech.isPlaying) || (greeting != null && greeting.isPlaying)
+            || (dialogue != null && dialogue.isPlaying);
+        public float ConversationArmProgress => Mathf.SmoothStep(0, 1, conversationArmBlend);
+        public float ConversationTurnProgress => Mathf.Clamp01(ConversationTurnDegrees / (IsConversation ? ConversationAngle : 60f));
+
+        public float ConversationTurnDegrees => seatedFacingRoot != null
+            ? Quaternion.Angle(seatedRest, seatedFacingRoot.localRotation) : 0;
 
         private void OnEnable()
         {
@@ -62,9 +72,16 @@ namespace ClassroomPrototype
             elapsed += delta;
             bool performing = role == CharacterRole.FocusedStudent ||
                 (speech != null && speech.isPlaying) || (greeting != null && greeting.isPlaying) || (dialogue != null && dialogue.isPlaying);
-            if (seatedFacingRoot != null)
+            if (IsConversation)
+            {
+                performing = AdvanceConversationFacing(performing, delta);
+            }
+            if (seatedFacingRoot != null && !IsConversation)
+            {
+                var target = Quaternion.Euler(0, conversationYaw, 0);
                 seatedFacingRoot.localRotation = Quaternion.RotateTowards(seatedFacingRoot.localRotation,
-                    performing ? Quaternion.Euler(0, conversationYaw, 0) : seatedRest, turnDegreesPerSecond * delta);
+                    performing ? target : seatedRest, turnDegreesPerSecond * delta);
+            }
             activity = Mathf.MoveTowards(activity, performing ? 1 : 0, delta * 2);
             float time = elapsed + phaseOffset;
             float amount = motionAmount;
@@ -118,9 +135,34 @@ namespace ClassroomPrototype
             rightArm.localRotation = rightRest * Quaternion.Euler(rightAngles);
         }
 
+        // Shared audio starts the event, but each participant has a separate reaction and return.
+        private bool AdvanceConversationFacing(bool speaking, float delta)
+        {
+            bool responding = role == CharacterRole.TalkingFriend;
+            conversationTime = speaking ? conversationTime + delta : 0;
+            conversationSilence = speaking ? 0 : conversationSilence + delta;
+            bool facingPartner = speaking
+                ? conversationTime >= (responding ? .82f : .12f)
+                : conversationBlend > 0 && conversationSilence < (responding ? .65f : .15f);
+            float duration = facingPartner ? (responding ? 1.35f : 1.15f)
+                : (responding ? 1.4f : 1.25f);
+            conversationBlend = Mathf.MoveTowards(conversationBlend, facingPartner ? 1 : 0, delta / duration);
+            // Hands clear the desk promptly; on return, wait until the torso faces the desk.
+            bool armsDown = facingPartner || conversationBlend > .45f;
+            conversationArmBlend = Mathf.MoveTowards(conversationArmBlend, armsDown ? 1 : 0,
+                delta / (armsDown ? .55f : .50f));
+            if (seatedFacingRoot != null)
+            {
+                float direction = Mathf.Sign(Mathf.DeltaAngle(seatedRest.eulerAngles.y, conversationYaw));
+                float eased = Mathf.SmoothStep(0, 1, conversationBlend);
+                seatedFacingRoot.localRotation = seatedRest * Quaternion.Euler(0, direction * ConversationAngle * eased, 0);
+            }
+            return facingPartner;
+        }
+
         private void ResetPose()
         {
-            elapsed = activity = 0;
+            elapsed = activity = conversationTime = conversationSilence = conversationBlend = conversationArmBlend = 0;
             if (!captured)
                 return;
             if (seatedFacingRoot != null) seatedFacingRoot.localRotation = seatedRest;

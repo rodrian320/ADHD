@@ -69,8 +69,8 @@ MonoBehaviour:
     allowsProgress: 0
     difficultyLabel: Task paralysis / Time blindness / Rejection sensitivity
     primaryDifficultyLabel: Task paralysis
-    endAction: 2
-    reactionSeconds: 3.5
+    endAction: 0
+    reactionSeconds: 2.2
   - id: choose_first_step_together
     text: It sounds like getting started and organizing the steps felt overwhelming.
       Would it help if we chose the first step together?
@@ -104,8 +104,8 @@ MonoBehaviour:
     difficultyLabel: Task paralysis / Time blindness / Executive dysfunction / Rejection
       sensitivity
     primaryDifficultyLabel: Task paralysis
-    endAction: 2
-    reactionSeconds: 3.5
+    endAction: 1
+    reactionSeconds: 2.2
   minimumTextSeconds: 3
   charactersPerSecond: 14
   audioReadingHoldSeconds: 0.25

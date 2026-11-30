@@ -109,6 +109,10 @@ namespace ClassroomPrototype
             var step = definition.Get(stage);
             if (step == null) { Debug.LogError("No chapter configuration for " + stage, this); return; }
             bool caption = step.kind == FlowStepKind.Card && step.autoAdvanceSeconds > 0;
+            // FlowStepExited resets the conversation, so remember the outcome before showing the quiz.
+            var backgroundAaron = perspective != null && perspective.Aaron != null
+                ? perspective.Aaron.GetComponent<AaronConversationPose>() : null;
+            var backgroundPose = backgroundAaron != null ? backgroundAaron.TargetPose : ConversationPose.Neutral;
             bool memoryStep = step.studentContext && step.startLectureUnderCover && memory != null;
             if (memoryStep) memory.PrepareHandoff();
             if (caption) { captionText.text = step.body; captionGroup.alpha = 0; captionElapsed = 0; }
@@ -125,7 +129,11 @@ namespace ClassroomPrototype
             else if (step.kind == FlowStepKind.Quiz)
             {
                 if (!quizOne.Prepare(step.quiz, () => EnterStage(step.next))) return;
-                start = () => { quizOne.Panel.SetActive(true); quizOne.StartQuiz(); };
+                start = () =>
+                {
+                    if (backgroundAaron != null) backgroundAaron.SetBackgroundPose(backgroundPose);
+                    quizOne.Panel.SetActive(true); quizOne.StartQuiz();
+                };
             }
             else if (step.kind == FlowStepKind.Reflection)
             {

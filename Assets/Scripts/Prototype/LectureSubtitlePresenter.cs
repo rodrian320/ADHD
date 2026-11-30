@@ -32,6 +32,7 @@ namespace ClassroomPrototype
             }
             SentenceIndex = index;
             speaker.text = index >= 0 ? content.lines[index].speaker : string.Empty;
+            speaker.color = SpeakerNameColors.For(speaker.text);
             text.text = index >= 0 ? content.lines[index].text : string.Empty;
             if (index >= 0) Reveal(index);
         }

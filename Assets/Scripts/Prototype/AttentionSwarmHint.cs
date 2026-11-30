@@ -56,7 +56,7 @@ namespace ClassroomPrototype
             meshRenderer.lightProbeUsage = LightProbeUsage.Off;
             meshRenderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
             meshRenderer.enabled = false;
-            int count = Mathf.Clamp(particleCount, 16, 96);
+            int count = Mathf.Clamp(particleCount, 16, 96) + 32;
             vertices = new Vector3[count * 4];
             colors = new Color[count * 4];
             var uv = new Vector2[count * 4];
@@ -77,7 +77,7 @@ namespace ClassroomPrototype
         private void LateUpdate()
         {
             if (session == null || view == null || director == null || view.ViewCamera == null || swarmMaterial == null) return;
-            if (!session.IsRunning)
+            if (!session.IsRunning || director.UsesDesktopAttention)
             {
                 if (meshRenderer != null) meshRenderer.enabled = false;
                 if (!session.IsPaused) { target = null; eventIndex = -1; alpha = 0; }
@@ -111,7 +111,7 @@ namespace ClassroomPrototype
                 center = Vector3.Lerp(center, DesiredCenter(camera, next), 1 - Mathf.Exp(-5 * dt));
             }
             bool showing = next != null && !acquired && elapsed < maximumSeconds;
-            float strength = guidance != null && guidance.isActiveAndEnabled ? guidance.PeripheralStrength : 0;
+            float strength = guidance != null && guidance.isActiveAndEnabled && target != null ? guidance.LocalVisualStrength * (Vector3.Angle(camera.transform.forward, target.position-camera.transform.position) < 38 ? 1 : (guidance.Profile.peripheralCuesEnabled && guidance.Level == 3 ? guidance.Profile.peripheralStrengthScale : 0)) : 0;
             if (comfort != null) strength *= comfort.VisualScale;
             alpha = Mathf.MoveTowards(alpha, showing ? strength : 0, dt / Mathf.Max(.1f, fadeSeconds));
             meshRenderer.enabled = alpha > 0;
@@ -151,7 +151,9 @@ namespace ClassroomPrototype
             Vector3 right = camera.transform.right, up = camera.transform.up;
             Vector3 along = right * flowDirection.x + up * flowDirection.y;
             Vector3 across = -right * flowDirection.y + up * flowDirection.x;
-            for (int i = 0; i < vertices.Length / 4; i++)
+            float angle = target != null ? Vector3.Angle(camera.transform.forward, target.position - camera.transform.position) : 180;
+            float streamOpacity = Mathf.Lerp(.3f, 1, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(20, 38, angle)));
+            for (int i = 0; i < vertices.Length / 4 - 32; i++)
             {
                 float seed = i * 2.399963f;
                 // Broad, curved streams suggest a direction without outlining an arrow icon.
@@ -173,8 +175,23 @@ namespace ClassroomPrototype
                 vertices[v + 2] = p + r + u; vertices[v + 3] = p - r + u;
                 Color tint = Color.Lerp(new Color(1, .58f, .08f), new Color(1, .96f, .64f), (i % 7) / 6f);
                 float edgeFade = Mathf.SmoothStep(0, 1, phase / .06f) * Mathf.SmoothStep(0, 1, (1 - phase) / .06f);
-                tint.a = alpha * edgeFade * Mathf.Lerp(.55f, 1, 1 - Mathf.Abs(drift));
+                tint.a = alpha * streamOpacity * edgeFade * Mathf.Lerp(.55f, 1, 1 - Mathf.Abs(drift));
                 colors[v] = colors[v + 1] = colors[v + 2] = colors[v + 3] = tint;
+            }
+            // A slow, world-depth halo identifies the source without strobing or camera motion.
+            float haloAlpha = alpha * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(28, 42, angle)));
+            float pulse = .86f + .14f * Mathf.Sin(elapsed * Mathf.PI * 2 / 1.8f);
+            float haloRadius = distance * .105f * (1 + .025f * Mathf.Sin(elapsed * 3.49f));
+            int first = vertices.Length / 4 - 32;
+            for (int i = 0; i < 32; i++)
+            {
+                float a = i * Mathf.PI * 2 / 32;
+                Vector3 p = center + (right * Mathf.Cos(a) + up * Mathf.Sin(a)) * haloRadius;
+                Vector3 r = right * distance * .014f, u = up * distance * .014f;
+                int v = (first + i) * 4;
+                vertices[v] = p-r-u; vertices[v+1] = p+r-u; vertices[v+2] = p+r+u; vertices[v+3] = p-r+u;
+                Color tint = new Color(1, .82f, .12f, haloAlpha * pulse);
+                colors[v] = colors[v+1] = colors[v+2] = colors[v+3] = tint;
             }
             mesh.vertices = vertices;
             mesh.colors = colors;
@@ -191,3 +208,4 @@ namespace ClassroomPrototype
         }
     }
 }
+

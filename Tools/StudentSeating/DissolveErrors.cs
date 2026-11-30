@@ -1,0 +1,1 @@
+UnityEditor.AssetDatabase.Refresh();var s=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Shader>("Assets/Art/Prototype/Shaders/AaronSeatedDissolve.shader");return UnityEditor.ShaderUtil.GetShaderMessages(s).Select(x=>new{x.message,x.line,x.platform,x.severity}).ToArray();

@@ -1,0 +1,4 @@
+using System.Linq;using UnityEngine;using UnityEditor;using ClassroomPrototype;
+public static class FinishPoseSetup {
+ public static object Apply(){var all=UnityEngine.Object.FindObjectsByType<StudentVisualPose>(FindObjectsInactive.Include,FindObjectsSortMode.None);foreach(var p in all){var m=p.GetComponentInChildren<PlaceholderCharacterMotion>(true);var s=new SerializedObject(p);s.FindProperty("motion").objectReferenceValue=m;if(p.name=="SneezingStudent"&&m!=null)s.FindProperty("rightHandGesture").objectReferenceValue=new SerializedObject(m).FindProperty("speech").objectReferenceValue;s.ApplyModifiedProperties();p.PreviewSeatedPose();foreach(var t in p.transform.Find("StudentVisual").GetComponentsInChildren<Transform>())PrefabUtility.RecordPrefabInstancePropertyModifications(t);}UnityEditor.SceneManagement.EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());return all.Length;}
+}

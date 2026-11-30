@@ -16,22 +16,37 @@ namespace ClassroomPrototype
         private MaterialPropertyBlock[] originals, working;
         private Color[] colors;
         private int[] properties;
+        private Renderer[] slotRenderers;
+        private int[] materialSlots;
         private bool applied;
         public float AppliedStrength { get; private set; }
 
         private void Awake()
         {
-            originals = new MaterialPropertyBlock[renderers.Length]; working = new MaterialPropertyBlock[renderers.Length];
-            colors = new Color[renderers.Length]; properties = new int[renderers.Length];
-            for (int i = 0; i < renderers.Length; i++)
+            var slots = new System.Collections.Generic.List<Renderer>();
+            var indices = new System.Collections.Generic.List<int>();
+            foreach (var renderer in renderers)
             {
-                if (renderers[i] == null || renderers[i].sharedMaterial == null) continue;
-                var material = renderers[i].sharedMaterial;
+                if (renderer == null) continue;
+                for (int slot = 0; slot < renderer.sharedMaterials.Length; slot++)
+                {
+                    slots.Add(renderer);
+                    indices.Add(slot);
+                }
+            }
+            slotRenderers = slots.ToArray();
+            materialSlots = indices.ToArray();
+            originals = new MaterialPropertyBlock[slotRenderers.Length]; working = new MaterialPropertyBlock[slotRenderers.Length];
+            colors = new Color[slotRenderers.Length]; properties = new int[slotRenderers.Length];
+            for (int i = 0; i < slotRenderers.Length; i++)
+            {
+                if (slotRenderers[i] == null || slotRenderers[i].sharedMaterials[materialSlots[i]] == null) continue;
+                var material = slotRenderers[i].sharedMaterials[materialSlots[i]];
                 int property = material.HasProperty(BaseColor) ? BaseColor : ColorProperty;
                 if (!material.HasProperty(property)) continue;
                 properties[i] = property; colors[i] = material.GetColor(property);
                 originals[i] = new MaterialPropertyBlock(); working[i] = new MaterialPropertyBlock();
-                renderers[i].GetPropertyBlock(originals[i]);
+                slotRenderers[i].GetPropertyBlock(originals[i], materialSlots[i]);
             }
         }
         private void LateUpdate()
@@ -46,12 +61,12 @@ namespace ClassroomPrototype
                 ? profile.subtleLighten * strength / Mathf.Max(.01f, profile.subtleVisualStrength)
                 : Mathf.Lerp(profile.subtleLighten, profile.strongLighten,
                     Mathf.InverseLerp(profile.subtleVisualStrength, profile.strongVisualStrength, strength));
-            for (int i = 0; i < renderers.Length; i++)
+            for (int i = 0; i < slotRenderers.Length; i++)
             {
-                if (working[i] == null || renderers[i] == null) continue;
-                renderers[i].GetPropertyBlock(working[i]);
+                if (working[i] == null || slotRenderers[i] == null) continue;
+                slotRenderers[i].GetPropertyBlock(working[i], materialSlots[i]);
                 working[i].SetColor(properties[i], Color.Lerp(colors[i], Color.white, amount));
-                renderers[i].SetPropertyBlock(working[i]);
+                slotRenderers[i].SetPropertyBlock(working[i], materialSlots[i]);
             }
             applied = true;
         }
@@ -59,10 +74,11 @@ namespace ClassroomPrototype
         {
             AppliedStrength = 0;
             if (!applied) return;
-            for (int i = 0; i < renderers.Length; i++)
-                if (renderers[i] != null && originals[i] != null) renderers[i].SetPropertyBlock(originals[i]);
+            for (int i = 0; i < slotRenderers.Length; i++)
+                if (slotRenderers[i] != null && originals[i] != null) slotRenderers[i].SetPropertyBlock(originals[i], materialSlots[i]);
             applied = false;
         }
         private void OnDisable() => Restore();
     }
 }
+

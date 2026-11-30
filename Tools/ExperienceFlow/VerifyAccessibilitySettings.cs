@@ -109,7 +109,8 @@ public static class VerifyAccessibilitySettings
                 .All(pointer => Field<ExperienceComfortController>(pointer, "comfort") == comfort), "A hand pointer is missing its comfort settings reference.");
             mode.Recentered += onReset;
             Click(Field<UnityEngine.UI.Button>(menus, "resetButton"));
-            Check(resets == 1, "Reset seated view is not connected.");
+            Check(!Field<UnityEngine.UI.Button>(menus, "resetButton").gameObject.activeSelf && resets == 0,
+                "Accessibility settings still expose reset view.");
             Click(Field<UnityEngine.UI.Button>(menus, "practiceButton"));
             Check(menus.HasPracticed && Field<TMP_Text>(menus, "instruction").text == comfort.Profile.practiceComplete,
                 "Selection practice has no visible feedback in Settings.");

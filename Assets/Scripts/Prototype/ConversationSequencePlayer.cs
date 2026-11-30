@@ -17,6 +17,8 @@ namespace ClassroomPrototype
         [SerializeField] private AudioSource teacherVoice, aaronVoice;
         private Action completed;
         private TimelineClip[] lines = Array.Empty<TimelineClip>();
+        private RuntimeAnimatorController idleController;
+        private bool idleControllerSuspended;
         public bool IsPlaying { get; private set; }
         public double Time => director != null ? director.time : 0;
         public double Duration => director != null ? director.duration : 0;
@@ -47,6 +49,14 @@ namespace ClassroomPrototype
             director.SetGenericBinding(sequence.teacherAudio, teacherVoice);
             director.SetGenericBinding(sequence.aaronAudio, aaronVoice);
             actorPose.SetSequenceDriven(true);
+            // Timeline owns this Animator until Stop; otherwise its idle controller
+            // continues updating the visible skeleton when the director is paused.
+            if (actorAnimator != null && actorAnimator.runtimeAnimatorController != null)
+            {
+                idleController = actorAnimator.runtimeAnimatorController;
+                idleControllerSuspended = true;
+                actorAnimator.runtimeAnimatorController = null;
+            }
             IsPlaying = true;
             director.time = 0; director.Play(); director.Evaluate();
             if (!session.CanInteractWithFlow) Pause();
@@ -86,6 +96,12 @@ namespace ClassroomPrototype
             bool wasPlaying = IsPlaying;
             IsPlaying = false; completed = null; lines = Array.Empty<TimelineClip>();
             if (wasPlaying && director != null) director.Stop();
+            if (idleControllerSuspended)
+            {
+                if (actorAnimator != null) actorAnimator.runtimeAnimatorController = idleController;
+                idleController = null;
+                idleControllerSuspended = false;
+            }
             if (actorPose != null) actorPose.SetSequenceDriven(false);
         }
     }

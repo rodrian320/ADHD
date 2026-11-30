@@ -14,6 +14,7 @@ namespace ClassroomPrototype
         [SerializeField] private InputAction tracked;
         [SerializeField] private ExperienceComfortController comfort;
         [SerializeField] private bool leftHand;
+        [SerializeField] private TrackedHandInteraction trackedHand;
         private UnityEngine.UI.Image hitMarker, markerCenter;
         [SerializeField] private Color backgroundColor = new Color(1f, .72f, .2f), buttonColor = new Color(.3f, 1f, .8f);
         [SerializeField, Min(1)] private float markerSize = 14, markerCenterSize = 8;
@@ -43,7 +44,8 @@ namespace ClassroomPrototype
 
         private void Update()
         {
-            bool available = ui.IsVRLayout && ui.IsMenuVisible && tracked.ReadValue<float>() > .5f;
+            bool available = ui.IsVRLayout && ui.IsMenuVisible && tracked.ReadValue<float>() > .5f &&
+                (trackedHand == null || !trackedHand.IsTracked);
             // Keep ray samples and input readers initialized through narration.
             // Only UI participation and the visual follow interactive surfaces.
             ray.enableUIInteraction = available;

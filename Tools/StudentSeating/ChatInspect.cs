@@ -1,0 +1,3 @@
+using System.Linq;using UnityEngine;using UnityEditor;using ClassroomPrototype;
+public static class ChatInspect {public static object Run(){return Object.FindObjectsByType<PlaceholderCharacterMotion>(FindObjectsSortMode.None).Select(m=>{var s=new SerializedObject(m);return new{name=m.name,parent=m.transform.parent.name,role=s.FindProperty("role").enumDisplayNames[s.FindProperty("role").enumValueIndex],speed=s.FindProperty("turnDegreesPerSecond").floatValue,speech=s.FindProperty("speech").objectReferenceValue?.name,dialogue=s.FindProperty("dialogue").objectReferenceValue?.name,facing=s.FindProperty("seatedFacingRoot").objectReferenceValue?.name};}).ToArray();}}
+

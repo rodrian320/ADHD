@@ -237,7 +237,7 @@ namespace ClassroomPrototype
             currentLine = line; lineStarted = false;
             heading.text = message.text = string.Empty;
             aaronPose.SetFrozen(false);
-            aaronPose.SetPose(line.pose);
+            // Pose starts with the displayed subtitle, after the authored pause.
             float speechDuration = line.voice != null ? line.voice.length + Content.audioReadingHoldSeconds :
                 line.seconds > 0 ? line.seconds : Mathf.Max(Content.minimumTextSeconds, line.text.Length / Mathf.Max(1, Content.charactersPerSecond));
             lineDuration = line.pauseBeforeSeconds + speechDuration + line.holdAfterSeconds;
@@ -247,7 +247,10 @@ namespace ClassroomPrototype
         private void StartLineVoice()
         {
             lineStarted = true;
+            aaronPose.BeginLine(currentLine.pose, currentLine.role == ConversationSpeaker.Aaron,
+                currentLine.voice != null ? currentLine.voice.length : Mathf.Max(.1f, lineDuration - currentLine.pauseBeforeSeconds - currentLine.holdAfterSeconds));
             heading.text = currentLine.speaker.ToUpperInvariant(); message.text = currentLine.text;
+            heading.color = SpeakerNameColors.For(currentLine.speaker);
             subtitleTypewriter.Apply(message, 0, lineDuration - currentLine.pauseBeforeSeconds);
             activeVoice = currentLine.role == ConversationSpeaker.Teacher ? teacherVoice : aaronVoice;
             if (currentLine.voice != null)
@@ -262,6 +265,7 @@ namespace ClassroomPrototype
             if (Application.isPlaying && (!IsSequencePlaying || Phase != ConversationPhase.Introduction)) return;
             lineIndex = index; currentLine = line; PhaseElapsed = elapsed;
             heading.text = line == null ? string.Empty : line.speaker.ToUpperInvariant();
+            heading.color = SpeakerNameColors.For(line?.speaker);
             message.text = line == null ? string.Empty : line.text;
             if (line != null) subtitleTypewriter.Apply(message, elapsed,
                 line.voice != null ? line.voice.length : line.seconds);
@@ -292,6 +296,7 @@ namespace ClassroomPrototype
         }
         private void StopVoice()
         {
+            if (aaronPose != null) aaronPose.EndLine();
             if (teacherVoice != null) teacherVoice.Stop();
             if (aaronVoice != null) aaronVoice.Stop();
             activeVoice = null; voicePaused = false;
