@@ -143,6 +143,14 @@ namespace ClassroomPrototype
                 case ConversationPose.Writing:
                     h.x = -21; b.x = -6; l = new Vector3(48, 0, -5); r = new Vector3(60, 0, 7); break;
             }
+            // A single restrained acknowledgement, then retain the authored final pose.
+            if (action == ConversationAction.Nod)
+            {
+                actionElapsed += Time.unscaledDeltaTime;
+                float nodDuration = Mathf.Min(.85f, actionDuration);
+                if (actionElapsed < nodDuration)
+                    h.x -= Mathf.Sin(Mathf.PI * actionElapsed / nodDuration) * 7f;
+            }
             float blend = 1 - Mathf.Exp(-5 * Mathf.Min(Time.unscaledDeltaTime, .05f) / Mathf.Max(.05f, blendSeconds));
             body.localRotation = Quaternion.Slerp(body.localRotation, bodyRest * Quaternion.Euler(b), blend);
             head.localRotation = Quaternion.Slerp(head.localRotation, headRest * Quaternion.Euler(h), blend);

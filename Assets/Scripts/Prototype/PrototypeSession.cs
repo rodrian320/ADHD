@@ -390,7 +390,8 @@ namespace ClassroomPrototype
         }
 
         private string IntroductionWithControls => introductionText.TrimEnd() + "\n\n" +
-            look.IntroductionInstructions + "\n" + presentation.canPauseMessage;
+            "<size=75%><b><color=#426773>" + (look.IsHeadTracked ? "VR controls" : "Desktop controls") +
+            "</color></b></size>\n\n" + look.IntroductionInstructions;
 
         private void OnViewReady()
         {
@@ -421,6 +422,9 @@ namespace ClassroomPrototype
                 sessionPanelGroup.alpha = 1;
             title.text = heading;
             message.text = body;
+            var readingCard = sessionPanel.GetComponentInChildren<ReadingCardLayout>(true);
+            if (readingCard != null)
+                readingCard.SetHeader(paused ? "PAUSED" : heading == introductionTitle ? "01  /  WELCOME" : "OPEN TABS", !paused && heading == introductionTitle);
             primaryLabel.text = action;
             primaryButton.interactable = !(look is ExperienceModeController mode) || mode.IsReady;
             endButton.gameObject.SetActive(canEnd && menus == null);

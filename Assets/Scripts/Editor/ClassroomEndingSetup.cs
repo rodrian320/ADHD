@@ -146,8 +146,8 @@ public static class ClassroomEndingSetup
     {
         const string path = "Assets/Resources/ClassroomEnding.asset";
         var asset = AssetDatabase.LoadAssetAtPath<ExperienceEndingContent>(path); if (asset != null) return asset;
-        asset = ScriptableObject.CreateInstance<ExperienceEndingContent>(); asset.title = "Thank you for taking Aaron's perspective";
-        asset.completedMessage = "You have reached the end of Aaron's classroom story.\n\nAaron represents one possible experience. Different students may experience different difficulties and need different support.";
+        asset = ScriptableObject.CreateInstance<ExperienceEndingContent>(); asset.title = "Thank you for trying OpenTabs!";
+        asset.completedMessage = "Aaron represents one possible experience with ADHD. Other students may have different kinds of difficulties and need other supports.";
         asset.facilitatorPrompt = "For optional discussion: What could you ask before assuming that a student did not try?";
         asset.endLabel = "End Experience"; asset.reviewLabel = "Review Key Ideas"; asset.restartLabel = "Restart Experience";
         asset.backLabel = "Back to end screen"; asset.nextLabel = "Next idea"; asset.finishReviewLabel = "Back to end screen";

@@ -5,6 +5,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR;
 using UnityEngine.XR.Management;
+using UnityEngine.XR.Hands.OpenXR;
+using UnityEngine.XR.OpenXR;
 using CommonUsages = UnityEngine.XR.CommonUsages;
 
 namespace ClassroomPrototype
@@ -17,7 +19,10 @@ namespace ClassroomPrototype
         [SerializeField] private PrototypeSession session;
         [SerializeField, Min(1)] private float connectionTimeout = 12;
         private readonly List<XRDisplaySubsystem> displays = new List<XRDisplaySubsystem>();
+        private readonly List<InputAction> preparedInputs = new List<InputAction>();
         private XRManagerSettings manager;
+        private OpenXRHandSubsystemManager handTrackingManager;
+        private float nextHandTrackingCheck;
         private bool ownsLoader, ready;
         private bool seatCalibrated;
         private float trackingLostSeconds;
@@ -33,8 +38,10 @@ namespace ClassroomPrototype
         public override IEnumerator InitializeView()
         {
             ready = false;
+            nextHandTrackingCheck = 0;
             manager = XRGeneralSettings.Instance != null ? XRGeneralSettings.Instance.Manager : null;
             if (manager == null) { status = "Windows OpenXR settings are missing."; yield break; }
+            PrepareControllerInput();
             // This project initializes XR manually. Adopt an existing session as well,
             // so a previous Editor run cannot leave an unowned loader behind.
             ownsLoader = true;
@@ -60,6 +67,7 @@ namespace ClassroomPrototype
                     // Wait for the Tracked Pose Driver to consume the first valid pose.
                     yield return null;
                     ready = true;
+                    EnsureHandTracking();
                     foreach (var display in displays)
                     {
                         display.displayFocusChanged -= OnDisplayFocusChanged;
@@ -78,6 +86,7 @@ namespace ClassroomPrototype
         public override void ShutdownView()
         {
             ready = false;
+            if (handTrackingManager != null) handTrackingManager.enabled = false;
             foreach (var display in displays) display.displayFocusChanged -= OnDisplayFocusChanged;
             displays.Clear();
             seatCalibrated = false;
@@ -87,6 +96,47 @@ namespace ClassroomPrototype
                 manager.DeinitializeLoader();
             }
             ownsLoader = false;
+            foreach (var action in preparedInputs) action.Disable();
+            preparedInputs.Clear();
+        }
+
+        // OpenXR attaches action bindings when its session starts. UI pointers are
+        // initially inactive and only become visible after the headset is ready;
+        // waiting for their OnEnable leaves inline pose/trigger actions unattached.
+        public void PrepareControllerInput()
+        {
+            if (origin == null) return;
+            foreach (var driver in origin.GetComponentsInChildren<UnityEngine.InputSystem.XR.TrackedPoseDriver>(true))
+            {
+                if (driver.GetComponent<QuestUIPointer>() != null || driver.GetComponent<DeskWritingHand>() != null)
+                    ControllerPoseBindings.Ensure(driver);
+                Prepare(driver.positionInput.action);
+                Prepare(driver.rotationInput.action);
+                Prepare(driver.trackingStateInput.action);
+            }
+            foreach (var pointer in origin.GetComponentsInChildren<QuestUIPointer>(true))
+            {
+                Prepare(pointer.TrackingInput);
+                var ray = pointer.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.XRRayInteractor>();
+                if (ray == null) continue;
+                Prepare(ray.uiPressInput.inputActionPerformed);
+                Prepare(ray.uiPressInput.inputActionValue);
+            }
+            foreach (var hand in origin.GetComponentsInChildren<DeskWritingHand>(true))
+            {
+                Prepare(hand.TrackingInput);
+                var direct = hand.GetComponent<UnityEngine.XR.Interaction.Toolkit.Interactors.XRDirectInteractor>();
+                if (direct == null) continue;
+                Prepare(direct.selectInput.inputActionPerformed);
+                Prepare(direct.selectInput.inputActionValue);
+            }
+        }
+
+        private void Prepare(InputAction action)
+        {
+            if (action == null || action.enabled) return;
+            action.Enable();
+            if (!preparedInputs.Contains(action)) preparedInputs.Add(action);
         }
 
         // System overlays can take XR focus while the headset remains tracked.
@@ -130,9 +180,34 @@ namespace ClassroomPrototype
             seatCalibrated = true;
         }
 
+        private void EnsureHandTracking()
+        {
+            // Hand creation can arrive after the manually started OpenXR loader.
+            // Recover both the subsystem and its joint updater through the XR Hands owner.
+            if (manager == null || manager.activeLoader == null || !ready ||
+                !OpenXRRuntime.IsExtensionEnabled(HandTracking.extensionString)) return;
+            var feature = OpenXRSettings.Instance.GetFeature<HandTracking>();
+            if (feature == null || !feature.enabled) return;
+            if (HandTracking.subsystem != null && HandTracking.subsystem.running) return;
+            HandTracking.EnsureSubsystemInitialized();
+            if (HandTracking.subsystem == null) return;
+            if (handTrackingManager == null)
+                handTrackingManager = gameObject.AddComponent<OpenXRHandSubsystemManager>();
+            if (!HandTracking.subsystem.running)
+            {
+                handTrackingManager.enabled = false;
+                handTrackingManager.enabled = true;
+            }
+        }
+
         private void Update()
         {
             if (!ready) return;
+            if (Time.unscaledTime >= nextHandTrackingCheck)
+            {
+                nextHandTrackingCheck = Time.unscaledTime + 1;
+                EnsureHandTracking();
+            }
             if (Keyboard.current != null)
             {
                 if (Keyboard.current.rKey.wasPressedThisFrame) Recenter();

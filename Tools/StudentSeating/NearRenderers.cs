@@ -1,1 +1,0 @@
-return UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.Renderer>().Where(r=>r.gameObject.scene.IsValid()&&r.enabled&&r.gameObject.activeInHierarchy&&r.bounds.Contains(new UnityEngine.Vector3(0,.9f,-.5f))).Select(r=>new{r.name,parent=r.transform.parent.name,mats=r.sharedMaterials.Select(m=>m?m.name:"MISSING").ToArray()}).ToArray();

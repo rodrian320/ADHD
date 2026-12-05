@@ -31,10 +31,18 @@ namespace ClassroomPrototype
     {
         public ExperienceFlowController.FlowStage firstAfterClassroom;
         public ExperienceFlowController.FlowStage openingStage;
+        [Tooltip("Temporary story-only version: show the ending before any quiz or reflection. Disable to restore the full flow; all chapter links and content are retained.")]
+        public bool endBeforeQuiz;
         [HideInInspector] public int designRevision;
         public ExperienceFlowStep[] steps = Array.Empty<ExperienceFlowStep>();
         public FlowStageLabel[] labels = Array.Empty<FlowStageLabel>();
         public ExperienceFlowStep Get(ExperienceFlowController.FlowStage stage) => steps == null ? null : Array.Find(steps, step => step != null && step.stage == stage);
+        public ExperienceFlowController.FlowStage ResolveStage(ExperienceFlowController.FlowStage stage)
+        {
+            var step = Get(stage);
+            return endBeforeQuiz && step != null && (step.kind == FlowStepKind.Quiz || step.kind == FlowStepKind.Reflection)
+                ? ExperienceFlowController.FlowStage.Completed : stage;
+        }
         public string LabelFor(ExperienceFlowController.FlowStage stage)
         {
             var label = labels == null ? null : Array.Find(labels, item => item != null && item.stage == stage);

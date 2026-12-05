@@ -195,12 +195,18 @@ namespace ClassroomPrototype
         private void PositionThoughts()
         {
             if (thoughtPanel == null || layout.thoughtAvoidanceOffsets == null || layout.thoughtAvoidanceOffsets.Length == 0) return;
+            var stack = thoughtPanel.GetComponentInParent<SubtitleStackLayout>();
+            bool stacked = stack != null && stack.isActiveAndEnabled;
             Vector2 best = thoughtReadingPosition;
+            if (stacked) best.y = thoughtPanel.anchoredPosition.y;
             int bestOverlaps = int.MaxValue;
             float nearest = float.PositiveInfinity;
             foreach (var offset in layout.thoughtAvoidanceOffsets)
             {
                 Vector2 candidate = thoughtReadingPosition + offset;
+                // The shared stack owns vertical clearance; target avoidance may
+                // still choose a horizontal offset without sliding into the lecture.
+                if (stacked) candidate.y = thoughtPanel.anchoredPosition.y;
                 int overlaps = 0;
                 foreach (var target in thoughtProtectedTargets)
                     if (ThoughtCovers(target, candidate)) overlaps++;

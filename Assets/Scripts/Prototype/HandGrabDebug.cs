@@ -28,6 +28,7 @@ namespace ClassroomPrototype
         private string[] previous;
         private float nextRefresh;
         private float nextSpatialLog;
+        private float nextWritingLog;
         public string LogPath { get; private set; }
         public bool PanelVisible => showPanel;
 
@@ -72,7 +73,7 @@ namespace ClassroomPrototype
         public void Snapshot()
         {
             if (!Application.isPlaying) return;
-            for (int i = 0; i < hands.Length; i++) Record("SNAPSHOT " + Report(hands[i], out _) + SpatialReport(hands[i]));
+            for (int i = 0; i < hands.Length; i++) Record("SNAPSHOT " + Report(hands[i], out _) + SpatialReport(hands[i]) + "|" + writing.WritingDiagnostic);
         }
 
         private void LateUpdate()
@@ -91,6 +92,11 @@ namespace ClassroomPrototype
             // Five samples per second; numeric motion does not flood the transition log.
             if (Time.unscaledTime < nextRefresh) return;
             nextRefresh = Time.unscaledTime + .2f;
+            if (writing.IsHeld && Time.unscaledTime >= nextWritingLog)
+            {
+                nextWritingLog = Time.unscaledTime + .5f;
+                Record(writing.WritingDiagnostic);
+            }
             if (heading != null) heading.text = "HAND / PEN DEBUG     F8 hide   F9 snapshot\n" + writing.AvailabilityStatus;
             bool spatialSample = Time.unscaledTime >= nextSpatialLog;
             if (spatialSample) nextSpatialLog = Time.unscaledTime + 2f;
@@ -241,3 +247,4 @@ namespace ClassroomPrototype
         }
     }
 }
+

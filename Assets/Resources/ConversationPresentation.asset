@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: ConversationPresentation
   m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ConversationPresentationProfile
   readableRevision: 12
-  dialogueMin: {x: 0.1, y: 0.025}
-  dialogueMax: {x: 0.9, y: 0.3}
+  panelOpacity: 0.84
+  dialogueMin: {x: 0.1, y: 0.015}
+  dialogueMax: {x: 0.9, y: 0.26}
   informationMin: {x: 0.05, y: 0.065}
   informationMax: {x: 0.95, y: 0.935}
-  choiceMin: {x: 0.05, y: 0.02}
-  choiceMax: {x: 0.95, y: 0.29}
+  choiceMin: {x: 0.12, y: 0.025}
+  choiceMax: {x: 0.88, y: 0.465}

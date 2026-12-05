@@ -19,7 +19,7 @@ namespace ClassroomPrototype
         public void SetAvailable(bool value)
         {
             available = value;
-            bool ready = value && tracked.ReadValue<float>() > .5f && (trackedHand == null || !trackedHand.IsTracked);
+            bool ready = value && tracked.ReadValue<float>() > .5f;
             interactor.enabled = ready;
             cue.enabled = ready && !interactor.hasSelection && Vector3.Distance(transform.position, pencil.position) < .25f;
         }

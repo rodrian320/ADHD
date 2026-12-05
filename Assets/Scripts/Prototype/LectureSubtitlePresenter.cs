@@ -31,8 +31,8 @@ namespace ClassroomPrototype
                 return;
             }
             SentenceIndex = index;
-            speaker.text = index >= 0 ? content.lines[index].speaker : string.Empty;
-            speaker.color = SpeakerNameColors.For(speaker.text);
+            speaker.text = index >= 0 ? content.lines[index].speaker.ToUpperInvariant() : string.Empty;
+            speaker.color = new Color32(142, 232, 207, 255);
             text.text = index >= 0 ? content.lines[index].text : string.Empty;
             if (index >= 0) Reveal(index);
         }

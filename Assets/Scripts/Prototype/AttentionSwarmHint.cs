@@ -56,7 +56,7 @@ namespace ClassroomPrototype
             meshRenderer.lightProbeUsage = LightProbeUsage.Off;
             meshRenderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
             meshRenderer.enabled = false;
-            int count = Mathf.Clamp(particleCount, 16, 96) + 32;
+            int count = Mathf.Clamp(particleCount, 16, 96);
             vertices = new Vector3[count * 4];
             colors = new Color[count * 4];
             var uv = new Vector2[count * 4];
@@ -153,7 +153,7 @@ namespace ClassroomPrototype
             Vector3 across = -right * flowDirection.y + up * flowDirection.x;
             float angle = target != null ? Vector3.Angle(camera.transform.forward, target.position - camera.transform.position) : 180;
             float streamOpacity = Mathf.Lerp(.3f, 1, Mathf.SmoothStep(0, 1, Mathf.InverseLerp(20, 38, angle)));
-            for (int i = 0; i < vertices.Length / 4 - 32; i++)
+            for (int i = 0; i < vertices.Length / 4; i++)
             {
                 float seed = i * 2.399963f;
                 // Broad, curved streams suggest a direction without outlining an arrow icon.
@@ -173,25 +173,10 @@ namespace ClassroomPrototype
                 int v = i * 4;
                 vertices[v] = p - r - u; vertices[v + 1] = p + r - u;
                 vertices[v + 2] = p + r + u; vertices[v + 3] = p - r + u;
-                Color tint = Color.Lerp(new Color(1, .58f, .08f), new Color(1, .96f, .64f), (i % 7) / 6f);
+                Color tint = Color.Lerp(new Color(.04f, .35f, 1f), new Color(.3f, .8f, 1f), (i % 7) / 6f);
                 float edgeFade = Mathf.SmoothStep(0, 1, phase / .06f) * Mathf.SmoothStep(0, 1, (1 - phase) / .06f);
                 tint.a = alpha * streamOpacity * edgeFade * Mathf.Lerp(.55f, 1, 1 - Mathf.Abs(drift));
                 colors[v] = colors[v + 1] = colors[v + 2] = colors[v + 3] = tint;
-            }
-            // A slow, world-depth halo identifies the source without strobing or camera motion.
-            float haloAlpha = alpha * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(28, 42, angle)));
-            float pulse = .86f + .14f * Mathf.Sin(elapsed * Mathf.PI * 2 / 1.8f);
-            float haloRadius = distance * .105f * (1 + .025f * Mathf.Sin(elapsed * 3.49f));
-            int first = vertices.Length / 4 - 32;
-            for (int i = 0; i < 32; i++)
-            {
-                float a = i * Mathf.PI * 2 / 32;
-                Vector3 p = center + (right * Mathf.Cos(a) + up * Mathf.Sin(a)) * haloRadius;
-                Vector3 r = right * distance * .014f, u = up * distance * .014f;
-                int v = (first + i) * 4;
-                vertices[v] = p-r-u; vertices[v+1] = p+r-u; vertices[v+2] = p+r+u; vertices[v+3] = p-r+u;
-                Color tint = new Color(1, .82f, .12f, haloAlpha * pulse);
-                colors[v] = colors[v+1] = colors[v+2] = colors[v+3] = tint;
             }
             mesh.vertices = vertices;
             mesh.colors = colors;
@@ -208,4 +193,6 @@ namespace ClassroomPrototype
         }
     }
 }
+
+
 

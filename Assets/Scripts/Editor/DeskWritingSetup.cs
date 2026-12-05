@@ -80,6 +80,7 @@ public static class DeskWritingSetup
         driver.positionInput = new InputActionProperty(new InputAction(hand + " pen position", InputActionType.Value, device + "pointerPosition", expectedControlType: "Vector3"));
         driver.rotationInput = new InputActionProperty(new InputAction(hand + " pen rotation", InputActionType.Value, device + "pointerRotation", expectedControlType: "Quaternion"));
         driver.trackingStateInput = new InputActionProperty(new InputAction(hand + " pen tracking", InputActionType.Value, device + "trackingState", expectedControlType: "Integer"));
+        ControllerPoseBindings.Ensure(driver);
         var sphere = Get<SphereCollider>(root); sphere.radius = .095f; sphere.isTrigger = true;
         var direct = Get<XRDirectInteractor>(root);
         direct.improveAccuracyWithSphereCollider = true;

@@ -6,7 +6,7 @@ namespace ClassroomPrototype
     public enum ConversationPose { Neutral, Hesitant, Withdrawn, Relieved, Writing }
     public enum ConversationSpeaker { Aaron, Teacher }
     public enum ConversationMode { Choice, Linear }
-    public enum ConversationAction { None, ReturnToPage, Leave }
+    public enum ConversationAction { None, ReturnToPage, Leave, Nod }
 
     [Serializable]
     public sealed class ConversationLine
@@ -59,13 +59,13 @@ namespace ClassroomPrototype
 
         public bool Validate(out string reason)
         {
-            reason = "A conversation needs an ID, introduction and exactly two responses.";
+            reason = "A conversation needs an ID, introduction and two to four responses.";
             if (string.IsNullOrWhiteSpace(conversationId) || introduction == null || introduction.Length == 0)
                 return false;
             foreach (var line in introduction) if (!ValidLine(line)) return false;
             if (introductionSequence != null && !introductionSequence.Validate(this, out reason)) return false;
             if (mode == ConversationMode.Linear) { reason = string.Empty; return true; }
-            if (responses == null || responses.Length != 2) return false;
+            if (responses == null || responses.Length < 2 || responses.Length > 4) return false;
             bool canContinue = false, canReplay = false;
             for (int i = 0; i < responses.Length; i++)
             {
@@ -73,7 +73,9 @@ namespace ClassroomPrototype
                 reason = "Each response needs a unique ID, text, consequence and explanation.";
                 if (response == null || string.IsNullOrWhiteSpace(response.id) || string.IsNullOrWhiteSpace(response.text) ||
                     response.consequence == null || response.consequence.Length == 0 || string.IsNullOrWhiteSpace(response.explanationTitle) ||
-                    string.IsNullOrWhiteSpace(response.explanation) || (i > 0 && responses[0].id == response.id)) return false;
+                    string.IsNullOrWhiteSpace(response.explanation)) return false;
+                for (int previous = 0; previous < i; previous++)
+                    if (responses[previous].id == response.id) return false;
                 foreach (var line in response.consequence) if (!ValidLine(line)) return false;
                 canContinue |= response.allowsProgress;
                 canReplay |= !response.allowsProgress;

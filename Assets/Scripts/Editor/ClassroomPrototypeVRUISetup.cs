@@ -99,6 +99,7 @@ public static class ClassroomPrototypeVRUISetup
         driver.positionInput = new InputActionProperty(new InputAction(name + " position", InputActionType.Value, device + "pointerPosition", expectedControlType: "Vector3"));
         driver.rotationInput = new InputActionProperty(new InputAction(name + " rotation", InputActionType.Value, device + "pointerRotation", expectedControlType: "Quaternion"));
         driver.trackingStateInput = new InputActionProperty(new InputAction(name + " tracking", InputActionType.Value, device + "trackingState", expectedControlType: "Integer"));
+        ControllerPoseBindings.Ensure(driver);
         var ray = GetOrAdd<XRRayInteractor>(root);
         ray.interactionManager = manager;
         ray.lineType = XRRayInteractor.LineType.StraightLine;

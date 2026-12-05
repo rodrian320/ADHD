@@ -41,6 +41,8 @@ public static class VerifyDeskWriting {
     for(int i=0;i<40;i++){var point=activity.PaperCenter+new Vector3(-.1f+i*.005f,0,.06f*Mathf.Sin(i*.3f));screen=camera.WorldToScreenPoint(point);InputSystem.QueueStateEvent(mouse,new MouseState{position=screen}.WithButton(MouseButton.Right));await Task.Delay(20);}
     int strokes=activity.InkSegments;Check(strokes>15,"Desktop paper has no ink");Capture(camera,"Desktop-Writing");
     InputSystem.QueueStateEvent(mouse,new MouseState{position=screen});await Task.Delay(100);Check(!activity.IsHeld,"Desktop release failed");
+    // The final input sample is painted in LateUpdate; snapshot after release has settled.
+    strokes=activity.InkSegments;
     session.PauseSession();await Task.Delay(100);int paused=activity.InkSegments;
     InputSystem.QueueStateEvent(mouse,new MouseState{position=screen}.WithButton(MouseButton.Right));await Task.Delay(150);Check(!activity.IsHeld&&activity.InkSegments==paused,"Pause permitted writing");
     InputSystem.QueueStateEvent(mouse,new MouseState{position=screen});session.BeginOrResume();await Task.Delay(150);Check(activity.InkSegments==strokes,"Resume lost paper");
@@ -69,8 +71,38 @@ public static class VerifyDeskWriting {
     Pose(pair.Item1,hand.transform.parent,activity.Pencil.position,Quaternion.identity);await Task.Delay(250);
     Grip(pair.Item1,true);await Task.Delay(250);Check(activity.IsHeld&&direct.hasSelection,pair.Item2+" grip did not grab pen; hover="+direct.hasHover);
     var rotation=Quaternion.LookRotation(Vector3.down,Vector3.forward);
-    for(int i=0;i<40;i++){var tip=activity.PaperCenter+new Vector3(-.09f+i*.004f,.001f,.045f*Mathf.Sin(i*.25f));Pose(pair.Item1,hand.transform.parent,tip-rotation*new Vector3(0,0,.139f),rotation);await Task.Delay(25);}
+    // Derive the tip-to-grip offset from the actual pen; the seated grip changed.
+    var tipFromGrip=activity.Pencil.InverseTransformPoint(activity.Tip)-activity.GrabInteractable.attachTransform.localPosition;
+    for(int i=0;i<40;i++){var tip=activity.PaperCenter+new Vector3(-.09f+i*.004f,.001f,.045f*Mathf.Sin(i*.25f));Pose(pair.Item1,hand.transform.parent,tip-rotation*tipFromGrip,rotation);await Task.Delay(25);}
     Check(activity.InkSegments>10,pair.Item2+" has no ink");
+    var texture=(Texture2D)activity.transform.Find("Writable paper surface").GetComponent<Renderer>().sharedMaterial.GetTexture("_BaseMap");
+    Check(texture.GetPixels32().Count(c=>c.r<100)>30,"Ink counter changed but texture has no visible marks");
+    Check(activity.IsWriting,"Tip contact not detected");
+    await Task.Delay(200);int settled=activity.InkSegments;await Task.Delay(200);
+    Check(activity.InkSegments==settled,"Stationary pen keeps redrawing texture");
+    var raised=activity.PaperCenter+new Vector3(.07f,.05f,0);
+    Pose(pair.Item1,hand.transform.parent,raised-rotation*tipFromGrip,rotation);await Task.Delay(180);
+    Check(!activity.IsWriting,"Lifted pen still writing");int lifted=activity.InkSegments;
+    Pose(pair.Item1,hand.transform.parent,raised+Vector3.right*.02f-rotation*tipFromGrip,rotation);await Task.Delay(180);
+    Check(activity.InkSegments==lifted,"Air movement left ink");
+    // Two contact dots separated by an airborne move must not be joined.
+    var dotA=activity.PaperCenter+new Vector3(-.025f,.001f,.12f);
+    var dotB=activity.PaperCenter+new Vector3(.025f,.001f,.12f);
+    Pose(pair.Item1,hand.transform.parent,dotA+Vector3.up*.05f-rotation*tipFromGrip,rotation);await Task.Delay(150);
+    Pose(pair.Item1,hand.transform.parent,dotA-rotation*tipFromGrip,rotation);await Task.Delay(150);
+    Pose(pair.Item1,hand.transform.parent,dotA+Vector3.up*.05f-rotation*tipFromGrip,rotation);await Task.Delay(150);
+    Pose(pair.Item1,hand.transform.parent,dotB+Vector3.up*.05f-rotation*tipFromGrip,rotation);await Task.Delay(150);
+    Pose(pair.Item1,hand.transform.parent,dotB-rotation*tipFromGrip,rotation);await Task.Delay(150);
+    Check(texture.GetPixel(256,Mathf.RoundToInt((.12f/.43f+.5f)*511)).r>.7f,"Lifted stroke connected across the gap");
+    var under=activity.PaperCenter+Vector3.down*.04f;
+    Pose(pair.Item1,hand.transform.parent,under-rotation*tipFromGrip,rotation);await Task.Delay(180);
+    Check(!activity.IsWriting,"Pen under paper still writing");
+    var outside=activity.PaperCenter+new Vector3(.3f,.001f,0);
+    Pose(pair.Item1,hand.transform.parent,outside-rotation*tipFromGrip,rotation);await Task.Delay(180);
+    Check(!activity.IsWriting,"Pen outside paper still writing");
+    var horizontal=Quaternion.LookRotation(Vector3.up,Vector3.forward);
+    Pose(pair.Item1,hand.transform.parent,activity.PaperCenter-horizontal*tipFromGrip,horizontal);await Task.Delay(180);
+    Check(!activity.IsWriting,"Upward-pointing pen still writing");
     Grip(pair.Item1,false);await Task.Delay(150);Check(!activity.IsHeld,"Grip release failed");
     activity.PutBack();await Task.Delay(100);
    }
@@ -80,7 +112,8 @@ public static class VerifyDeskWriting {
    InputSystem.QueueDeltaStateEvent(right.GetChildControl<ButtonControl>("isTracked"),0f);await Task.Delay(150);Check(!activity.IsHeld,"Tracking loss retained selection");Grip(right,false);
    session.PauseSession();await Task.Delay(100);Check(!activity.IsHeld&&activity.InkSegments==ink,"Pause failed");session.BeginOrResume();await Task.Delay(100);
    Check(!UnityEngine.Object.FindObjectsByType<QuestUIPointer>(FindObjectsSortMode.None).Any(p=>p.GetComponent<LineRenderer>().enabled),"Desk interaction exposed menu rays");
-   string result="PASS: both simulated tracked controllers grab through XRI grip input, write, release; tracking loss releases; pause retains ink; classroom UI rays stay hidden. Physical Quest reach and handwriting feel require wearer testing.";File.WriteAllText(Output+"VR.txt",result);return result;
+   string result="PASS: both simulated tracked controllers grab through XRI grip input, write visible texture ink, release; stationary pen avoids redraw; lift breaks strokes; airborne, below-page, outside-page and sideways poses do not write; tracking loss releases; pause retains ink; classroom UI rays stay hidden. Physical Quest reach and handwriting feel require wearer testing.";File.WriteAllText(Output+"VR.txt",result);return result;
   }finally{if(left!=null)InputSystem.RemoveDevice(left);if(right!=null)InputSystem.RemoveDevice(right);InputSystem.settings=oldSettings;UnityEngine.Object.Destroy(clone);Find<ExperienceFlowController>().RestartExperience();await Switch(mode,original,false);UnityEngine.Object.Destroy(head);}
  }
 }
+

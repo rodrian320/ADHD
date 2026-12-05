@@ -27,10 +27,9 @@ MonoBehaviour:
     optional: 1
     options:
     - id: hidden_difficulties
-      text: I understood that his behaviour could involve difficulties that were
-        not visible.
+      text: "I noticed there could be difficulties I couldn\u2019t see."
     - id: try_harder
-      text: I still believe he mainly needed to try harder.
+      text: I still think he mainly needed to try harder.
     - id: no_difference
       text: I did not notice a difference.
     - id: unsure

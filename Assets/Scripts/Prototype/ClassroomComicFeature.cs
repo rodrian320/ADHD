@@ -8,6 +8,11 @@ namespace ClassroomPrototype
     {
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
         {
+            // The Link stereo color-copy path can return black while depth remains valid,
+            // leaving only the comic edge lines. Keep the XR scene's original color pass.
+            // This does not affect object-local attention outlines or the tracked camera pose.
+            if (renderingData.cameraData.xr.enabled || renderingData.cameraData.camera.stereoEnabled)
+                return;
             var look = ClassroomComicLook.Active;
             if (look == null || !look.isActiveAndEnabled || look.style == ClassroomComicLook.LookStyle.Original || passMaterial == null) return;
             float strength = look.strength;

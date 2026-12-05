@@ -44,8 +44,9 @@ namespace ClassroomPrototype
 
         private void Update()
         {
-            bool available = ui.IsVRLayout && ui.IsMenuVisible && tracked.ReadValue<float>() > .5f &&
-                (trackedHand == null || !trackedHand.IsTracked);
+            // Hands and controllers can be reported simultaneously by Quest Link.
+            // A tracked hand must never veto a tracked controller's UI input.
+            bool available = ui.IsVRLayout && ui.IsMenuVisible && tracked.ReadValue<float>() > .5f;
             // Keep ray samples and input readers initialized through narration.
             // Only UI participation and the visual follow interactive surfaces.
             ray.enableUIInteraction = available;

@@ -45,6 +45,7 @@ namespace ClassroomPrototype
         public GameObject CompletionPanel => completionPanel;
         private bool CanReflect => Phase == EndingPhase.Reflection && session.CanInteractWithFlow;
         private bool CanUseCompletion => session.IsCompletionMenuOpen && !session.IsDeveloperMenuOpen;
+        private bool StoryOnly => flow != null && flow.Definition != null && flow.Definition.endBeforeQuiz;
         private void OnEnable()
         {
             session.FlowStepExited += Stop; session.SessionEnded += Stop; session.SessionStarted += Stop;
@@ -132,8 +133,19 @@ namespace ClassroomPrototype
         private void RenderSelection()
         {
             var q = reflection.questions[QuestionIndex];
-            for (int i = 0; i < q.options.Length; i++) answerButtons[i].GetComponentInChildren<TMP_Text>(true).text =
-                selection.Contains(i) ? string.Format(reflection.selectedOptionFormat, q.options[i].text) : q.options[i].text;
+            for (int i = 0; i < q.options.Length; i++)
+            {
+                var option = answerButtons[i].GetComponent<AnswerOptionView>();
+                if (option != null)
+                {
+                    option.Label.text = q.options[i].text;
+                    option.SetSelected(selection.Contains(i));
+                }
+                else answerButtons[i].GetComponentInChildren<TMP_Text>(true).text =
+                    selection.Contains(i) ? string.Format(reflection.selectedOptionFormat, q.options[i].text) : q.options[i].text;
+            }
+            for (int i = 0; i < answerButtons.Length; i++)
+                answerButtons[i].GetComponent<UIButtonOutline>()?.SetSelected(selection.Contains(i) && answerButtons[i].GetComponent<AnswerOptionView>() == null);
             nextButton.interactable = selection.Count > 0 || q.optional;
         }
         public void ShowCompletion()
@@ -143,7 +155,7 @@ namespace ClassroomPrototype
         }
         public void OpenReview()
         {
-            if (!CanUseCompletion || Phase != EndingPhase.Completion) return;
+            if (!CanUseCompletion || Phase != EndingPhase.Completion || StoryOnly) return;
             reviewIndex = 0; Phase = EndingPhase.Review; RenderCompletion();
         }
         public void NextReview()
@@ -168,9 +180,11 @@ namespace ClassroomPrototype
         {
             bool reviewing = Phase == EndingPhase.Review, ended = Phase == EndingPhase.Ended;
             completionTitle.text = reviewing ? ending.ideas[reviewIndex].title : ended ? ending.endedTitle : ending.title;
-            completionMessage.text = reviewing ? ending.ideas[reviewIndex].explanation : ended ? ending.endedMessage : ending.completedMessage + "\n\n" + ending.facilitatorPrompt;
-            completionProgress.text = reviewing ? string.Format(ending.reviewProgressFormat, reviewIndex + 1, ending.ideas.Length) : string.Empty;
-            endButton.gameObject.SetActive(!reviewing && !ended); reviewButton.gameObject.SetActive(!reviewing && !ended);
+            completionMessage.text = reviewing ? ending.ideas[reviewIndex].explanation : ended ? ending.endedMessage : ending.completedMessage;
+            completionProgress.text = reviewing ? "09  /  " + string.Format(ending.reviewProgressFormat, reviewIndex + 1, ending.ideas.Length).ToUpperInvariant() : ended ? "OPEN TABS" : StoryOnly ? "CLASSROOM STORY COMPLETE" : "10  /  CLASSROOM STORY COMPLETE";
+            var readingCard = completionPanel.GetComponentInChildren<ReadingCardLayout>(true);
+            if (readingCard != null) readingCard.SetHeader(completionProgress.text, !reviewing && !ended);
+            endButton.gameObject.SetActive(!reviewing && !ended); reviewButton.gameObject.SetActive(!reviewing && !ended && !StoryOnly);
             restartButton.gameObject.SetActive(!reviewing); backButton.gameObject.SetActive(reviewing); reviewNextButton.gameObject.SetActive(reviewing);
             endLabel.text = ending.endLabel; reviewLabel.text = ending.reviewLabel; restartLabel.text = ending.restartLabel; backLabel.text = ending.backLabel;
             reviewNextLabel.text = reviewIndex + 1 == ending.ideas.Length ? ending.finishReviewLabel : ending.nextLabel;

@@ -1,0 +1,470 @@
+{
+  "source": "Conversation2.mp3",
+  "duration": 22.98775,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.14,
+      "text": " It sounds like figuring out where to begin was the hardest part.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.22,
+          "word": " It"
+        },
+        {
+          "start": 0.22,
+          "end": 0.44,
+          "word": " sounds"
+        },
+        {
+          "start": 0.44,
+          "end": 0.68,
+          "word": " like"
+        },
+        {
+          "start": 0.68,
+          "end": 1.06,
+          "word": " figuring"
+        },
+        {
+          "start": 1.06,
+          "end": 1.32,
+          "word": " out"
+        },
+        {
+          "start": 1.32,
+          "end": 1.6,
+          "word": " where"
+        },
+        {
+          "start": 1.6,
+          "end": 1.82,
+          "word": " to"
+        },
+        {
+          "start": 1.82,
+          "end": 2.14,
+          "word": " begin"
+        },
+        {
+          "start": 2.14,
+          "end": 2.36,
+          "word": " was"
+        },
+        {
+          "start": 2.36,
+          "end": 2.5,
+          "word": " the"
+        },
+        {
+          "start": 2.5,
+          "end": 2.78,
+          "word": " hardest"
+        },
+        {
+          "start": 2.78,
+          "end": 3.14,
+          "word": " part."
+        }
+      ]
+    },
+    {
+      "start": 3.66,
+      "end": 5.0,
+      "text": " We can choose the first step together.",
+      "words": [
+        {
+          "start": 3.66,
+          "end": 3.78,
+          "word": " We"
+        },
+        {
+          "start": 3.78,
+          "end": 3.92,
+          "word": " can"
+        },
+        {
+          "start": 3.92,
+          "end": 4.1,
+          "word": " choose"
+        },
+        {
+          "start": 4.1,
+          "end": 4.28,
+          "word": " the"
+        },
+        {
+          "start": 4.28,
+          "end": 4.44,
+          "word": " first"
+        },
+        {
+          "start": 4.44,
+          "end": 4.66,
+          "word": " step"
+        },
+        {
+          "start": 4.66,
+          "end": 5.0,
+          "word": " together."
+        }
+      ]
+    },
+    {
+      "start": 5.5,
+      "end": 7.58,
+      "text": " Do we have to do the whole thing right now?",
+      "words": [
+        {
+          "start": 5.5,
+          "end": 5.54,
+          "word": " Do"
+        },
+        {
+          "start": 5.54,
+          "end": 5.7,
+          "word": " we"
+        },
+        {
+          "start": 5.7,
+          "end": 6.0,
+          "word": " have"
+        },
+        {
+          "start": 6.0,
+          "end": 6.18,
+          "word": " to"
+        },
+        {
+          "start": 6.18,
+          "end": 6.3,
+          "word": " do"
+        },
+        {
+          "start": 6.3,
+          "end": 6.44,
+          "word": " the"
+        },
+        {
+          "start": 6.44,
+          "end": 6.76,
+          "word": " whole"
+        },
+        {
+          "start": 6.76,
+          "end": 7.0,
+          "word": " thing"
+        },
+        {
+          "start": 7.0,
+          "end": 7.22,
+          "word": " right"
+        },
+        {
+          "start": 7.22,
+          "end": 7.58,
+          "word": " now?"
+        }
+      ]
+    },
+    {
+      "start": 7.98,
+      "end": 10.1,
+      "text": " Let's just figure out one small step first.",
+      "words": [
+        {
+          "start": 7.98,
+          "end": 8.22,
+          "word": " Let's"
+        },
+        {
+          "start": 8.22,
+          "end": 8.34,
+          "word": " just"
+        },
+        {
+          "start": 8.34,
+          "end": 8.54,
+          "word": " figure"
+        },
+        {
+          "start": 8.54,
+          "end": 8.8,
+          "word": " out"
+        },
+        {
+          "start": 8.8,
+          "end": 9.14,
+          "word": " one"
+        },
+        {
+          "start": 9.14,
+          "end": 9.46,
+          "word": " small"
+        },
+        {
+          "start": 9.46,
+          "end": 9.72,
+          "word": " step"
+        },
+        {
+          "start": 9.72,
+          "end": 10.1,
+          "word": " first."
+        }
+      ]
+    },
+    {
+      "start": 10.62,
+      "end": 11.34,
+      "text": " What feels manageable?",
+      "words": [
+        {
+          "start": 10.62,
+          "end": 10.76,
+          "word": " What"
+        },
+        {
+          "start": 10.76,
+          "end": 10.96,
+          "word": " feels"
+        },
+        {
+          "start": 10.96,
+          "end": 11.34,
+          "word": " manageable?"
+        }
+      ]
+    },
+    {
+      "start": 11.96,
+      "end": 13.68,
+      "text": " I guess I could read the first question.",
+      "words": [
+        {
+          "start": 11.96,
+          "end": 12.04,
+          "word": " I"
+        },
+        {
+          "start": 12.04,
+          "end": 12.44,
+          "word": " guess"
+        },
+        {
+          "start": 12.44,
+          "end": 12.66,
+          "word": " I"
+        },
+        {
+          "start": 12.66,
+          "end": 12.78,
+          "word": " could"
+        },
+        {
+          "start": 12.78,
+          "end": 12.94,
+          "word": " read"
+        },
+        {
+          "start": 12.94,
+          "end": 13.12,
+          "word": " the"
+        },
+        {
+          "start": 13.12,
+          "end": 13.32,
+          "word": " first"
+        },
+        {
+          "start": 13.32,
+          "end": 13.68,
+          "word": " question."
+        }
+      ]
+    },
+    {
+      "start": 14.22,
+      "end": 15.96,
+      "text": " Okay, what could you do after that?",
+      "words": [
+        {
+          "start": 14.22,
+          "end": 14.44,
+          "word": " Okay,"
+        },
+        {
+          "start": 14.88,
+          "end": 15.08,
+          "word": " what"
+        },
+        {
+          "start": 15.08,
+          "end": 15.22,
+          "word": " could"
+        },
+        {
+          "start": 15.22,
+          "end": 15.32,
+          "word": " you"
+        },
+        {
+          "start": 15.32,
+          "end": 15.44,
+          "word": " do"
+        },
+        {
+          "start": 15.44,
+          "end": 15.64,
+          "word": " after"
+        },
+        {
+          "start": 15.64,
+          "end": 15.96,
+          "word": " that?"
+        }
+      ]
+    },
+    {
+      "start": 16.3,
+      "end": 18.52,
+      "text": " Maybe write down a couple of my ideas?",
+      "words": [
+        {
+          "start": 16.3,
+          "end": 16.54,
+          "word": " Maybe"
+        },
+        {
+          "start": 16.54,
+          "end": 16.98,
+          "word": " write"
+        },
+        {
+          "start": 16.98,
+          "end": 17.26,
+          "word": " down"
+        },
+        {
+          "start": 17.26,
+          "end": 17.46,
+          "word": " a"
+        },
+        {
+          "start": 17.46,
+          "end": 17.74,
+          "word": " couple"
+        },
+        {
+          "start": 17.74,
+          "end": 17.94,
+          "word": " of"
+        },
+        {
+          "start": 17.94,
+          "end": 18.14,
+          "word": " my"
+        },
+        {
+          "start": 18.14,
+          "end": 18.52,
+          "word": " ideas?"
+        }
+      ]
+    },
+    {
+      "start": 19.12,
+      "end": 19.64,
+      "text": " I don't know.",
+      "words": [
+        {
+          "start": 19.12,
+          "end": 19.28,
+          "word": " I"
+        },
+        {
+          "start": 19.28,
+          "end": 19.38,
+          "word": " don't"
+        },
+        {
+          "start": 19.38,
+          "end": 19.64,
+          "word": " know."
+        }
+      ]
+    },
+    {
+      "start": 20.0,
+      "end": 20.14,
+      "text": " Great!",
+      "words": [
+        {
+          "start": 20.0,
+          "end": 20.14,
+          "word": " Great!"
+        }
+      ]
+    },
+    {
+      "start": 20.54,
+      "end": 21.68,
+      "text": " That's enough for a first step.",
+      "words": [
+        {
+          "start": 20.54,
+          "end": 20.78,
+          "word": " That's"
+        },
+        {
+          "start": 20.78,
+          "end": 20.94,
+          "word": " enough"
+        },
+        {
+          "start": 20.94,
+          "end": 21.14,
+          "word": " for"
+        },
+        {
+          "start": 21.14,
+          "end": 21.2,
+          "word": " a"
+        },
+        {
+          "start": 21.2,
+          "end": 21.38,
+          "word": " first"
+        },
+        {
+          "start": 21.38,
+          "end": 21.68,
+          "word": " step."
+        }
+      ]
+    },
+    {
+      "start": 22.12,
+      "end": 22.72,
+      "text": " Let's start there.",
+      "words": [
+        {
+          "start": 22.12,
+          "end": 22.32,
+          "word": " Let's"
+        },
+        {
+          "start": 22.32,
+          "end": 22.46,
+          "word": " start"
+        },
+        {
+          "start": 22.46,
+          "end": 22.72,
+          "word": " there."
+        }
+      ]
+    }
+  ]
+}

@@ -38,7 +38,7 @@ MonoBehaviour:
   - id: compare_with_classmates
     text: Aaron, you need to pay attention. Everyone else seems to understand.
     teacherVoice: {fileID: 8300000, guid: 2ccc92dbee60105428455c6cf09982f4, type: 3}
-    choiceText: 
+    choiceText: Response 1 - Placeholder option
     consequence:
     - speaker: Aaron
       role: 0
@@ -59,11 +59,11 @@ MonoBehaviour:
     difficultyLabel: 
     primaryDifficultyLabel: Executive dysfunction
     endAction: 0
-    reactionSeconds: 1.4
+    reactionSeconds: 1.3
   - id: repeat_current_step
     text: You may have lost track. Would it help if I repeated the current step?
     teacherVoice: {fileID: 8300000, guid: f42408a4cbc10c741b780be66f45fb5f, type: 3}
-    choiceText: 
+    choiceText: Response 2 - Placeholder option
     consequence:
     - speaker: Aaron
       role: 0
@@ -93,7 +93,51 @@ MonoBehaviour:
     difficultyLabel: 
     primaryDifficultyLabel: Executive dysfunction
     endAction: 1
-    reactionSeconds: 2.5
+    reactionSeconds: 1.4
+  - id: placeholder_response_3
+    text: Placeholder response 3.
+    teacherVoice: {fileID: 0}
+    choiceText: Response 3 - Placeholder option
+    consequence:
+    - speaker: Aaron
+      role: 0
+      text: Placeholder reply. This response will be written later.
+      voice: {fileID: 0}
+      pose: 0
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    finalPose: 0
+    explanationTitle: Placeholder response
+    explanation: This option is a placeholder. Continue to return to the response
+      choices.
+    allowsProgress: 0
+    difficultyLabel: 
+    primaryDifficultyLabel: 
+    endAction: 0
+    reactionSeconds: 0
+  - id: placeholder_response_4
+    text: Placeholder response 4.
+    teacherVoice: {fileID: 0}
+    choiceText: Response 4 - Placeholder option
+    consequence:
+    - speaker: Aaron
+      role: 0
+      text: Placeholder reply. This response will be written later.
+      voice: {fileID: 0}
+      pose: 0
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    finalPose: 0
+    explanationTitle: Placeholder response
+    explanation: This option is a placeholder. Continue to return to the response
+      choices.
+    allowsProgress: 0
+    difficultyLabel: 
+    primaryDifficultyLabel: 
+    endAction: 0
+    reactionSeconds: 0
   minimumTextSeconds: 3
   charactersPerSecond: 14
   audioReadingHoldSeconds: 0.25

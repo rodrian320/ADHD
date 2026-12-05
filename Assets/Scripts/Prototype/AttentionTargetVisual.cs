@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace ClassroomPrototype
 {
-    // A local material response; the renderer references can be replaced with final art.
+    // Separate outline renderers preserve the original character/prop materials.
     [DefaultExecutionOrder(220), DisallowMultipleComponent]
     public sealed class AttentionTargetVisual : MonoBehaviour
     {
@@ -11,74 +13,91 @@ namespace ClassroomPrototype
         [SerializeField] private AttentionCueController guidance;
         [SerializeField] private ExperienceComfortController comfort;
         [SerializeField] private Renderer[] renderers = Array.Empty<Renderer>();
-        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
-        private static readonly int ColorProperty = Shader.PropertyToID("_Color");
-        private MaterialPropertyBlock[] originals, working;
-        private Color[] colors;
-        private int[] properties;
-        private Renderer[] slotRenderers;
-        private int[] materialSlots;
-        private bool applied;
+        [SerializeField] private Material outlineMaterial;
+        [SerializeField] private Material silhouetteMaterial;
+        private readonly List<Renderer> outlines = new List<Renderer>();
+        private readonly List<Renderer> sources = new List<Renderer>();
+        private const int GlowLayers = 8;
+        private MaterialPropertyBlock block;
         public float AppliedStrength { get; private set; }
 
-        private void Awake()
+        private void CreateOutlines()
         {
-            var slots = new System.Collections.Generic.List<Renderer>();
-            var indices = new System.Collections.Generic.List<int>();
-            foreach (var renderer in renderers)
+            if (outlineMaterial == null || silhouetteMaterial == null) return;
+            block = new MaterialPropertyBlock();
+            foreach (var source in renderers)
             {
-                if (renderer == null) continue;
-                for (int slot = 0; slot < renderer.sharedMaterials.Length; slot++)
+                if (source == null) continue;
+                Mesh mesh = source is SkinnedMeshRenderer skin ? skin.sharedMesh : source.GetComponent<MeshFilter>()?.sharedMesh;
+                if (mesh == null) continue;
+                // Overlapping translucent shells approximate a soft halo without a full-screen blur in XR.
+                for (int layer = 0; layer <= GlowLayers; layer++)
                 {
-                    slots.Add(renderer);
-                    indices.Add(slot);
+                var root = new GameObject(layer == GlowLayers ? "Attention Silhouette Mask" : "Attention Outline");
+                root.layer = source.gameObject.layer;
+                root.transform.SetParent(source.transform, false);
+                Renderer outline;
+                if (source is SkinnedMeshRenderer skinned)
+                {
+                    var copy = root.AddComponent<SkinnedMeshRenderer>();
+                    copy.sharedMesh = mesh; copy.bones = skinned.bones; copy.rootBone = skinned.rootBone;
+                    copy.quality = skinned.quality;
+                    copy.localBounds = skinned.localBounds; copy.updateWhenOffscreen = skinned.updateWhenOffscreen;
+                    outline = copy;
+                }
+                else
+                {
+                    root.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    outline = root.AddComponent<MeshRenderer>();
+                }
+                var materials = new Material[mesh.subMeshCount];
+                for (int i = 0; i < materials.Length; i++) materials[i] = layer == GlowLayers ? silhouetteMaterial : outlineMaterial;
+                outline.sharedMaterials = materials;
+                outline.shadowCastingMode = ShadowCastingMode.Off; outline.receiveShadows = false;
+                outline.lightProbeUsage = LightProbeUsage.Off; outline.reflectionProbeUsage = ReflectionProbeUsage.Off;
+                outline.enabled = false;
+                outlines.Add(outline); sources.Add(source);
                 }
             }
-            slotRenderers = slots.ToArray();
-            materialSlots = indices.ToArray();
-            originals = new MaterialPropertyBlock[slotRenderers.Length]; working = new MaterialPropertyBlock[slotRenderers.Length];
-            colors = new Color[slotRenderers.Length]; properties = new int[slotRenderers.Length];
-            for (int i = 0; i < slotRenderers.Length; i++)
-            {
-                if (slotRenderers[i] == null || slotRenderers[i].sharedMaterials[materialSlots[i]] == null) continue;
-                var material = slotRenderers[i].sharedMaterials[materialSlots[i]];
-                int property = material.HasProperty(BaseColor) ? BaseColor : ColorProperty;
-                if (!material.HasProperty(property)) continue;
-                properties[i] = property; colors[i] = material.GetColor(property);
-                originals[i] = new MaterialPropertyBlock(); working[i] = new MaterialPropertyBlock();
-                slotRenderers[i].GetPropertyBlock(originals[i], materialSlots[i]);
-            }
         }
+
         private void LateUpdate()
         {
-            if (session.IsPaused) return;
-            float strength = session.IsRunning && guidance.isActiveAndEnabled && guidance.Target == transform
-                ? guidance.LocalVisualStrength * comfort.VisualScale : 0;
-            if (strength <= 0) { Restore(); return; }
+            float strength = session != null && session.IsRunning && !session.IsPaused && guidance != null &&
+                guidance.isActiveAndEnabled && guidance.Target == transform
+                ? guidance.LocalVisualStrength * (comfort != null ? comfort.VisualScale : 1) : 0;
             AppliedStrength = strength;
-            var profile = guidance.Profile;
-            float amount = strength <= profile.subtleVisualStrength
-                ? profile.subtleLighten * strength / Mathf.Max(.01f, profile.subtleVisualStrength)
-                : Mathf.Lerp(profile.subtleLighten, profile.strongLighten,
-                    Mathf.InverseLerp(profile.subtleVisualStrength, profile.strongVisualStrength, strength));
-            for (int i = 0; i < slotRenderers.Length; i++)
+            if (strength > 0 && block == null) CreateOutlines();
+            if (block == null) return;
+            // Gentle 1.8-second pulse rather than abrupt on/off flashes.
+            float pulse = .65f + .35f * (.5f + .5f * Mathf.Sin(guidance.Elapsed * Mathf.PI * 2 / 1.8f));
+            float expansion = .9f + .25f * (.5f + .5f * Mathf.Sin(guidance.Elapsed * Mathf.PI * 2 / 2.4f));
+            for (int i = 0; i < outlines.Count; i++)
             {
-                if (working[i] == null || slotRenderers[i] == null) continue;
-                slotRenderers[i].GetPropertyBlock(working[i], materialSlots[i]);
-                working[i].SetColor(properties[i], Color.Lerp(colors[i], Color.white, amount));
-                slotRenderers[i].SetPropertyBlock(working[i], materialSlots[i]);
+                if (outlines[i] == null) continue;
+                outlines[i].enabled = strength > .001f && sources[i] != null && sources[i].enabled && sources[i].gameObject.activeInHierarchy;
+                int layer = i % (GlowLayers + 1);
+                float t = layer / (float)(GlowLayers - 1);
+                float width = sources[i] != null ? Mathf.Clamp(sources[i].bounds.size.magnitude * .015f, .003f, .024f) : .018f;
+                block.SetFloat("_Width", width * (layer == 0 ? .35f : Mathf.Lerp(.6f, 4f, t) * expansion));
+                float opacity = layer == 0 ? .48f : .19f * Mathf.Exp(-2.2f * t * t);
+                block.SetColor("_OutlineColor", new Color(.06f, .55f, 1.35f, Mathf.Clamp01(strength * 2.5f) * pulse * opacity));
+                outlines[i].SetPropertyBlock(block);
+                if (sources[i] is SkinnedMeshRenderer source && outlines[i] is SkinnedMeshRenderer copy)
+                    for (int b = 0; b < source.sharedMesh.blendShapeCount; b++) copy.SetBlendShapeWeight(b, source.GetBlendShapeWeight(b));
             }
-            applied = true;
         }
-        private void Restore()
+        private void OnDisable()
         {
             AppliedStrength = 0;
-            if (!applied) return;
-            for (int i = 0; i < slotRenderers.Length; i++)
-                if (slotRenderers[i] != null && originals[i] != null) slotRenderers[i].SetPropertyBlock(originals[i], materialSlots[i]);
-            applied = false;
+            foreach (var outline in outlines) if (outline != null) Destroy(outline.gameObject);
+            outlines.Clear(); sources.Clear(); block = null;
         }
-        private void OnDisable() => Restore();
     }
 }
+
+
+
+
+
 

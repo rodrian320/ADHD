@@ -103,7 +103,8 @@ namespace ClassroomPrototype
         public bool Prepare(ClassroomConversation configuration, Action onComplete)
         {
             Stop();
-            if (configuration == null || !configuration.Validate(out _) || onComplete == null)
+            if (configuration == null || !configuration.Validate(out _) || onComplete == null ||
+                (configuration.mode == ConversationMode.Choice && responseButtons.Length < configuration.responses.Length))
             {
                 Debug.LogError("Conversation content is missing or invalid.", this);
                 return false;
@@ -250,7 +251,7 @@ namespace ClassroomPrototype
             aaronPose.BeginLine(currentLine.pose, currentLine.role == ConversationSpeaker.Aaron,
                 currentLine.voice != null ? currentLine.voice.length : Mathf.Max(.1f, lineDuration - currentLine.pauseBeforeSeconds - currentLine.holdAfterSeconds));
             heading.text = currentLine.speaker.ToUpperInvariant(); message.text = currentLine.text;
-            heading.color = SpeakerNameColors.For(currentLine.speaker);
+            heading.color = new Color32(142, 232, 207, 255);
             subtitleTypewriter.Apply(message, 0, lineDuration - currentLine.pauseBeforeSeconds);
             activeVoice = currentLine.role == ConversationSpeaker.Teacher ? teacherVoice : aaronVoice;
             if (currentLine.voice != null)
@@ -265,7 +266,7 @@ namespace ClassroomPrototype
             if (Application.isPlaying && (!IsSequencePlaying || Phase != ConversationPhase.Introduction)) return;
             lineIndex = index; currentLine = line; PhaseElapsed = elapsed;
             heading.text = line == null ? string.Empty : line.speaker.ToUpperInvariant();
-            heading.color = SpeakerNameColors.For(line?.speaker);
+            heading.color = new Color32(142, 232, 207, 255);
             message.text = line == null ? string.Empty : line.text;
             if (line != null) subtitleTypewriter.Apply(message, elapsed,
                 line.voice != null ? line.voice.length : line.seconds);
@@ -326,7 +327,16 @@ namespace ClassroomPrototype
                         choosing ? panelLayout.choiceMin : panelLayout.informationMin,
                         choosing ? panelLayout.choiceMax : panelLayout.informationMax);
             }
-            informationHeading.gameObject.SetActive(!choosing);
+            informationHeading.gameObject.SetActive(true);
+            var surface = informationPanel.GetComponent<UnityEngine.UI.Image>();
+            if (surface != null)
+            {
+                Color background = choosing ? new Color32(18, 58, 67, 255) : Color.white;
+                background.a = panelLayout != null ? panelLayout.panelOpacity : .84f;
+                surface.color = background;
+            }
+            var ink = choosing ? new Color32(250, 245, 233, 255) : new Color32(18, 58, 67, 255);
+            informationHeading.color = informationMessage.color = difficulty.color = ink;
             informationMessage.gameObject.SetActive(!choosing);
             aaronPose.SetFrozen(choosing || explanation || replay);
             choices.SetActive(choosing);
@@ -341,6 +351,8 @@ namespace ClassroomPrototype
                 informationMessage.text = string.Empty;
                 for (int i = 0; i < responseButtons.Length; i++)
                 {
+                    responseButtons[i].gameObject.SetActive(i < Content.responses.Length);
+                    if (i >= Content.responses.Length) continue;
                     var response = Content.responses[i];
                     responseButtons[i].GetComponentInChildren<TMP_Text>().text = string.IsNullOrWhiteSpace(response.choiceText) ? response.text : response.choiceText;
                 }

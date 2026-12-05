@@ -1,1 +1,0 @@
-return UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.GameObject>().Where(g=>g.scene.IsValid()&&(g.name.Contains("Fade")||g.name.Contains("Preview"))).Select(g=>new{g.name,active=g.activeInHierarchy,flags=g.hideFlags.ToString(),id=g.GetInstanceID()}).ToArray();

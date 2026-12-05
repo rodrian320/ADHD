@@ -1,0 +1,394 @@
+{
+  "introduction": [
+    {
+      "speaker": "Teacher",
+      "role": 1,
+      "text": "Do you want to talk about how you’re feeling?",
+      "pose": 1,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_01_Teacher.wav",
+      "start": 0,
+      "end": 2.0327100000000002
+    },
+    {
+      "speaker": "Aaron",
+      "role": 0,
+      "text": "Not really.",
+      "pose": 1,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_02_Aaron.wav",
+      "start": 2.0327100000000002,
+      "end": 4.015895
+    },
+    {
+      "speaker": "Teacher",
+      "role": 1,
+      "text": "That’s okay. Can we talk about the missing assignment instead?",
+      "pose": 1,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_03_Teacher.wav",
+      "start": 4.015895,
+      "end": 7.5287
+    },
+    {
+      "speaker": "Aaron",
+      "role": 0,
+      "text": "I don’t know what you want me to say, man. I didn’t do it.",
+      "pose": 1,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_04_Aaron.wav",
+      "start": 7.5287,
+      "end": 10.6281
+    },
+    {
+      "speaker": "Teacher",
+      "role": 1,
+      "text": "You’re not in trouble. I just want to understand what happened when you tried to start it.",
+      "pose": 1,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_05_Teacher.wav",
+      "start": 10.6281,
+      "end": 14.8201
+    },
+    {
+      "speaker": "Aaron",
+      "role": 0,
+      "text": "I don’t know.",
+      "pose": 2,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_06_Aaron.wav",
+      "start": 14.8201,
+      "end": 16.61575
+    },
+    {
+      "speaker": "Aaron",
+      "role": 0,
+      "text": "I looked at it a couple times. I just didn’t do anything.",
+      "pose": 2,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_07_Aaron.wav",
+      "start": 16.61575,
+      "end": 20.85315
+    },
+    {
+      "speaker": "Teacher",
+      "role": 1,
+      "text": "Was there a particular part that was difficult to begin?",
+      "pose": 2,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_08_Teacher.wav",
+      "start": 20.85315,
+      "end": 23.76145
+    },
+    {
+      "speaker": "Aaron",
+      "role": 0,
+      "text": "I guess. There was just… a lot.",
+      "pose": 1,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_09_Aaron.wav",
+      "start": 23.76145,
+      "end": 27.443199999999997
+    },
+    {
+      "speaker": "Aaron",
+      "role": 0,
+      "text": "I didn’t know which part I was supposed to do first.",
+      "pose": 1,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_10_Aaron.wav",
+      "start": 27.443199999999997,
+      "end": 30.22615
+    },
+    {
+      "speaker": "Teacher",
+      "role": 1,
+      "text": "What happened after that?",
+      "pose": 1,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_11_Teacher.wav",
+      "start": 30.22615,
+      "end": 31.4839
+    },
+    {
+      "speaker": "Aaron",
+      "role": 0,
+      "text": "I did something else.",
+      "pose": 2,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_12_Aaron.wav",
+      "start": 31.4839,
+      "end": 33.012550000000005
+    },
+    {
+      "speaker": "Aaron",
+      "role": 0,
+      "text": "The day passed and I figured it was too late at some point, so… I don’t know. I just stopped looking at it.",
+      "pose": 2,
+      "voicePath": "Assets/Audio/Conversation2/Lines/Intro_13_Aaron.wav",
+      "start": 33.012550000000005,
+      "end": 39.967375
+    }
+  ],
+  "responses": [
+    {
+      "id": "manage_time_better",
+      "choiceText": "Remind him to plan his time better",
+      "text": "Aaron, you need to manage your time better. You had plenty of time to complete this.",
+      "teacherVoicePath": "Assets/Audio/Conversation2/Lines/Conversation1_01_Teacher.wav",
+      "consequence": [
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "Okay.",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation1_02_Aaron.wav",
+          "start": 4.7139349999999993,
+          "end": 5.896915
+        },
+        {
+          "speaker": "Teacher",
+          "role": 1,
+          "text": "Make sure to start your next assignment earlier, and this won't happen again.",
+          "pose": 2,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation1_03_Teacher.wav",
+          "start": 5.896915,
+          "end": 9.5913949999999986
+        },
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "Yeah. Got it.",
+          "pose": 2,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation1_04_Aaron.wav",
+          "start": 9.5913949999999986,
+          "end": 11.546125
+        }
+      ],
+      "allowsProgress": false,
+      "finalPose": 2,
+      "endAction": 0,
+      "reactionSeconds": 1.3,
+      "explanationTitle": "Still without a starting point",
+      "explanation": "Aaron needs help finding where to begin. Telling him to manage time better does not identify a first step or address why starting felt overwhelming. His brief agreement and withdrawal leave the difficulty unresolved.",
+      "difficultyLabel": "Task paralysis / Time blindness",
+      "primaryDifficultyLabel": "Task paralysis"
+    },
+    {
+      "id": "choose_first_step_together",
+      "choiceText": "Work out the first step together",
+      "text": "It sounds like figuring out where to begin was the hardest part. We can choose the first step together.",
+      "teacherVoicePath": "Assets/Audio/Conversation2/Lines/Conversation2_01_Teacher.wav",
+      "consequence": [
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "Do we have to do the whole thing right now?",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation2_02_Aaron.wav",
+          "start": 5.2889,
+          "end": 7.86171
+        },
+        {
+          "speaker": "Teacher",
+          "role": 1,
+          "text": "Let’s just figure out one small step first. What feels manageable?",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation2_03_Teacher.wav",
+          "start": 7.86171,
+          "end": 11.6557
+        },
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "I guess I could read the first question.",
+          "pose": 0,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation2_04_Aaron.wav",
+          "start": 11.6557,
+          "end": 14.09365
+        },
+        {
+          "speaker": "Teacher",
+          "role": 1,
+          "text": "Okay. What could you do after that?",
+          "pose": 0,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation2_05_Teacher.wav",
+          "start": 14.09365,
+          "end": 16.05695
+        },
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "Maybe write down a couple of my ideas? I don’t know.",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation2_06_Aaron.wav",
+          "start": 16.05695,
+          "end": 19.81365
+        },
+        {
+          "speaker": "Teacher",
+          "role": 1,
+          "text": "Great, that’s enough for a first step. Let's start there.",
+          "pose": 3,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation2_07_Teacher.wav",
+          "start": 19.81365,
+          "end": 22.98775
+        }
+      ],
+      "allowsProgress": true,
+      "finalPose": 3,
+      "endAction": 1,
+      "reactionSeconds": 1.4,
+      "explanationTitle": "One manageable first step",
+      "explanation": "The teacher acknowledges the difficulty and reduces the task to something manageable. Aaron helps choose the first action instead of being expected to solve the whole assignment immediately. Reading the first question and noting a few ideas gives him a concrete place to begin.",
+      "difficultyLabel": "Task paralysis / Executive dysfunction",
+      "primaryDifficultyLabel": "Task paralysis"
+    },
+    {
+      "id": "repeat_instructions",
+      "choiceText": "Go over the instructions with him",
+      "text": "Would it help if I repeated the instructions?",
+      "teacherVoicePath": "Assets/Audio/Conversation2/Lines/Conversation3_01_Teacher.wav",
+      "consequence": [
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "No. I heard it.",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation3_02_Aaron.wav",
+          "start": 2.568685,
+          "end": 4.946985
+        },
+        {
+          "speaker": "Teacher",
+          "role": 1,
+          "text": "That’s okay. Sometimes people hear the instructions but didn't catch an important part. What do you remember?",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation3_03_Teacher.wav",
+          "start": 4.946985,
+          "end": 10.95155
+        },
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "I have to write an essay.",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation3_04_Aaron.wav",
+          "start": 10.95155,
+          "end": 13.088650000000001
+        },
+        {
+          "speaker": "Teacher",
+          "role": 1,
+          "text": "Which part is still unclear?",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation3_05_Teacher.wav",
+          "start": 13.088650000000001,
+          "end": 14.857099999999999
+        },
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "I don’t know what we’re supposed to be doing right now.",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation3_06_Aaron.wav",
+          "start": 14.857099999999999,
+          "end": 17.285649999999997
+        },
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "Like… what’s the first thing we’re actually supposed to hand in?",
+          "pose": 0,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation3_07_Aaron.wav",
+          "start": 17.285649999999997,
+          "end": 21.3033
+        },
+        {
+          "speaker": "Teacher",
+          "role": 1,
+          "text": "The first step is only to write down three possible ideas. The essay comes later.",
+          "pose": 0,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation3_08_Teacher.wav",
+          "start": 21.3033,
+          "end": 26.11405
+        },
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "Oh. Okay. I can probably do that.",
+          "pose": 3,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation3_09_Aaron.wav",
+          "start": 26.11405,
+          "end": 29.0743125
+        }
+      ],
+      "allowsProgress": true,
+      "finalPose": 3,
+      "endAction": 1,
+      "reactionSeconds": 1.4,
+      "explanationTitle": "Clarify what is needed right now",
+      "explanation": "Repeating instructions becomes helpful when the teacher checks what Aaron understood and identifies the missing detail. Separating three possible ideas from the later essay makes the immediate expectation clear and gives Aaron a step he feels able to take.",
+      "difficultyLabel": "Working memory / Executive dysfunction",
+      "primaryDifficultyLabel": "Executive dysfunction"
+    },
+    {
+      "id": "reassurance",
+      "choiceText": "Reassure him he'll figure it out on his own",
+      "text": "Don't worry. Everyone finds instructions hard sometimes. You'll be able to figure it out.",
+      "teacherVoicePath": "Assets/Audio/Conversation2/Lines/Conversation4_01_Teacher.wav",
+      "consequence": [
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "Yeah. I guess.",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation4_02_Aaron.wav",
+          "start": 4.641135,
+          "end": 6.8397749999999995
+        },
+        {
+          "speaker": "Teacher",
+          "role": 1,
+          "text": "You're a smart kid. Just give it another try tonight.",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation4_03_Teacher.wav",
+          "start": 6.8397749999999995,
+          "end": 9.72167
+        },
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "Okay.",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation4_04_Aaron.wav",
+          "start": 9.72167,
+          "end": 10.9158
+        },
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "But I already tried. I still don't know where to start.",
+          "pose": 1,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation4_05_Aaron.wav",
+          "start": 10.9158,
+          "end": 14.72425
+        },
+        {
+          "speaker": "Teacher",
+          "role": 1,
+          "text": "You'll get there. Just take it one step at a time.",
+          "pose": 2,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation4_06_Teacher.wav",
+          "start": 14.72425,
+          "end": 18.5872
+        },
+        {
+          "speaker": "Aaron",
+          "role": 0,
+          "text": "…Right.",
+          "pose": 2,
+          "voicePath": "Assets/Audio/Conversation2/Lines/Conversation4_07_Aaron.wav",
+          "start": 18.5872,
+          "end": 19.8791875
+        }
+      ],
+      "allowsProgress": false,
+      "finalPose": 2,
+      "endAction": 3,
+      "reactionSeconds": 1.6,
+      "explanationTitle": "Encouragement without a concrete step",
+      "explanation": "The teacher offers reassurance, but Aaron has already tried and still cannot identify where to start. Praise and general encouragement do not resolve that uncertainty. His nod does not mean the task is clearer; he stops asking for help.",
+      "difficultyLabel": "Task paralysis / Executive dysfunction",
+      "primaryDifficultyLabel": "Task paralysis"
+    }
+  ]
+}

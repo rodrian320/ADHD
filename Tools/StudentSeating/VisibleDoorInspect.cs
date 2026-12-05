@@ -1,1 +1,0 @@
-return UnityEngine.Object.FindObjectsByType<UnityEngine.Renderer>(UnityEngine.FindObjectsSortMode.None).Where(r=>r.enabled&&r.bounds.center.x< -3&&r.bounds.size.y>1.4f&&r.bounds.size.y<3.5f&&r.bounds.size.z<3.5f&&r.bounds.size.x<3.5f).Select(r=>new{r.name,parent=r.transform.parent.name,bounds=r.bounds.ToString()}).ToArray();

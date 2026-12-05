@@ -12,53 +12,95 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1380997cded582e4f953604c0552fbe5, type: 3}
   m_Name: ClassroomEnding
   m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ExperienceEndingContent
-  title: Thank you for taking Aaron's perspective
+  title: Thank you for trying OpenTabs!
   endLabel: Finish
   reviewLabel: Review ideas
   restartLabel: Restart
   backLabel: Back
   nextLabel: Next
-  finishReviewLabel: Back
+  finishReviewLabel: Back to summary
   reviewProgressFormat: Key idea {0} of {1}
   endedTitle: Experience ended
-  completedMessage: 'You have reached the end of Aaron''s classroom story.
-
-
-    Aaron
-    represents one possible experience. Different students may experience different
-    difficulties and need different support.'
+  completedMessage: Aaron represents one possible experience with ADHD. Other students
+    may have different kinds of difficulties and need other supports.
   endedMessage: 'Thank you for taking part.
 
 
     You can take off your headset when
     you are ready.'
-  facilitatorPrompt: 'For optional discussion: What could you ask before assuming
-    that a student did not try?'
+  facilitatorPrompt: 
   ideas:
   - title: Executive dysfunction
-    explanation: Holding instructions in mind, organizing steps and returning after
-      an interruption can take effort. Ask which part was missed and offer one current
-      step.
+    explanation: 'Holding instructions in mind, organizing steps and returning after
+      an interruption can take effort.
+
+
+      <size=75%><b><color=#426773>What you
+      can try</color></b></size>
+
+
+      Ask which part was missed and offer one
+      current step.'
   - title: Task paralysis
-    explanation: Wanting to complete a task and being able to begin it are not always
-      the same. A smaller starting point can reduce the number of decisions a student
-      needs to make.
+    explanation: 'Wanting to complete a task and being able to begin it are not always
+      the same.
+
+
+      <size=75%><b><color=#426773>What you can try</color></b></size>
+
+
+      A
+      smaller starting point can reduce the number of decisions a student needs to
+      make.'
   - title: Time blindness
-    explanation: Judging how much time has passed or remains can be difficult. A
-      specific starting point and an agreed check-in can offer more structure than
-      general advice to manage time better.
+    explanation: 'Judging how much time has passed or remains can be difficult.
+
+
+      <size=75%><b><color=#426773>What
+      you can try</color></b></size>
+
+
+      A specific starting point and an agreed
+      check-in can offer more structure than general advice to manage time better.'
   - title: Rejection sensitivity
-    explanation: Aaron's fear of criticism or disappointment made asking for help
-      harder in this story. Responding privately and without comparison can reduce
-      embarrassment. Students' experiences differ.
+    explanation: 'Aaron''s fear of criticism or disappointment made asking for help
+      harder in this story.
+
+
+      <size=75%><b><color=#426773>What you can try</color></b></size>
+
+
+      Responding
+      privately and without comparison can reduce embarrassment. Students'' experiences
+      differ.'
   - title: Ask about barriers
-    explanation: Before assuming a student did not try, ask what part feels difficult.
-      Their answer can help you understand what support would be useful.
+    explanation: 'Before assuming a student did not try, ask what part feels difficult.
+
+
+      <size=75%><b><color=#426773>What
+      you can try</color></b></size>
+
+
+      Their answer can help you understand
+      what support would be useful.'
   - title: Choose one manageable step
-    explanation: Identify one action the student can begin now, such as reading the
-      first question or writing a few ideas. Agree on a check-in instead of requiring
-      the whole plan at once.
+    explanation: 'Identify one action the student can begin now, such as reading
+      the first question or writing a few ideas.
+
+
+      <size=75%><b><color=#426773>What
+      you can try</color></b></size>
+
+
+      Agree on a check-in instead of requiring
+      the whole plan at once.'
   - title: Respond without blame
-    explanation: Describe the difficulty without making assumptions about effort.
-      Keep the student involved in choosing an action and make it easier to ask for
-      further help.
+    explanation: 'Describe the difficulty without making assumptions about effort.
+
+
+      <size=75%><b><color=#426773>What
+      you can try</color></b></size>
+
+
+      Keep the student involved in choosing
+      an action and make it easier to ask for further help.'

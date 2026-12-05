@@ -63,7 +63,10 @@ namespace ClassroomPrototype
             // A natural pinch can begin just outside the overlap volume. Keep
             // selecting while held; arming below still requires a fresh release.
             grab.selectActionTrigger = XRBaseInputInteractor.InputTriggerType.State;
-            ray.enabled = true;
+            // Menus use controllers only. Keep joint tracking for desk interaction.
+            ray.enableUIInteraction = false;
+            ray.enabled = false;
+            line.enabled = false;
             // Smooth the actual aim, never a separate visual that misses the click target.
             line.smoothMovement = false;
             line.overrideInteractorLineOrigin = false;
@@ -71,7 +74,6 @@ namespace ClassroomPrototype
             line.lineWidth = .002f;
             line.widthCurve = AnimationCurve.Linear(0, .35f, 1, 1);
             line.setLineColorGradient = false;
-            InitializeMenuVisuals();
         }
         private void OnDisable() { TrackingStatus = "Hand component disabled"; Invalidate(); }
         private void Update()
@@ -98,7 +100,7 @@ namespace ClassroomPrototype
             var aimHand = leftHand ? MetaAimHand.left : MetaAimHand.right;
             bool aimValid = aimHand != null && aimHand.isTracked.isPressed &&
                 ((MetaAimFlags)aimHand.aimFlags.ReadValue() & MetaAimFlags.Valid) != 0;
-            bool systemGesture = aimHand != null &&
+            bool systemGesture = aimValid &&
                 ((MetaAimFlags)aimHand.aimFlags.ReadValue() & MetaAimFlags.SystemGesture) != 0;
             // Runtime aim is more stable than a ray along a bending index finger.
             Pose aimPose = aimValid ? new Pose(aimHand.devicePosition.ReadValue(), aimHand.deviceRotation.ReadValue()) : pinchPose;
@@ -133,27 +135,25 @@ namespace ClassroomPrototype
             aimInitialized = menu && allowInput;
             ray.transform.SetPositionAndRotation(trackingSpace.TransformPoint(filteredAim.position), trackingSpace.rotation * filteredAim.rotation);
             bool desk = writing.Available && !menu;
-            int nextContext = menu ? 1 : desk ? 2 : 0;
+            int nextContext = desk ? 2 : 0;
             bool interactive = allowInput && nextContext != 0;
             // A pinch held through tracking recovery or a menu transition cannot click/grab.
             if (!wasInteractive || nextContext != context) { armed = false; pinching = false; }
             wasInteractive = interactive; context = nextContext;
-            // Desk grabs accept either signal. A clearly open hand always releases,
-            // even if runtime input is stale; its OPEN signal cannot veto touching tips.
-            // Menu clicks retain the original runtime gesture behavior.
-            bool opened = desk ? distance >= pinchOpenDistance :
-                runtimePinch.HasValue ? !runtimePinch.Value : distance >= pinchOpenDistance;
-            bool closed = desk ? distance <= pinchClosedDistance || runtimePinch == true :
-                runtimePinch ?? distance <= pinchClosedDistance;
+            // Joint contact remains available for desk grabs even when Link's
+            // runtime pinch signal stays false. Menu UI belongs to controllers.
+            // A clearly open hand always releases even if runtime input is stale.
+            bool opened = distance >= pinchOpenDistance;
+            bool closed = distance <= pinchClosedDistance || runtimePinch == true;
             if (opened) { armed = true; pinching = false; }
             else if (closed && armed && interactive) pinching = true;
             if (!interactive) { pinching = false; armed = false; }
             UpdateReach(desk && interactive);
             SetButton(grab.selectInput, desk && pinching && interactive);
-            SetButton(ray.uiPressInput, menu && pinching && interactive);
+            SetButton(ray.uiPressInput, false);
             grab.enabled = desk && allowInput;
-            ray.enableUIInteraction = menu && allowInput;
-            line.enabled = menu && allowInput;
+            ray.enableUIInteraction = false;
+            line.enabled = false;
         }
 
         private void ResetReach()

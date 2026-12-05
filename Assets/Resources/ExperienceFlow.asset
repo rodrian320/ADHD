@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ExperienceFlowDefinition
   firstAfterClassroom: 4
   openingStage: 12
+  endBeforeQuiz: 1
   designRevision: 2
   steps:
   - stage: 2

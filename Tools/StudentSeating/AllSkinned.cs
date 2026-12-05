@@ -1,1 +1,0 @@
-var all=UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.SkinnedMeshRenderer>().Where(r=>r.gameObject.scene.IsValid()&&r.gameObject.activeInHierarchy&&r.enabled).ToArray();return all.Select(r=>new{r.name,path=r.transform.root.name,center=r.bounds.center.ToString(),mats=r.sharedMaterials.Select(m=>m?m.name:"NULL").ToArray()}).ToArray();

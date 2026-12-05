@@ -379,7 +379,7 @@ namespace ClassroomPrototype
             if (dialogueSpeaker != null)
             {
                 dialogueSpeaker.text = speaker.ToUpperInvariant();
-                dialogueSpeaker.color = SpeakerNameColors.For(speaker);
+                dialogueSpeaker.color = new Color32(142, 232, 207, 255);
             }
             if (dialogueText != null) dialogueText.text = dialogueSpeaker != null ? text : speaker.ToUpperInvariant() + "\n" + text;
             if (dialoguePanel != null) dialoguePanel.SetActive(true);

@@ -269,7 +269,7 @@ public static class ReadablePresentationSetup
         var thought = ExperienceComfortSetup.Ref<GameObject>(director, "innerThoughtPanel");
         var body = ExperienceComfortSetup.Ref<TMP_Text>(director, "innerThoughtText");
         var label = thought.transform.Find("SourceLabel").GetComponent<TMP_Text>();
-        label.text = "Aaron's thoughts";
+        label.text = "AARON'S THOUGHTS";
         body.enableAutoSizing = label.enableAutoSizing = false;
         body.overflowMode = TextOverflowModes.Overflow;
         body.textWrappingMode = TextWrappingModes.Normal;

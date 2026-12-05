@@ -103,6 +103,7 @@ namespace ClassroomPrototype
         }
         private void EnterStage(FlowStage stage)
         {
+            stage = definition.ResolveStage(stage);
             captionReady = false;
             if (stage == FlowStage.Classroom) { session.StartClassroomImmediately(); return; }
             if (stage == FlowStage.Completed) { SetStage(stage); session.EndSession(); if (ending != null) ending.ShowCompletion(); return; }
