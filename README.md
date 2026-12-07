@@ -4,12 +4,12 @@ Open Tabs is a Unity experience about ADHD and empathy. It includes Classroom an
 
 ## Handoff documents
 
-- [Interaction Mapping Matrix](Docs/OpenTabs_Interaction_Mapping_Matrix_Clarified.docx): shared actions, controls and outcomes. VR and Desktop describe current controls; Mobile gives proposed touch controls.
-- [Technical Handoff Specification](Docs/OpenTabs_Technical_Handoff_Specification_Reviewed.docx): setup, project structure, maintenance, builds, content changes and delivery.
+- [Interaction Mapping Matrix](https://github.com/rodrian320/ADHD/blob/main/Docs/OpenTabs_Interaction_Mapping_Matrix_Clarified.docx): shared actions, controls and outcomes. VR and Desktop describe current controls; Mobile gives proposed touch controls.
+- [Technical Handoff Specification](https://github.com/rodrian320/ADHD/blob/main/Docs/OpenTabs_Technical_Handoff_Specification_Reviewed.docx): setup, project structure, maintenance, builds, content changes and delivery.
 
 Use this README to start the project. Read Technical Handoff Sections 1–3 for setup, getting started, structure and maintenance. Use Sections 4–5 for content changes and new scenarios, then Sections 6–7 for builds. Follow Section 8 before delivery. Use the Matrix for buttons, keys and hand gestures.
 
-File paths are relative to the project folder. Keep both Word documents in `Docs` so their links to each other and the README continue to work.
+File paths are relative to the project folder. Document links open files on GitHub.
 
 Project repository: [Open Tabs on GitHub](https://github.com/rodrian320/ADHD).
 
@@ -20,7 +20,7 @@ Project repository: [Open Tabs on GitHub](https://github.com/rodrian320/ADHD).
 3. Set `ExperienceModeController.requestedMode` to Desktop or VR. For VR, connect Quest Link before entering Play.
 4. Enter Play and choose Classroom or Homework. Check menus, sound, subtitles and the Console. Confirm one active camera and AudioListener.
 
-The workspace tool starts Play from SharedSystems, even when an environment scene is open. If XR startup fails, the project falls back to Desktop. Check `FallbackReason` for the cause.
+The workspace tool uses SharedSystems as the Play mode entry scene. If XR startup fails, the project falls back to Desktop. Check `FallbackReason` for the cause.
 
 VR menus use controller rays. The pen supports both controllers and tracked hands. Pen interaction is optional. See the Matrix for controls and Technical Handoff Section 1.3 for a short introduction.
 
@@ -40,7 +40,7 @@ P opens the developer panel in the Editor and Development Builds. It provides ch
 
 `ExperienceSceneBootstrap` loads Classroom and Homework additively and resolves cross-scene links. Both environments stay in memory. Use this build scene order: **SharedSystems, Classroom, Homework**.
 
-Technical Handoff Section 2 describes the code folders and scenario flows. [Tools/README.md](Tools/README.md) explains the retained source materials and tools.
+Technical Handoff Section 2 describes the code folders and scenario flows. [Tools/README.md](https://github.com/rodrian320/ADHD/blob/main/Tools/README.md) explains the retained source materials and tools.
 
 ## Make changes
 
