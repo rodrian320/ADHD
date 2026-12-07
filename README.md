@@ -11,6 +11,8 @@ Use this README to start the project. Read Technical Handoff Sections 1–3 for 
 
 File paths are relative to the project folder. Document links open files on GitHub.
 
+GitHub links require signing in with an account that has access to the private repository.
+
 Project repository: [Open Tabs on GitHub](https://github.com/rodrian320/ADHD).
 
 ## Open and run
