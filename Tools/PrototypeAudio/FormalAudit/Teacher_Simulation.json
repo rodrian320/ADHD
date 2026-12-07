@@ -1,0 +1,2931 @@
+{
+  "source": "Teacher_Simulation.mp3",
+  "duration": 195.209625,
+  "technical": {
+    "sample_rate": 48000,
+    "channels": 1,
+    "samples": 9370062,
+    "peak_dbfs": -5.381943702697754,
+    "rms_dbfs": -30.78031349182129,
+    "full_scale_fraction": 0.0
+  },
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.28,
+      "text": " All right class settle in we're gonna talk about the assignment",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.56,
+          "word": " All"
+        },
+        {
+          "start": 0.56,
+          "end": 0.8,
+          "word": " right"
+        },
+        {
+          "start": 0.8,
+          "end": 1.04,
+          "word": " class"
+        },
+        {
+          "start": 1.04,
+          "end": 1.34,
+          "word": " settle"
+        },
+        {
+          "start": 1.34,
+          "end": 1.66,
+          "word": " in"
+        },
+        {
+          "start": 1.66,
+          "end": 2.42,
+          "word": " we're"
+        },
+        {
+          "start": 2.42,
+          "end": 2.44,
+          "word": " gonna"
+        },
+        {
+          "start": 2.44,
+          "end": 2.62,
+          "word": " talk"
+        },
+        {
+          "start": 2.62,
+          "end": 2.76,
+          "word": " about"
+        },
+        {
+          "start": 2.76,
+          "end": 2.88,
+          "word": " the"
+        },
+        {
+          "start": 2.88,
+          "end": 3.28,
+          "word": " assignment"
+        }
+      ]
+    },
+    {
+      "start": 3.28,
+      "end": 7.38,
+      "text": " So I want everyone to listen carefully and for today's class",
+      "words": [
+        {
+          "start": 3.28,
+          "end": 3.74,
+          "word": " So"
+        },
+        {
+          "start": 3.74,
+          "end": 3.92,
+          "word": " I"
+        },
+        {
+          "start": 3.92,
+          "end": 4.1,
+          "word": " want"
+        },
+        {
+          "start": 4.1,
+          "end": 4.62,
+          "word": " everyone"
+        },
+        {
+          "start": 4.62,
+          "end": 4.92,
+          "word": " to"
+        },
+        {
+          "start": 4.92,
+          "end": 5.24,
+          "word": " listen"
+        },
+        {
+          "start": 5.24,
+          "end": 5.86,
+          "word": " carefully"
+        },
+        {
+          "start": 5.86,
+          "end": 6.48,
+          "word": " and"
+        },
+        {
+          "start": 6.48,
+          "end": 6.7,
+          "word": " for"
+        },
+        {
+          "start": 6.7,
+          "end": 7.08,
+          "word": " today's"
+        },
+        {
+          "start": 7.08,
+          "end": 7.38,
+          "word": " class"
+        }
+      ]
+    },
+    {
+      "start": 7.38,
+      "end": 13.68,
+      "text": " You're gonna be working on the essay assignment, which is worth 20% of your final grade in the course",
+      "words": [
+        {
+          "start": 7.38,
+          "end": 8.1,
+          "word": " You're"
+        },
+        {
+          "start": 8.1,
+          "end": 8.12,
+          "word": " gonna"
+        },
+        {
+          "start": 8.12,
+          "end": 8.26,
+          "word": " be"
+        },
+        {
+          "start": 8.26,
+          "end": 8.5,
+          "word": " working"
+        },
+        {
+          "start": 8.5,
+          "end": 8.8,
+          "word": " on"
+        },
+        {
+          "start": 8.8,
+          "end": 9.04,
+          "word": " the"
+        },
+        {
+          "start": 9.04,
+          "end": 9.6,
+          "word": " essay"
+        },
+        {
+          "start": 9.6,
+          "end": 10.2,
+          "word": " assignment,"
+        },
+        {
+          "start": 10.2,
+          "end": 10.66,
+          "word": " which"
+        },
+        {
+          "start": 10.66,
+          "end": 10.84,
+          "word": " is"
+        },
+        {
+          "start": 10.84,
+          "end": 11.06,
+          "word": " worth"
+        },
+        {
+          "start": 11.06,
+          "end": 11.54,
+          "word": " 20"
+        },
+        {
+          "start": 11.54,
+          "end": 11.92,
+          "word": "%"
+        },
+        {
+          "start": 11.92,
+          "end": 12.26,
+          "word": " of"
+        },
+        {
+          "start": 12.26,
+          "end": 12.38,
+          "word": " your"
+        },
+        {
+          "start": 12.38,
+          "end": 12.78,
+          "word": " final"
+        },
+        {
+          "start": 12.78,
+          "end": 13.08,
+          "word": " grade"
+        },
+        {
+          "start": 13.08,
+          "end": 13.26,
+          "word": " in"
+        },
+        {
+          "start": 13.26,
+          "end": 13.36,
+          "word": " the"
+        },
+        {
+          "start": 13.36,
+          "end": 13.68,
+          "word": " course"
+        }
+      ]
+    },
+    {
+      "start": 13.68,
+      "end": 15.66,
+      "text": " So everyone needs to pay attention",
+      "words": [
+        {
+          "start": 13.68,
+          "end": 14.38,
+          "word": " So"
+        },
+        {
+          "start": 14.38,
+          "end": 14.66,
+          "word": " everyone"
+        },
+        {
+          "start": 14.66,
+          "end": 14.9,
+          "word": " needs"
+        },
+        {
+          "start": 14.9,
+          "end": 15.06,
+          "word": " to"
+        },
+        {
+          "start": 15.06,
+          "end": 15.2,
+          "word": " pay"
+        },
+        {
+          "start": 15.2,
+          "end": 15.66,
+          "word": " attention"
+        }
+      ]
+    },
+    {
+      "start": 15.66,
+      "end": 19.58,
+      "text": " There's a lot of info so stick with me now",
+      "words": [
+        {
+          "start": 15.66,
+          "end": 16.58,
+          "word": " There's"
+        },
+        {
+          "start": 16.58,
+          "end": 16.86,
+          "word": " a"
+        },
+        {
+          "start": 16.86,
+          "end": 17.08,
+          "word": " lot"
+        },
+        {
+          "start": 17.08,
+          "end": 17.22,
+          "word": " of"
+        },
+        {
+          "start": 17.22,
+          "end": 17.58,
+          "word": " info"
+        },
+        {
+          "start": 17.58,
+          "end": 17.9,
+          "word": " so"
+        },
+        {
+          "start": 17.9,
+          "end": 18.32,
+          "word": " stick"
+        },
+        {
+          "start": 18.32,
+          "end": 18.5,
+          "word": " with"
+        },
+        {
+          "start": 18.5,
+          "end": 18.98,
+          "word": " me"
+        },
+        {
+          "start": 18.98,
+          "end": 19.58,
+          "word": " now"
+        }
+      ]
+    },
+    {
+      "start": 19.58,
+      "end": 25.74,
+      "text": " Let's talk about what you need to write this thing. You're gonna need a blue or black pen. So no red ink, please",
+      "words": [
+        {
+          "start": 19.58,
+          "end": 19.72,
+          "word": " Let's"
+        },
+        {
+          "start": 19.72,
+          "end": 19.84,
+          "word": " talk"
+        },
+        {
+          "start": 19.84,
+          "end": 20.04,
+          "word": " about"
+        },
+        {
+          "start": 20.04,
+          "end": 20.3,
+          "word": " what"
+        },
+        {
+          "start": 20.3,
+          "end": 20.46,
+          "word": " you"
+        },
+        {
+          "start": 20.46,
+          "end": 20.72,
+          "word": " need"
+        },
+        {
+          "start": 20.72,
+          "end": 20.9,
+          "word": " to"
+        },
+        {
+          "start": 20.9,
+          "end": 21.12,
+          "word": " write"
+        },
+        {
+          "start": 21.12,
+          "end": 21.38,
+          "word": " this"
+        },
+        {
+          "start": 21.38,
+          "end": 21.68,
+          "word": " thing."
+        },
+        {
+          "start": 21.68,
+          "end": 22.12,
+          "word": " You're"
+        },
+        {
+          "start": 22.12,
+          "end": 22.16,
+          "word": " gonna"
+        },
+        {
+          "start": 22.16,
+          "end": 22.32,
+          "word": " need"
+        },
+        {
+          "start": 22.32,
+          "end": 22.44,
+          "word": " a"
+        },
+        {
+          "start": 22.44,
+          "end": 22.78,
+          "word": " blue"
+        },
+        {
+          "start": 22.78,
+          "end": 23.02,
+          "word": " or"
+        },
+        {
+          "start": 23.02,
+          "end": 23.44,
+          "word": " black"
+        },
+        {
+          "start": 23.44,
+          "end": 23.94,
+          "word": " pen."
+        },
+        {
+          "start": 23.94,
+          "end": 24.36,
+          "word": " So"
+        },
+        {
+          "start": 24.36,
+          "end": 24.66,
+          "word": " no"
+        },
+        {
+          "start": 24.66,
+          "end": 25.04,
+          "word": " red"
+        },
+        {
+          "start": 25.04,
+          "end": 25.3,
+          "word": " ink,"
+        },
+        {
+          "start": 25.3,
+          "end": 25.74,
+          "word": " please"
+        }
+      ]
+    },
+    {
+      "start": 26.38,
+      "end": 31.66,
+      "text": " You can use your pencil for your rough draft if you want, but your final copy needs to be in pen",
+      "words": [
+        {
+          "start": 26.38,
+          "end": 26.86,
+          "word": " You"
+        },
+        {
+          "start": 26.86,
+          "end": 26.98,
+          "word": " can"
+        },
+        {
+          "start": 26.98,
+          "end": 27.12,
+          "word": " use"
+        },
+        {
+          "start": 27.12,
+          "end": 27.24,
+          "word": " your"
+        },
+        {
+          "start": 27.24,
+          "end": 27.42,
+          "word": " pencil"
+        },
+        {
+          "start": 27.42,
+          "end": 27.82,
+          "word": " for"
+        },
+        {
+          "start": 27.82,
+          "end": 27.98,
+          "word": " your"
+        },
+        {
+          "start": 27.98,
+          "end": 28.16,
+          "word": " rough"
+        },
+        {
+          "start": 28.16,
+          "end": 28.44,
+          "word": " draft"
+        },
+        {
+          "start": 28.44,
+          "end": 28.7,
+          "word": " if"
+        },
+        {
+          "start": 28.7,
+          "end": 28.86,
+          "word": " you"
+        },
+        {
+          "start": 28.86,
+          "end": 29.1,
+          "word": " want,"
+        },
+        {
+          "start": 29.38,
+          "end": 29.62,
+          "word": " but"
+        },
+        {
+          "start": 29.62,
+          "end": 29.84,
+          "word": " your"
+        },
+        {
+          "start": 29.84,
+          "end": 30.12,
+          "word": " final"
+        },
+        {
+          "start": 30.12,
+          "end": 30.5,
+          "word": " copy"
+        },
+        {
+          "start": 30.5,
+          "end": 30.92,
+          "word": " needs"
+        },
+        {
+          "start": 30.92,
+          "end": 31.22,
+          "word": " to"
+        },
+        {
+          "start": 31.22,
+          "end": 31.36,
+          "word": " be"
+        },
+        {
+          "start": 31.36,
+          "end": 31.48,
+          "word": " in"
+        },
+        {
+          "start": 31.48,
+          "end": 31.66,
+          "word": " pen"
+        }
+      ]
+    },
+    {
+      "start": 31.66,
+      "end": 36.84,
+      "text": " You'll also need lined paper ruler and your assignment sheet",
+      "words": [
+        {
+          "start": 31.66,
+          "end": 32.36,
+          "word": " You'll"
+        },
+        {
+          "start": 32.36,
+          "end": 32.62,
+          "word": " also"
+        },
+        {
+          "start": 32.62,
+          "end": 32.94,
+          "word": " need"
+        },
+        {
+          "start": 32.94,
+          "end": 33.6,
+          "word": " lined"
+        },
+        {
+          "start": 33.6,
+          "end": 34.04,
+          "word": " paper"
+        },
+        {
+          "start": 34.04,
+          "end": 34.84,
+          "word": " ruler"
+        },
+        {
+          "start": 34.84,
+          "end": 35.64,
+          "word": " and"
+        },
+        {
+          "start": 35.64,
+          "end": 36.04,
+          "word": " your"
+        },
+        {
+          "start": 36.04,
+          "end": 36.42,
+          "word": " assignment"
+        },
+        {
+          "start": 36.42,
+          "end": 36.84,
+          "word": " sheet"
+        }
+      ]
+    },
+    {
+      "start": 36.84,
+      "end": 39.12,
+      "text": " So go ahead and get those out on your desk",
+      "words": [
+        {
+          "start": 36.84,
+          "end": 37.28,
+          "word": " So"
+        },
+        {
+          "start": 37.28,
+          "end": 37.52,
+          "word": " go"
+        },
+        {
+          "start": 37.52,
+          "end": 37.76,
+          "word": " ahead"
+        },
+        {
+          "start": 37.76,
+          "end": 37.88,
+          "word": " and"
+        },
+        {
+          "start": 37.88,
+          "end": 38.0,
+          "word": " get"
+        },
+        {
+          "start": 38.0,
+          "end": 38.16,
+          "word": " those"
+        },
+        {
+          "start": 38.16,
+          "end": 38.34,
+          "word": " out"
+        },
+        {
+          "start": 38.34,
+          "end": 38.48,
+          "word": " on"
+        },
+        {
+          "start": 38.48,
+          "end": 38.58,
+          "word": " your"
+        },
+        {
+          "start": 38.58,
+          "end": 39.12,
+          "word": " desk"
+        }
+      ]
+    },
+    {
+      "start": 39.12,
+      "end": 46.5,
+      "text": " Next formatting just like we talked about in class in the top right corner of your first page",
+      "words": [
+        {
+          "start": 39.12,
+          "end": 40.04,
+          "word": " Next"
+        },
+        {
+          "start": 40.04,
+          "end": 40.78,
+          "word": " formatting"
+        },
+        {
+          "start": 40.78,
+          "end": 41.72,
+          "word": " just"
+        },
+        {
+          "start": 41.72,
+          "end": 41.92,
+          "word": " like"
+        },
+        {
+          "start": 41.92,
+          "end": 42.04,
+          "word": " we"
+        },
+        {
+          "start": 42.04,
+          "end": 42.22,
+          "word": " talked"
+        },
+        {
+          "start": 42.22,
+          "end": 42.42,
+          "word": " about"
+        },
+        {
+          "start": 42.42,
+          "end": 42.58,
+          "word": " in"
+        },
+        {
+          "start": 42.58,
+          "end": 42.9,
+          "word": " class"
+        },
+        {
+          "start": 42.9,
+          "end": 43.66,
+          "word": " in"
+        },
+        {
+          "start": 43.66,
+          "end": 43.8,
+          "word": " the"
+        },
+        {
+          "start": 43.8,
+          "end": 44.16,
+          "word": " top"
+        },
+        {
+          "start": 44.16,
+          "end": 44.74,
+          "word": " right"
+        },
+        {
+          "start": 44.74,
+          "end": 45.24,
+          "word": " corner"
+        },
+        {
+          "start": 45.24,
+          "end": 45.54,
+          "word": " of"
+        },
+        {
+          "start": 45.54,
+          "end": 45.66,
+          "word": " your"
+        },
+        {
+          "start": 45.66,
+          "end": 46.0,
+          "word": " first"
+        },
+        {
+          "start": 46.0,
+          "end": 46.5,
+          "word": " page"
+        }
+      ]
+    },
+    {
+      "start": 46.5,
+      "end": 54.18,
+      "text": " Write today's date under that your full name and your student number your title goes in the middle of the page",
+      "words": [
+        {
+          "start": 46.5,
+          "end": 46.88,
+          "word": " Write"
+        },
+        {
+          "start": 46.88,
+          "end": 47.38,
+          "word": " today's"
+        },
+        {
+          "start": 47.38,
+          "end": 47.76,
+          "word": " date"
+        },
+        {
+          "start": 47.76,
+          "end": 48.42,
+          "word": " under"
+        },
+        {
+          "start": 48.42,
+          "end": 48.78,
+          "word": " that"
+        },
+        {
+          "start": 48.78,
+          "end": 49.42,
+          "word": " your"
+        },
+        {
+          "start": 49.42,
+          "end": 49.7,
+          "word": " full"
+        },
+        {
+          "start": 49.7,
+          "end": 50.06,
+          "word": " name"
+        },
+        {
+          "start": 50.06,
+          "end": 50.46,
+          "word": " and"
+        },
+        {
+          "start": 50.46,
+          "end": 50.66,
+          "word": " your"
+        },
+        {
+          "start": 50.66,
+          "end": 51.04,
+          "word": " student"
+        },
+        {
+          "start": 51.04,
+          "end": 51.62,
+          "word": " number"
+        },
+        {
+          "start": 51.62,
+          "end": 52.18,
+          "word": " your"
+        },
+        {
+          "start": 52.18,
+          "end": 52.58,
+          "word": " title"
+        },
+        {
+          "start": 52.58,
+          "end": 52.92,
+          "word": " goes"
+        },
+        {
+          "start": 52.92,
+          "end": 53.2,
+          "word": " in"
+        },
+        {
+          "start": 53.2,
+          "end": 53.32,
+          "word": " the"
+        },
+        {
+          "start": 53.32,
+          "end": 53.5,
+          "word": " middle"
+        },
+        {
+          "start": 53.5,
+          "end": 53.64,
+          "word": " of"
+        },
+        {
+          "start": 53.64,
+          "end": 53.72,
+          "word": " the"
+        },
+        {
+          "start": 53.72,
+          "end": 54.18,
+          "word": " page"
+        }
+      ]
+    },
+    {
+      "start": 54.18,
+      "end": 57.92,
+      "text": " Underline it but don't write the whole thing in capitals",
+      "words": [
+        {
+          "start": 54.18,
+          "end": 55.3,
+          "word": " Underline"
+        },
+        {
+          "start": 55.3,
+          "end": 55.52,
+          "word": " it"
+        },
+        {
+          "start": 55.52,
+          "end": 55.92,
+          "word": " but"
+        },
+        {
+          "start": 55.92,
+          "end": 56.74,
+          "word": " don't"
+        },
+        {
+          "start": 56.74,
+          "end": 57.0,
+          "word": " write"
+        },
+        {
+          "start": 57.0,
+          "end": 57.14,
+          "word": " the"
+        },
+        {
+          "start": 57.14,
+          "end": 57.22,
+          "word": " whole"
+        },
+        {
+          "start": 57.22,
+          "end": 57.38,
+          "word": " thing"
+        },
+        {
+          "start": 57.38,
+          "end": 57.54,
+          "word": " in"
+        },
+        {
+          "start": 57.54,
+          "end": 57.92,
+          "word": " capitals"
+        }
+      ]
+    },
+    {
+      "start": 59.1,
+      "end": 65.98,
+      "text": " Then on every page after that put your last name and the page number in the top right corner and",
+      "words": [
+        {
+          "start": 59.1,
+          "end": 59.74,
+          "word": " Then"
+        },
+        {
+          "start": 59.74,
+          "end": 60.02,
+          "word": " on"
+        },
+        {
+          "start": 60.02,
+          "end": 60.28,
+          "word": " every"
+        },
+        {
+          "start": 60.28,
+          "end": 60.56,
+          "word": " page"
+        },
+        {
+          "start": 60.56,
+          "end": 60.8,
+          "word": " after"
+        },
+        {
+          "start": 60.8,
+          "end": 61.16,
+          "word": " that"
+        },
+        {
+          "start": 61.16,
+          "end": 61.64,
+          "word": " put"
+        },
+        {
+          "start": 61.64,
+          "end": 61.8,
+          "word": " your"
+        },
+        {
+          "start": 61.8,
+          "end": 62.06,
+          "word": " last"
+        },
+        {
+          "start": 62.06,
+          "end": 62.54,
+          "word": " name"
+        },
+        {
+          "start": 62.54,
+          "end": 63.14,
+          "word": " and"
+        },
+        {
+          "start": 63.14,
+          "end": 63.28,
+          "word": " the"
+        },
+        {
+          "start": 63.28,
+          "end": 63.62,
+          "word": " page"
+        },
+        {
+          "start": 63.62,
+          "end": 63.92,
+          "word": " number"
+        },
+        {
+          "start": 63.92,
+          "end": 64.14,
+          "word": " in"
+        },
+        {
+          "start": 64.14,
+          "end": 64.26,
+          "word": " the"
+        },
+        {
+          "start": 64.26,
+          "end": 64.54,
+          "word": " top"
+        },
+        {
+          "start": 64.54,
+          "end": 64.86,
+          "word": " right"
+        },
+        {
+          "start": 64.86,
+          "end": 65.36,
+          "word": " corner"
+        },
+        {
+          "start": 65.36,
+          "end": 65.98,
+          "word": " and"
+        }
+      ]
+    },
+    {
+      "start": 65.98,
+      "end": 69.08,
+      "text": " Try to keep your handwriting neat so it's easy to read",
+      "words": [
+        {
+          "start": 65.98,
+          "end": 66.72,
+          "word": " Try"
+        },
+        {
+          "start": 66.72,
+          "end": 66.86,
+          "word": " to"
+        },
+        {
+          "start": 66.86,
+          "end": 67.0,
+          "word": " keep"
+        },
+        {
+          "start": 67.0,
+          "end": 67.18,
+          "word": " your"
+        },
+        {
+          "start": 67.18,
+          "end": 67.52,
+          "word": " handwriting"
+        },
+        {
+          "start": 67.52,
+          "end": 67.88,
+          "word": " neat"
+        },
+        {
+          "start": 67.88,
+          "end": 68.16,
+          "word": " so"
+        },
+        {
+          "start": 68.16,
+          "end": 68.38,
+          "word": " it's"
+        },
+        {
+          "start": 68.38,
+          "end": 68.6,
+          "word": " easy"
+        },
+        {
+          "start": 68.6,
+          "end": 68.7,
+          "word": " to"
+        },
+        {
+          "start": 68.7,
+          "end": 69.08,
+          "word": " read"
+        }
+      ]
+    },
+    {
+      "start": 69.94,
+      "end": 75.54,
+      "text": " For length your essay should be between 500 and 700 words",
+      "words": [
+        {
+          "start": 69.94,
+          "end": 70.36,
+          "word": " For"
+        },
+        {
+          "start": 70.36,
+          "end": 70.68,
+          "word": " length"
+        },
+        {
+          "start": 70.68,
+          "end": 71.14,
+          "word": " your"
+        },
+        {
+          "start": 71.14,
+          "end": 71.52,
+          "word": " essay"
+        },
+        {
+          "start": 71.52,
+          "end": 71.88,
+          "word": " should"
+        },
+        {
+          "start": 71.88,
+          "end": 72.14,
+          "word": " be"
+        },
+        {
+          "start": 72.14,
+          "end": 72.72,
+          "word": " between"
+        },
+        {
+          "start": 72.72,
+          "end": 73.44,
+          "word": " 500"
+        },
+        {
+          "start": 73.44,
+          "end": 74.08,
+          "word": " and"
+        },
+        {
+          "start": 74.08,
+          "end": 74.76,
+          "word": " 700"
+        },
+        {
+          "start": 74.76,
+          "end": 75.54,
+          "word": " words"
+        }
+      ]
+    },
+    {
+      "start": 75.54,
+      "end": 83.74,
+      "text": " So I'd say aim for around 600 that would have five paragraphs an intro three body paragraphs and a conclusion",
+      "words": [
+        {
+          "start": 75.54,
+          "end": 75.98,
+          "word": " So"
+        },
+        {
+          "start": 75.98,
+          "end": 76.44,
+          "word": " I'd"
+        },
+        {
+          "start": 76.44,
+          "end": 76.64,
+          "word": " say"
+        },
+        {
+          "start": 76.64,
+          "end": 76.96,
+          "word": " aim"
+        },
+        {
+          "start": 76.96,
+          "end": 77.2,
+          "word": " for"
+        },
+        {
+          "start": 77.2,
+          "end": 77.5,
+          "word": " around"
+        },
+        {
+          "start": 77.5,
+          "end": 78.12,
+          "word": " 600"
+        },
+        {
+          "start": 78.12,
+          "end": 78.98,
+          "word": " that"
+        },
+        {
+          "start": 78.98,
+          "end": 79.06,
+          "word": " would"
+        },
+        {
+          "start": 79.06,
+          "end": 79.2,
+          "word": " have"
+        },
+        {
+          "start": 79.2,
+          "end": 79.52,
+          "word": " five"
+        },
+        {
+          "start": 79.52,
+          "end": 80.14,
+          "word": " paragraphs"
+        },
+        {
+          "start": 80.14,
+          "end": 80.46,
+          "word": " an"
+        },
+        {
+          "start": 80.46,
+          "end": 81.0,
+          "word": " intro"
+        },
+        {
+          "start": 81.0,
+          "end": 81.52,
+          "word": " three"
+        },
+        {
+          "start": 81.52,
+          "end": 81.78,
+          "word": " body"
+        },
+        {
+          "start": 81.78,
+          "end": 82.4,
+          "word": " paragraphs"
+        },
+        {
+          "start": 82.4,
+          "end": 83.02,
+          "word": " and"
+        },
+        {
+          "start": 83.02,
+          "end": 83.24,
+          "word": " a"
+        },
+        {
+          "start": 83.24,
+          "end": 83.74,
+          "word": " conclusion"
+        }
+      ]
+    },
+    {
+      "start": 83.74,
+      "end": 84.74,
+      "text": " with about",
+      "words": [
+        {
+          "start": 83.74,
+          "end": 84.24,
+          "word": " with"
+        },
+        {
+          "start": 84.24,
+          "end": 84.74,
+          "word": " about"
+        }
+      ]
+    },
+    {
+      "start": 85.48,
+      "end": 91.9,
+      "text": " Five to seven sentences each try to keep each paragraph to one main idea",
+      "words": [
+        {
+          "start": 85.48,
+          "end": 86.2,
+          "word": " Five"
+        },
+        {
+          "start": 86.2,
+          "end": 86.52,
+          "word": " to"
+        },
+        {
+          "start": 86.52,
+          "end": 86.86,
+          "word": " seven"
+        },
+        {
+          "start": 86.86,
+          "end": 87.42,
+          "word": " sentences"
+        },
+        {
+          "start": 87.42,
+          "end": 87.96,
+          "word": " each"
+        },
+        {
+          "start": 87.96,
+          "end": 88.64,
+          "word": " try"
+        },
+        {
+          "start": 88.64,
+          "end": 88.76,
+          "word": " to"
+        },
+        {
+          "start": 88.76,
+          "end": 88.9,
+          "word": " keep"
+        },
+        {
+          "start": 88.9,
+          "end": 89.1,
+          "word": " each"
+        },
+        {
+          "start": 89.1,
+          "end": 89.58,
+          "word": " paragraph"
+        },
+        {
+          "start": 89.58,
+          "end": 89.96,
+          "word": " to"
+        },
+        {
+          "start": 89.96,
+          "end": 90.46,
+          "word": " one"
+        },
+        {
+          "start": 90.46,
+          "end": 91.24,
+          "word": " main"
+        },
+        {
+          "start": 91.24,
+          "end": 91.9,
+          "word": " idea"
+        }
+      ]
+    },
+    {
+      "start": 91.9,
+      "end": 95.52,
+      "text": " It should be around three to four pages four is the maximum",
+      "words": [
+        {
+          "start": 91.9,
+          "end": 92.78,
+          "word": " It"
+        },
+        {
+          "start": 92.78,
+          "end": 92.94,
+          "word": " should"
+        },
+        {
+          "start": 92.94,
+          "end": 93.12,
+          "word": " be"
+        },
+        {
+          "start": 93.12,
+          "end": 93.38,
+          "word": " around"
+        },
+        {
+          "start": 93.38,
+          "end": 93.7,
+          "word": " three"
+        },
+        {
+          "start": 93.7,
+          "end": 93.84,
+          "word": " to"
+        },
+        {
+          "start": 93.84,
+          "end": 94.06,
+          "word": " four"
+        },
+        {
+          "start": 94.06,
+          "end": 94.5,
+          "word": " pages"
+        },
+        {
+          "start": 94.5,
+          "end": 94.94,
+          "word": " four"
+        },
+        {
+          "start": 94.94,
+          "end": 95.06,
+          "word": " is"
+        },
+        {
+          "start": 95.06,
+          "end": 95.16,
+          "word": " the"
+        },
+        {
+          "start": 95.16,
+          "end": 95.52,
+          "word": " maximum"
+        }
+      ]
+    },
+    {
+      "start": 95.52,
+      "end": 99.66,
+      "text": " But the word count is what really matters not how many lines you fill",
+      "words": [
+        {
+          "start": 95.52,
+          "end": 95.78,
+          "word": " But"
+        },
+        {
+          "start": 95.78,
+          "end": 96.36,
+          "word": " the"
+        },
+        {
+          "start": 96.36,
+          "end": 96.6,
+          "word": " word"
+        },
+        {
+          "start": 96.6,
+          "end": 96.88,
+          "word": " count"
+        },
+        {
+          "start": 96.88,
+          "end": 97.16,
+          "word": " is"
+        },
+        {
+          "start": 97.16,
+          "end": 97.34,
+          "word": " what"
+        },
+        {
+          "start": 97.34,
+          "end": 97.62,
+          "word": " really"
+        },
+        {
+          "start": 97.62,
+          "end": 98.0,
+          "word": " matters"
+        },
+        {
+          "start": 98.0,
+          "end": 98.4,
+          "word": " not"
+        },
+        {
+          "start": 98.4,
+          "end": 98.6,
+          "word": " how"
+        },
+        {
+          "start": 98.6,
+          "end": 98.76,
+          "word": " many"
+        },
+        {
+          "start": 98.76,
+          "end": 99.16,
+          "word": " lines"
+        },
+        {
+          "start": 99.16,
+          "end": 99.4,
+          "word": " you"
+        },
+        {
+          "start": 99.4,
+          "end": 99.66,
+          "word": " fill"
+        }
+      ]
+    },
+    {
+      "start": 99.66,
+      "end": 102.9,
+      "text": " Does anybody have any questions so far?",
+      "words": [
+        {
+          "start": 99.66,
+          "end": 100.62,
+          "word": " Does"
+        },
+        {
+          "start": 100.62,
+          "end": 100.9,
+          "word": " anybody"
+        },
+        {
+          "start": 100.9,
+          "end": 101.36,
+          "word": " have"
+        },
+        {
+          "start": 101.36,
+          "end": 101.68,
+          "word": " any"
+        },
+        {
+          "start": 101.68,
+          "end": 102.1,
+          "word": " questions"
+        },
+        {
+          "start": 102.1,
+          "end": 102.52,
+          "word": " so"
+        },
+        {
+          "start": 102.52,
+          "end": 102.9,
+          "word": " far?"
+        }
+      ]
+    },
+    {
+      "start": 104.22,
+      "end": 112.7,
+      "text": " No, all right for your body paragraphs each one needs a topic sentence some evidence and at least one",
+      "words": [
+        {
+          "start": 104.22,
+          "end": 104.8,
+          "word": " No,"
+        },
+        {
+          "start": 104.9,
+          "end": 105.24,
+          "word": " all"
+        },
+        {
+          "start": 105.24,
+          "end": 105.5,
+          "word": " right"
+        },
+        {
+          "start": 105.5,
+          "end": 106.34,
+          "word": " for"
+        },
+        {
+          "start": 106.34,
+          "end": 106.56,
+          "word": " your"
+        },
+        {
+          "start": 106.56,
+          "end": 106.98,
+          "word": " body"
+        },
+        {
+          "start": 106.98,
+          "end": 107.64,
+          "word": " paragraphs"
+        },
+        {
+          "start": 107.64,
+          "end": 108.1,
+          "word": " each"
+        },
+        {
+          "start": 108.1,
+          "end": 108.38,
+          "word": " one"
+        },
+        {
+          "start": 108.38,
+          "end": 108.74,
+          "word": " needs"
+        },
+        {
+          "start": 108.74,
+          "end": 108.96,
+          "word": " a"
+        },
+        {
+          "start": 108.96,
+          "end": 109.28,
+          "word": " topic"
+        },
+        {
+          "start": 109.28,
+          "end": 109.88,
+          "word": " sentence"
+        },
+        {
+          "start": 109.88,
+          "end": 110.48,
+          "word": " some"
+        },
+        {
+          "start": 110.48,
+          "end": 110.96,
+          "word": " evidence"
+        },
+        {
+          "start": 110.96,
+          "end": 111.54,
+          "word": " and"
+        },
+        {
+          "start": 111.54,
+          "end": 111.68,
+          "word": " at"
+        },
+        {
+          "start": 111.68,
+          "end": 112.02,
+          "word": " least"
+        },
+        {
+          "start": 112.02,
+          "end": 112.7,
+          "word": " one"
+        }
+      ]
+    },
+    {
+      "start": 112.7,
+      "end": 116.32,
+      "text": " example, you want at least two good sources and",
+      "words": [
+        {
+          "start": 112.7,
+          "end": 113.26,
+          "word": " example,"
+        },
+        {
+          "start": 113.92,
+          "end": 114.14,
+          "word": " you"
+        },
+        {
+          "start": 114.14,
+          "end": 114.28,
+          "word": " want"
+        },
+        {
+          "start": 114.28,
+          "end": 114.4,
+          "word": " at"
+        },
+        {
+          "start": 114.4,
+          "end": 114.64,
+          "word": " least"
+        },
+        {
+          "start": 114.64,
+          "end": 115.02,
+          "word": " two"
+        },
+        {
+          "start": 115.02,
+          "end": 115.3,
+          "word": " good"
+        },
+        {
+          "start": 115.3,
+          "end": 115.78,
+          "word": " sources"
+        },
+        {
+          "start": 115.78,
+          "end": 116.32,
+          "word": " and"
+        }
+      ]
+    },
+    {
+      "start": 116.32,
+      "end": 122.96,
+      "text": " Remember, don't just copy from them and explain how they back up your argument just like we practiced",
+      "words": [
+        {
+          "start": 116.32,
+          "end": 117.14,
+          "word": " Remember,"
+        },
+        {
+          "start": 117.34,
+          "end": 117.52,
+          "word": " don't"
+        },
+        {
+          "start": 117.52,
+          "end": 117.88,
+          "word": " just"
+        },
+        {
+          "start": 117.88,
+          "end": 118.28,
+          "word": " copy"
+        },
+        {
+          "start": 118.28,
+          "end": 118.66,
+          "word": " from"
+        },
+        {
+          "start": 118.66,
+          "end": 119.14,
+          "word": " them"
+        },
+        {
+          "start": 119.14,
+          "end": 119.46,
+          "word": " and"
+        },
+        {
+          "start": 119.46,
+          "end": 119.94,
+          "word": " explain"
+        },
+        {
+          "start": 119.94,
+          "end": 120.56,
+          "word": " how"
+        },
+        {
+          "start": 120.56,
+          "end": 120.82,
+          "word": " they"
+        },
+        {
+          "start": 120.82,
+          "end": 121.08,
+          "word": " back"
+        },
+        {
+          "start": 121.08,
+          "end": 121.3,
+          "word": " up"
+        },
+        {
+          "start": 121.3,
+          "end": 121.48,
+          "word": " your"
+        },
+        {
+          "start": 121.48,
+          "end": 121.86,
+          "word": " argument"
+        },
+        {
+          "start": 121.86,
+          "end": 122.2,
+          "word": " just"
+        },
+        {
+          "start": 122.2,
+          "end": 122.38,
+          "word": " like"
+        },
+        {
+          "start": 122.38,
+          "end": 122.54,
+          "word": " we"
+        },
+        {
+          "start": 122.54,
+          "end": 122.96,
+          "word": " practiced"
+        }
+      ]
+    },
+    {
+      "start": 122.96,
+      "end": 129.0,
+      "text": " Then your conclusion will wrap up your main points. So no new arguments at the end",
+      "words": [
+        {
+          "start": 122.96,
+          "end": 124.04,
+          "word": " Then"
+        },
+        {
+          "start": 124.04,
+          "end": 124.5,
+          "word": " your"
+        },
+        {
+          "start": 124.5,
+          "end": 125.04,
+          "word": " conclusion"
+        },
+        {
+          "start": 125.04,
+          "end": 125.44,
+          "word": " will"
+        },
+        {
+          "start": 125.44,
+          "end": 125.74,
+          "word": " wrap"
+        },
+        {
+          "start": 125.74,
+          "end": 126.04,
+          "word": " up"
+        },
+        {
+          "start": 126.04,
+          "end": 126.3,
+          "word": " your"
+        },
+        {
+          "start": 126.3,
+          "end": 126.54,
+          "word": " main"
+        },
+        {
+          "start": 126.54,
+          "end": 126.82,
+          "word": " points."
+        },
+        {
+          "start": 126.82,
+          "end": 127.2,
+          "word": " So"
+        },
+        {
+          "start": 127.2,
+          "end": 127.52,
+          "word": " no"
+        },
+        {
+          "start": 127.52,
+          "end": 127.92,
+          "word": " new"
+        },
+        {
+          "start": 127.92,
+          "end": 128.42,
+          "word": " arguments"
+        },
+        {
+          "start": 128.42,
+          "end": 128.66,
+          "word": " at"
+        },
+        {
+          "start": 128.66,
+          "end": 128.78,
+          "word": " the"
+        },
+        {
+          "start": 128.78,
+          "end": 129.0,
+          "word": " end"
+        }
+      ]
+    },
+    {
+      "start": 129.0,
+      "end": 137.32,
+      "text": " I'm gonna be marking you on four things your argument your evidence how your paragraphs are organized and your grammar and spelling",
+      "words": [
+        {
+          "start": 129.0,
+          "end": 129.38,
+          "word": " I'm"
+        },
+        {
+          "start": 129.38,
+          "end": 129.44,
+          "word": " gonna"
+        },
+        {
+          "start": 129.44,
+          "end": 129.6,
+          "word": " be"
+        },
+        {
+          "start": 129.6,
+          "end": 129.88,
+          "word": " marking"
+        },
+        {
+          "start": 129.88,
+          "end": 130.22,
+          "word": " you"
+        },
+        {
+          "start": 130.22,
+          "end": 130.52,
+          "word": " on"
+        },
+        {
+          "start": 130.52,
+          "end": 130.82,
+          "word": " four"
+        },
+        {
+          "start": 130.82,
+          "end": 131.26,
+          "word": " things"
+        },
+        {
+          "start": 131.26,
+          "end": 131.86,
+          "word": " your"
+        },
+        {
+          "start": 131.86,
+          "end": 132.38,
+          "word": " argument"
+        },
+        {
+          "start": 132.38,
+          "end": 133.08,
+          "word": " your"
+        },
+        {
+          "start": 133.08,
+          "end": 133.48,
+          "word": " evidence"
+        },
+        {
+          "start": 133.48,
+          "end": 134.02,
+          "word": " how"
+        },
+        {
+          "start": 134.02,
+          "end": 134.24,
+          "word": " your"
+        },
+        {
+          "start": 134.24,
+          "end": 134.78,
+          "word": " paragraphs"
+        },
+        {
+          "start": 134.78,
+          "end": 135.04,
+          "word": " are"
+        },
+        {
+          "start": 135.04,
+          "end": 135.48,
+          "word": " organized"
+        },
+        {
+          "start": 135.48,
+          "end": 136.24,
+          "word": " and"
+        },
+        {
+          "start": 136.24,
+          "end": 136.4,
+          "word": " your"
+        },
+        {
+          "start": 136.4,
+          "end": 136.76,
+          "word": " grammar"
+        },
+        {
+          "start": 136.76,
+          "end": 136.96,
+          "word": " and"
+        },
+        {
+          "start": 136.96,
+          "end": 137.32,
+          "word": " spelling"
+        }
+      ]
+    },
+    {
+      "start": 137.32,
+      "end": 143.4,
+      "text": " Your sources will go on a separate page at the end and that page doesn't count toward your word count",
+      "words": [
+        {
+          "start": 137.32,
+          "end": 138.0,
+          "word": " Your"
+        },
+        {
+          "start": 138.0,
+          "end": 138.46,
+          "word": " sources"
+        },
+        {
+          "start": 138.46,
+          "end": 138.78,
+          "word": " will"
+        },
+        {
+          "start": 138.78,
+          "end": 138.96,
+          "word": " go"
+        },
+        {
+          "start": 138.96,
+          "end": 139.16,
+          "word": " on"
+        },
+        {
+          "start": 139.16,
+          "end": 139.4,
+          "word": " a"
+        },
+        {
+          "start": 139.4,
+          "end": 139.76,
+          "word": " separate"
+        },
+        {
+          "start": 139.76,
+          "end": 140.44,
+          "word": " page"
+        },
+        {
+          "start": 140.44,
+          "end": 140.7,
+          "word": " at"
+        },
+        {
+          "start": 140.7,
+          "end": 140.82,
+          "word": " the"
+        },
+        {
+          "start": 140.82,
+          "end": 141.08,
+          "word": " end"
+        },
+        {
+          "start": 141.08,
+          "end": 141.3,
+          "word": " and"
+        },
+        {
+          "start": 141.3,
+          "end": 141.46,
+          "word": " that"
+        },
+        {
+          "start": 141.46,
+          "end": 141.7,
+          "word": " page"
+        },
+        {
+          "start": 141.7,
+          "end": 142.18,
+          "word": " doesn't"
+        },
+        {
+          "start": 142.18,
+          "end": 142.48,
+          "word": " count"
+        },
+        {
+          "start": 142.48,
+          "end": 142.76,
+          "word": " toward"
+        },
+        {
+          "start": 142.76,
+          "end": 142.94,
+          "word": " your"
+        },
+        {
+          "start": 142.94,
+          "end": 143.14,
+          "word": " word"
+        },
+        {
+          "start": 143.14,
+          "end": 143.4,
+          "word": " count"
+        }
+      ]
+    },
+    {
+      "start": 143.4,
+      "end": 151.4,
+      "text": " Use the citation format we practiced in class and make sure every source in your essay is on that page",
+      "words": [
+        {
+          "start": 143.4,
+          "end": 144.3,
+          "word": " Use"
+        },
+        {
+          "start": 144.3,
+          "end": 144.5,
+          "word": " the"
+        },
+        {
+          "start": 144.5,
+          "end": 145.02,
+          "word": " citation"
+        },
+        {
+          "start": 145.02,
+          "end": 145.6,
+          "word": " format"
+        },
+        {
+          "start": 145.6,
+          "end": 145.82,
+          "word": " we"
+        },
+        {
+          "start": 145.82,
+          "end": 146.26,
+          "word": " practiced"
+        },
+        {
+          "start": 146.26,
+          "end": 146.56,
+          "word": " in"
+        },
+        {
+          "start": 146.56,
+          "end": 146.86,
+          "word": " class"
+        },
+        {
+          "start": 146.86,
+          "end": 147.38,
+          "word": " and"
+        },
+        {
+          "start": 147.38,
+          "end": 147.8,
+          "word": " make"
+        },
+        {
+          "start": 147.8,
+          "end": 148.12,
+          "word": " sure"
+        },
+        {
+          "start": 148.12,
+          "end": 148.6,
+          "word": " every"
+        },
+        {
+          "start": 148.6,
+          "end": 149.08,
+          "word": " source"
+        },
+        {
+          "start": 149.08,
+          "end": 149.5,
+          "word": " in"
+        },
+        {
+          "start": 149.5,
+          "end": 149.76,
+          "word": " your"
+        },
+        {
+          "start": 149.76,
+          "end": 150.14,
+          "word": " essay"
+        },
+        {
+          "start": 150.14,
+          "end": 150.4,
+          "word": " is"
+        },
+        {
+          "start": 150.4,
+          "end": 150.68,
+          "word": " on"
+        },
+        {
+          "start": 150.68,
+          "end": 150.94,
+          "word": " that"
+        },
+        {
+          "start": 150.94,
+          "end": 151.4,
+          "word": " page"
+        }
+      ]
+    },
+    {
+      "start": 151.4,
+      "end": 153.98,
+      "text": " And get the rest of the class to work on this",
+      "words": [
+        {
+          "start": 151.4,
+          "end": 152.12,
+          "word": " And"
+        },
+        {
+          "start": 152.12,
+          "end": 152.24,
+          "word": " get"
+        },
+        {
+          "start": 152.24,
+          "end": 152.36,
+          "word": " the"
+        },
+        {
+          "start": 152.36,
+          "end": 152.64,
+          "word": " rest"
+        },
+        {
+          "start": 152.64,
+          "end": 152.84,
+          "word": " of"
+        },
+        {
+          "start": 152.84,
+          "end": 152.9,
+          "word": " the"
+        },
+        {
+          "start": 152.9,
+          "end": 153.12,
+          "word": " class"
+        },
+        {
+          "start": 153.12,
+          "end": 153.32,
+          "word": " to"
+        },
+        {
+          "start": 153.32,
+          "end": 153.5,
+          "word": " work"
+        },
+        {
+          "start": 153.5,
+          "end": 153.7,
+          "word": " on"
+        },
+        {
+          "start": 153.7,
+          "end": 153.98,
+          "word": " this"
+        }
+      ]
+    },
+    {
+      "start": 153.98,
+      "end": 161.36,
+      "text": " I'd say 10 minutes should be for planning 30 minutes for your first draft and the rest of the time for checking your work",
+      "words": [
+        {
+          "start": 153.98,
+          "end": 154.26,
+          "word": " I'd"
+        },
+        {
+          "start": 154.26,
+          "end": 154.54,
+          "word": " say"
+        },
+        {
+          "start": 154.54,
+          "end": 155.38,
+          "word": " 10"
+        },
+        {
+          "start": 155.38,
+          "end": 155.76,
+          "word": " minutes"
+        },
+        {
+          "start": 155.76,
+          "end": 156.06,
+          "word": " should"
+        },
+        {
+          "start": 156.06,
+          "end": 156.18,
+          "word": " be"
+        },
+        {
+          "start": 156.18,
+          "end": 156.34,
+          "word": " for"
+        },
+        {
+          "start": 156.34,
+          "end": 156.72,
+          "word": " planning"
+        },
+        {
+          "start": 156.72,
+          "end": 157.52,
+          "word": " 30"
+        },
+        {
+          "start": 157.52,
+          "end": 157.78,
+          "word": " minutes"
+        },
+        {
+          "start": 157.78,
+          "end": 158.0,
+          "word": " for"
+        },
+        {
+          "start": 158.0,
+          "end": 158.1,
+          "word": " your"
+        },
+        {
+          "start": 158.1,
+          "end": 158.3,
+          "word": " first"
+        },
+        {
+          "start": 158.3,
+          "end": 158.66,
+          "word": " draft"
+        },
+        {
+          "start": 158.66,
+          "end": 159.06,
+          "word": " and"
+        },
+        {
+          "start": 159.06,
+          "end": 159.16,
+          "word": " the"
+        },
+        {
+          "start": 159.16,
+          "end": 159.32,
+          "word": " rest"
+        },
+        {
+          "start": 159.32,
+          "end": 159.5,
+          "word": " of"
+        },
+        {
+          "start": 159.5,
+          "end": 159.6,
+          "word": " the"
+        },
+        {
+          "start": 159.6,
+          "end": 159.92,
+          "word": " time"
+        },
+        {
+          "start": 159.92,
+          "end": 160.24,
+          "word": " for"
+        },
+        {
+          "start": 160.24,
+          "end": 160.6,
+          "word": " checking"
+        },
+        {
+          "start": 160.6,
+          "end": 160.96,
+          "word": " your"
+        },
+        {
+          "start": 160.96,
+          "end": 161.36,
+          "word": " work"
+        }
+      ]
+    },
+    {
+      "start": 161.36,
+      "end": 165.78,
+      "text": " And before you hand it in double-check you've got all five paragraphs",
+      "words": [
+        {
+          "start": 161.36,
+          "end": 162.2,
+          "word": " And"
+        },
+        {
+          "start": 162.2,
+          "end": 162.44,
+          "word": " before"
+        },
+        {
+          "start": 162.44,
+          "end": 162.6,
+          "word": " you"
+        },
+        {
+          "start": 162.6,
+          "end": 162.76,
+          "word": " hand"
+        },
+        {
+          "start": 162.76,
+          "end": 162.88,
+          "word": " it"
+        },
+        {
+          "start": 162.88,
+          "end": 163.12,
+          "word": " in"
+        },
+        {
+          "start": 163.12,
+          "end": 163.72,
+          "word": " double"
+        },
+        {
+          "start": 163.72,
+          "end": 164.02,
+          "word": "-check"
+        },
+        {
+          "start": 164.02,
+          "end": 164.38,
+          "word": " you've"
+        },
+        {
+          "start": 164.38,
+          "end": 164.6,
+          "word": " got"
+        },
+        {
+          "start": 164.6,
+          "end": 165.04,
+          "word": " all"
+        },
+        {
+          "start": 165.04,
+          "end": 165.28,
+          "word": " five"
+        },
+        {
+          "start": 165.28,
+          "end": 165.78,
+          "word": " paragraphs"
+        }
+      ]
+    },
+    {
+      "start": 165.78,
+      "end": 172.68,
+      "text": " You're in the word count your sources are cited and your pages have numbers and your name on them",
+      "words": [
+        {
+          "start": 165.78,
+          "end": 166.58,
+          "word": " You're"
+        },
+        {
+          "start": 166.58,
+          "end": 166.68,
+          "word": " in"
+        },
+        {
+          "start": 166.68,
+          "end": 166.8,
+          "word": " the"
+        },
+        {
+          "start": 166.8,
+          "end": 167.0,
+          "word": " word"
+        },
+        {
+          "start": 167.0,
+          "end": 167.3,
+          "word": " count"
+        },
+        {
+          "start": 167.3,
+          "end": 168.08,
+          "word": " your"
+        },
+        {
+          "start": 168.08,
+          "end": 168.44,
+          "word": " sources"
+        },
+        {
+          "start": 168.44,
+          "end": 168.64,
+          "word": " are"
+        },
+        {
+          "start": 168.64,
+          "end": 168.98,
+          "word": " cited"
+        },
+        {
+          "start": 168.98,
+          "end": 169.46,
+          "word": " and"
+        },
+        {
+          "start": 169.46,
+          "end": 169.64,
+          "word": " your"
+        },
+        {
+          "start": 169.64,
+          "end": 170.02,
+          "word": " pages"
+        },
+        {
+          "start": 170.02,
+          "end": 170.46,
+          "word": " have"
+        },
+        {
+          "start": 170.46,
+          "end": 170.92,
+          "word": " numbers"
+        },
+        {
+          "start": 170.92,
+          "end": 171.46,
+          "word": " and"
+        },
+        {
+          "start": 171.46,
+          "end": 171.62,
+          "word": " your"
+        },
+        {
+          "start": 171.62,
+          "end": 171.9,
+          "word": " name"
+        },
+        {
+          "start": 171.9,
+          "end": 172.18,
+          "word": " on"
+        },
+        {
+          "start": 172.18,
+          "end": 172.68,
+          "word": " them"
+        }
+      ]
+    },
+    {
+      "start": 172.68,
+      "end": 175.98,
+      "text": " If you need more paper, just raise your hand. I'll bring some over",
+      "words": [
+        {
+          "start": 172.68,
+          "end": 173.6,
+          "word": " If"
+        },
+        {
+          "start": 173.6,
+          "end": 173.64,
+          "word": " you"
+        },
+        {
+          "start": 173.64,
+          "end": 173.74,
+          "word": " need"
+        },
+        {
+          "start": 173.74,
+          "end": 173.9,
+          "word": " more"
+        },
+        {
+          "start": 173.9,
+          "end": 174.16,
+          "word": " paper,"
+        },
+        {
+          "start": 174.16,
+          "end": 174.48,
+          "word": " just"
+        },
+        {
+          "start": 174.48,
+          "end": 174.7,
+          "word": " raise"
+        },
+        {
+          "start": 174.7,
+          "end": 174.84,
+          "word": " your"
+        },
+        {
+          "start": 174.84,
+          "end": 175.04,
+          "word": " hand."
+        },
+        {
+          "start": 175.04,
+          "end": 175.24,
+          "word": " I'll"
+        },
+        {
+          "start": 175.24,
+          "end": 175.36,
+          "word": " bring"
+        },
+        {
+          "start": 175.36,
+          "end": 175.52,
+          "word": " some"
+        },
+        {
+          "start": 175.52,
+          "end": 175.98,
+          "word": " over"
+        }
+      ]
+    },
+    {
+      "start": 176.88,
+      "end": 182.52,
+      "text": " And take a quick look at the marking criteria on your assignment sheet before you start",
+      "words": [
+        {
+          "start": 176.88,
+          "end": 177.42,
+          "word": " And"
+        },
+        {
+          "start": 177.42,
+          "end": 177.8,
+          "word": " take"
+        },
+        {
+          "start": 177.8,
+          "end": 178.12,
+          "word": " a"
+        },
+        {
+          "start": 178.12,
+          "end": 178.36,
+          "word": " quick"
+        },
+        {
+          "start": 178.36,
+          "end": 178.56,
+          "word": " look"
+        },
+        {
+          "start": 178.56,
+          "end": 178.76,
+          "word": " at"
+        },
+        {
+          "start": 178.76,
+          "end": 178.9,
+          "word": " the"
+        },
+        {
+          "start": 178.9,
+          "end": 179.24,
+          "word": " marking"
+        },
+        {
+          "start": 179.24,
+          "end": 179.82,
+          "word": " criteria"
+        },
+        {
+          "start": 179.82,
+          "end": 180.28,
+          "word": " on"
+        },
+        {
+          "start": 180.28,
+          "end": 180.42,
+          "word": " your"
+        },
+        {
+          "start": 180.42,
+          "end": 180.84,
+          "word": " assignment"
+        },
+        {
+          "start": 180.84,
+          "end": 181.28,
+          "word": " sheet"
+        },
+        {
+          "start": 181.28,
+          "end": 181.8,
+          "word": " before"
+        },
+        {
+          "start": 181.8,
+          "end": 182.06,
+          "word": " you"
+        },
+        {
+          "start": 182.06,
+          "end": 182.52,
+          "word": " start"
+        }
+      ]
+    },
+    {
+      "start": 182.52,
+      "end": 189.44,
+      "text": " If you have any questions now is the time to ask because once we start writing I want everyone working on their own",
+      "words": [
+        {
+          "start": 182.52,
+          "end": 183.56,
+          "word": " If"
+        },
+        {
+          "start": 183.56,
+          "end": 183.64,
+          "word": " you"
+        },
+        {
+          "start": 183.64,
+          "end": 183.76,
+          "word": " have"
+        },
+        {
+          "start": 183.76,
+          "end": 183.94,
+          "word": " any"
+        },
+        {
+          "start": 183.94,
+          "end": 184.44,
+          "word": " questions"
+        },
+        {
+          "start": 184.44,
+          "end": 184.82,
+          "word": " now"
+        },
+        {
+          "start": 184.82,
+          "end": 184.92,
+          "word": " is"
+        },
+        {
+          "start": 184.92,
+          "end": 185.02,
+          "word": " the"
+        },
+        {
+          "start": 185.02,
+          "end": 185.2,
+          "word": " time"
+        },
+        {
+          "start": 185.2,
+          "end": 185.36,
+          "word": " to"
+        },
+        {
+          "start": 185.36,
+          "end": 185.76,
+          "word": " ask"
+        },
+        {
+          "start": 185.76,
+          "end": 186.12,
+          "word": " because"
+        },
+        {
+          "start": 186.12,
+          "end": 186.58,
+          "word": " once"
+        },
+        {
+          "start": 186.58,
+          "end": 186.82,
+          "word": " we"
+        },
+        {
+          "start": 186.82,
+          "end": 187.08,
+          "word": " start"
+        },
+        {
+          "start": 187.08,
+          "end": 187.46,
+          "word": " writing"
+        },
+        {
+          "start": 187.46,
+          "end": 187.66,
+          "word": " I"
+        },
+        {
+          "start": 187.66,
+          "end": 187.82,
+          "word": " want"
+        },
+        {
+          "start": 187.82,
+          "end": 188.16,
+          "word": " everyone"
+        },
+        {
+          "start": 188.16,
+          "end": 188.62,
+          "word": " working"
+        },
+        {
+          "start": 188.62,
+          "end": 188.84,
+          "word": " on"
+        },
+        {
+          "start": 188.84,
+          "end": 189.0,
+          "word": " their"
+        },
+        {
+          "start": 189.0,
+          "end": 189.44,
+          "word": " own"
+        }
+      ]
+    },
+    {
+      "start": 190.54,
+      "end": 195.02,
+      "text": " Okay, if everyone's good then let's get started",
+      "words": [
+        {
+          "start": 190.54,
+          "end": 191.26,
+          "word": " Okay,"
+        },
+        {
+          "start": 192.9,
+          "end": 193.16,
+          "word": " if"
+        },
+        {
+          "start": 193.16,
+          "end": 193.58,
+          "word": " everyone's"
+        },
+        {
+          "start": 193.58,
+          "end": 193.78,
+          "word": " good"
+        },
+        {
+          "start": 193.78,
+          "end": 194.14,
+          "word": " then"
+        },
+        {
+          "start": 194.14,
+          "end": 194.64,
+          "word": " let's"
+        },
+        {
+          "start": 194.64,
+          "end": 194.74,
+          "word": " get"
+        },
+        {
+          "start": 194.74,
+          "end": 195.02,
+          "word": " started"
+        }
+      ]
+    }
+  ]
+}

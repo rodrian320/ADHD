@@ -1,0 +1,8 @@
+DogAndCar.wav contains "Barking of a dog" by Amada44 (21 April 2011).
+Source: https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg
+Original: https://upload.wikimedia.org/wikipedia/commons/a/a2/Barking_of_a_dog.ogg
+License: Creative Commons Attribution-ShareAlike 3.0 Unported
+https://creativecommons.org/licenses/by-sa/3.0/
+Changes: converted to mono PCM WAV, trimmed silence, normalized, appended a
+procedurally generated car-door impact. This adapted audio is CC BY-SA 3.0.
+Retain this attribution and license with distributed copies of the audio.

@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1380997cded582e4f953604c0552fbe5, type: 3}
+  m_Name: HomeworkEnding
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ExperienceEndingContent
+  title: Homework complete
+  endLabel: Finish
+  reviewLabel: Review key ideas
+  restartLabel: Try again
+  backLabel: Back
+  nextLabel: Next
+  finishReviewLabel: Finish review
+  reviewProgressFormat: Key idea {0} of {1}
+  completionProgressLabel: HOMEWORK STORY COMPLETE
+  returnToSelectionOnEnd: 1
+  endedTitle: Thank you
+  completedMessage: Aaron did try. Finding where the lesson stopped making sense
+    and taking the first step together gives him a way back in.
+  endedMessage: You have completed the Homework experience.
+  facilitatorPrompt: 
+  ideas:
+  - title: Aaron did try
+    explanation: He sat down at 8:00, started the video and took notes. His unfinished
+      work does not mean he never tried.
+  - title: The lesson kept moving
+    explanation: While distractions pulled Aaron away, the video continued. When
+      he looked back, he had lost the steps connecting the equations.
+  - title: Find a way back in
+    explanation: Aaron did try. Breaking the task down and finding exactly where
+      he got lost gives him a way back in. This is often the hardest part for students
+      with ADHD.

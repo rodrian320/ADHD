@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ff8464905b974245a8efc442ba12bb5, type: 3}
+  m_Name: HomeworkQuiz
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ClassroomQuiz
+  quizId: homework_understanding
+  title: Homework learning check
+  questions:
+  - id: passing_time
+    prompt: Aaron sat down at 8:00 PM and still hadn't started the questions at 8:40.
+      Which difficulty does this best show?
+    answers:
+    - id: a
+      text: He didn't care about the homework
+      correct: 0
+      feedback: Aaron sat down, started the lesson and took notes. His surprise at
+        8:40 shows that he had not noticed how much time had passed.
+    - id: b
+      text: He lost track of how much time was passing
+      correct: 1
+      feedback: Aaron was surprised when the clock showed 8:40. He had started at
+        8:00 but lost track of time while distractions interrupted his work.
+    - id: c
+      text: The homework was too long for one night
+      correct: 0
+      feedback: The scene does not establish that the homework was too long. It shows
+        Aaron losing track of time while trying to follow the lesson.
+    - id: d
+      text: He was avoiding the work on purpose
+      correct: 0
+      feedback: Aaron started the lesson and tried to take notes. The scene shows
+        interrupted progress and unnoticed time passing, rather than deliberate avoidance.
+  - id: missed_step
+    prompt: Why did Aaron miss the step where the tutor moved the 5?
+    answers:
+    - id: a
+      text: Algebra is too advanced for him
+      correct: 0
+      feedback: The scene does not establish that algebra is beyond Aaron's ability.
+        The phone drew his attention away while the tutor continued the subtraction
+        step.
+    - id: b
+      text: He wasn't watching the video
+      correct: 0
+      feedback: Aaron had started watching the lesson. The phone interrupted his
+        attention, and the video kept playing while he looked away.
+    - id: c
+      text: A distraction pulled him away, and when he came back the lesson had moved
+        on
+      correct: 1
+      feedback: The phone notification pulled Aaron away while the tutor subtracted
+        5. When he looked back, the lesson had already moved to the next step.
+    - id: d
+      text: The video explained it too quickly for anyone
+      correct: 0
+      feedback: The scene does not show that the pace was too fast for everyone.
+        It shows Aaron missing a step because the lesson continued during a distraction.
+  - id: choosing_task
+    prompt: When Aaron saw his English binder, he couldn't decide whether to do math
+      or English first. What does this show?
+    answers:
+    - id: a
+      text: Too many choices made it hard to begin anything
+      correct: 1
+      feedback: Seeing another task left Aaron going back and forth between math
+        and English. He struggled to decide on the next action and get started on
+        it.
+    - id: b
+      text: He prefers English to math
+      correct: 0
+      feedback: Aaron wondered whether English might be faster, but the scene does
+        not show a settled preference. He remained unsure which task to tackle next.
+    - id: c
+      text: He was making a good plan
+      correct: 0
+      feedback: Aaron's thoughts kept switching between the two tasks without settling
+        on a next step. The scene shows difficulty choosing how to proceed.
+    - id: d
+      text: He had too much homework that night
+      correct: 0
+      feedback: The scene does not establish that the workload was excessive. It
+        shows Aaron struggling to choose between tasks and begin the next step.
+  - id: effort_progress
+    prompt: When his mom asked, Aaron said "Yeah, I'm working on it!" and then thought
+      "Am I, though?" What does this suggest?
+    answers:
+    - id: a
+      text: He was lying to avoid getting in trouble
+      correct: 0
+      feedback: Aaron had started the lesson and tried to take notes. His private
+        question shows uncertainty about his progress; it does not establish deliberate
+        lying.
+    - id: b
+      text: He was trying, but realized he wasn't making progress and didn't know
+        how to say so
+      correct: 1
+      feedback: Aaron was making an effort, but his unfinished notes and missed steps
+        left him unsure whether he was getting anywhere or how to explain that.
+    - id: c
+      text: He didn't want his mom to bother him
+      correct: 0
+      feedback: His private thought focuses on whether he is making progress. The
+        scene shows effort and uncertainty, rather than simply wanting his mom to
+        leave him alone.
+    - id: d
+      text: He had already finished most of the homework
+      correct: 0
+      feedback: Aaron had not started the practice questions, and his notes were
+        incomplete. He was questioning his progress, not confirming that the work
+        was nearly done.

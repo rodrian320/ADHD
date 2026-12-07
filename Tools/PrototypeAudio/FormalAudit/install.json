@@ -1,0 +1,806 @@
+{
+  "sourceHashes": {
+    "Teacher_Dialogue": "66a00407b7545a299dbed23cdeffb7d1651ab9e6b59e9abb82569787ad5d9ff5",
+    "Teacher_Simulation": "11a89958b4ab0dc7d4ccdd0e07f8324115c94eb47782b77316bd49e834cc9531"
+  },
+  "cuts": [
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_01.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          0,
+          5.5
+        ]
+      ],
+      "duration": 5.5,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_02.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          6.6,
+          11.4
+        ]
+      ],
+      "duration": 4.8,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_03.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          13,
+          13.9
+        ]
+      ],
+      "duration": 0.9,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_04.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          14.5,
+          15.6
+        ]
+      ],
+      "duration": 1.1,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_05.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          16.6,
+          18.85
+        ]
+      ],
+      "duration": 2.25,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_06.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          19.9,
+          24.55
+        ]
+      ],
+      "duration": 4.65,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_07.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          24.95,
+          30.65
+        ]
+      ],
+      "duration": 5.7,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_08.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          32.05,
+          36.05
+        ]
+      ],
+      "duration": 4.0,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_09.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          37.05,
+          38.85
+        ]
+      ],
+      "duration": 1.8,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_10.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          39.9,
+          44.3
+        ]
+      ],
+      "duration": 4.4,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_11.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          45.2,
+          49
+        ]
+      ],
+      "duration": 3.8,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_12.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          50.15,
+          56.95
+        ]
+      ],
+      "duration": 6.8,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_13.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          57.8,
+          62.2
+        ]
+      ],
+      "duration": 4.4,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_14.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          63.35,
+          66.3
+        ]
+      ],
+      "duration": 2.95,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_15.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          67.65,
+          71.45
+        ]
+      ],
+      "duration": 3.8,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_16.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          72.7,
+          75.45
+        ]
+      ],
+      "duration": 2.75,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_17.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          77.15,
+          85
+        ]
+      ],
+      "duration": 7.85,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_18.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          86.55,
+          88.65
+        ]
+      ],
+      "duration": 2.1,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_19.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          89.9,
+          94.95
+        ]
+      ],
+      "duration": 5.05,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_20.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          96,
+          101.8
+        ]
+      ],
+      "duration": 5.8,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_21.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          102.9,
+          106.15
+        ]
+      ],
+      "duration": 3.25,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_22.wav",
+      "source": "Teacher_Dialogue",
+      "ranges": [
+        [
+          107.15,
+          111.468625
+        ]
+      ],
+      "duration": 4.318625,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Lecture.wav",
+      "source": "Teacher_Simulation",
+      "ranges": [
+        [
+          0,
+          99.9
+        ],
+        [
+          104,
+          190.1
+        ]
+      ],
+      "duration": 186.0,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Question.wav",
+      "source": "Teacher_Simulation",
+      "ranges": [
+        [
+          99.9,
+          104
+        ]
+      ],
+      "duration": 4.1,
+      "exactDecodedSamples": true
+    },
+    {
+      "path": "Assets/Audio/Formal/Clips/Teacher_Closing.wav",
+      "source": "Teacher_Simulation",
+      "ranges": [
+        [
+          190.1,
+          195.209625
+        ]
+      ],
+      "duration": 5.109625,
+      "exactDecodedSamples": true
+    }
+  ],
+  "dialogue": [
+    {
+      "content": "ClassroomOpeningMeeting",
+      "section": "introduction",
+      "index": 0,
+      "text": "Aaron, you're the only one who hasn't handed in the assignment. Can you tell me what happened?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_01.wav"
+    },
+    {
+      "content": "ClassroomOpeningMeeting",
+      "section": "introduction",
+      "index": 2,
+      "text": "You seemed to understand it in class. I'm not sure what's getting in the way.",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_02.wav"
+    },
+    {
+      "content": "ClassroomOpeningMeeting",
+      "section": "introduction",
+      "index": 3,
+      "text": "Aaron?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_03.wav"
+    },
+    {
+      "content": "ClassroomOpeningMeeting",
+      "section": "introduction",
+      "index": 4,
+      "text": "Are you listening?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_04.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "introduction",
+      "index": 0,
+      "text": "Do you want to talk about how you’re feeling?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_05.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "introduction",
+      "index": 2,
+      "text": "That’s okay. Can we talk about the missing assignment instead?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_06.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "introduction",
+      "index": 4,
+      "text": "You’re not in trouble. I just want to understand what happened when you tried to start it.",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_07.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "introduction",
+      "index": 7,
+      "text": "Was there a particular part that was difficult to begin?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_08.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "introduction",
+      "index": 10,
+      "text": "What happened after that?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_09.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "response",
+      "branch": 0,
+      "text": "Aaron, you need to manage your time better. You had plenty of time to complete this.",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_10.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "consequence",
+      "branch": 0,
+      "index": 1,
+      "text": "Make sure to start your next assignment earlier, and this won't happen again.",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_11.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "response",
+      "branch": 1,
+      "text": "It sounds like figuring out where to begin was the hardest part. We can choose the first step together.",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_12.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "consequence",
+      "branch": 1,
+      "index": 1,
+      "text": "Let’s just figure out one small step first. What feels manageable?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_13.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "consequence",
+      "branch": 1,
+      "index": 3,
+      "text": "Okay. What could you do after that?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_14.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "consequence",
+      "branch": 1,
+      "index": 5,
+      "text": "Great, that’s enough for a first step. Let's start there.",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_15.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "response",
+      "branch": 2,
+      "text": "Would it help if I repeated the instructions?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_16.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "consequence",
+      "branch": 2,
+      "index": 1,
+      "text": "That’s okay. Sometimes people hear the instructions but didn't catch an important part. What do you remember?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_17.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "consequence",
+      "branch": 2,
+      "index": 3,
+      "text": "Which part is still unclear?",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_18.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "consequence",
+      "branch": 2,
+      "index": 6,
+      "text": "The first step is only to write down three possible ideas. The essay comes later.",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_19.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "response",
+      "branch": 3,
+      "text": "Don't worry. Everyone finds instructions hard sometimes. You'll be able to figure it out.",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_20.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "consequence",
+      "branch": 3,
+      "index": 1,
+      "text": "You're a smart kid. Just give it another try tonight.",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_21.wav"
+    },
+    {
+      "content": "ClassroomConversationTwo",
+      "section": "consequence",
+      "branch": 3,
+      "index": 4,
+      "text": "You'll get there. Just take it one step at a time.",
+      "path": "Assets/Audio/Formal/Clips/Teacher_Dialogue_22.wav"
+    }
+  ],
+  "lecture": "Assets/Audio/Formal/Clips/Teacher_Lecture.wav",
+  "question": "Assets/Audio/Formal/Clips/Teacher_Question.wav",
+  "closing": "Assets/Audio/Formal/Clips/Teacher_Closing.wav",
+  "lines": [
+    {
+      "speaker": "Teacher",
+      "text": "Alright class, settle in, because we're going to talk about the assignment,",
+      "startSeconds": 0.0,
+      "endSeconds": 3.28
+    },
+    {
+      "speaker": "Teacher",
+      "text": "so I want everyone to listen carefully.",
+      "startSeconds": 3.28,
+      "endSeconds": 5.98
+    },
+    {
+      "speaker": "Teacher",
+      "text": "For today's class, we're going to be working on the essay assignment,",
+      "startSeconds": 6.48,
+      "endSeconds": 10.2
+    },
+    {
+      "speaker": "Teacher",
+      "text": "which is worth 20% of your final grade in the course,",
+      "startSeconds": 10.2,
+      "endSeconds": 13.68
+    },
+    {
+      "speaker": "Teacher",
+      "text": "so everyone needs to pay attention.",
+      "startSeconds": 13.68,
+      "endSeconds": 15.66
+    },
+    {
+      "speaker": "Teacher",
+      "text": "There's a lot of info, so stick with me.",
+      "startSeconds": 15.66,
+      "endSeconds": 19.1
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Let's talk about what you need to write this thing.",
+      "startSeconds": 19.58,
+      "endSeconds": 21.68
+    },
+    {
+      "speaker": "Teacher",
+      "text": "You're going to need a blue or black pen, so no red ink please.",
+      "startSeconds": 21.68,
+      "endSeconds": 25.86
+    },
+    {
+      "speaker": "Teacher",
+      "text": "You can use pencil for your rough draft if you want,",
+      "startSeconds": 26.38,
+      "endSeconds": 29.22
+    },
+    {
+      "speaker": "Teacher",
+      "text": "but your final copy needs to be in pen.",
+      "startSeconds": 29.38,
+      "endSeconds": 31.66
+    },
+    {
+      "speaker": "Teacher",
+      "text": "You'll also need lined paper, a ruler, and your assignment sheet,",
+      "startSeconds": 31.66,
+      "endSeconds": 36.84
+    },
+    {
+      "speaker": "Teacher",
+      "text": "so go ahead and get those out on your desk.",
+      "startSeconds": 36.84,
+      "endSeconds": 39.12
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Next is formatting, just like we talked about in class.",
+      "startSeconds": 39.12,
+      "endSeconds": 42.9
+    },
+    {
+      "speaker": "Teacher",
+      "text": "In the top right corner of your first page, write today's date,",
+      "startSeconds": 42.9,
+      "endSeconds": 47.76
+    },
+    {
+      "speaker": "Teacher",
+      "text": "and under that, your full name and your student number.",
+      "startSeconds": 47.76,
+      "endSeconds": 51.62
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Your title goes in the middle of the page.",
+      "startSeconds": 51.62,
+      "endSeconds": 54.18
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Underline it, but don't write the whole thing in capitals.",
+      "startSeconds": 54.18,
+      "endSeconds": 58.04
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Then on every page after that,",
+      "startSeconds": 59.1,
+      "endSeconds": 61.16
+    },
+    {
+      "speaker": "Teacher",
+      "text": "put your last name and the page number in the top right corner,",
+      "startSeconds": 61.16,
+      "endSeconds": 65.36
+    },
+    {
+      "speaker": "Teacher",
+      "text": "and try to keep your handwriting neat so it's easy to read.",
+      "startSeconds": 65.36,
+      "endSeconds": 69.2
+    },
+    {
+      "speaker": "Teacher",
+      "text": "For length, your essay should be between 500 and 700 words,",
+      "startSeconds": 69.94,
+      "endSeconds": 75.54
+    },
+    {
+      "speaker": "Teacher",
+      "text": "so I'd say aim for around 600.",
+      "startSeconds": 75.54,
+      "endSeconds": 78.12
+    },
+    {
+      "speaker": "Teacher",
+      "text": "That would have five paragraphs,",
+      "startSeconds": 78.12,
+      "endSeconds": 80.14
+    },
+    {
+      "speaker": "Teacher",
+      "text": "an intro, three body paragraphs, and a conclusion",
+      "startSeconds": 80.14,
+      "endSeconds": 83.74
+    },
+    {
+      "speaker": "Teacher",
+      "text": "with about five to seven sentences each.",
+      "startSeconds": 83.74,
+      "endSeconds": 87.96
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Try to keep each paragraph to one main idea.",
+      "startSeconds": 87.96,
+      "endSeconds": 92.02
+    },
+    {
+      "speaker": "Teacher",
+      "text": "That should be around three to four pages, but four is the maximum.",
+      "startSeconds": 92.78,
+      "endSeconds": 95.64
+    },
+    {
+      "speaker": "Teacher",
+      "text": "The word count is what really matters, not how many lines you fill.",
+      "startSeconds": 95.78,
+      "endSeconds": 99.78
+    },
+    {
+      "speaker": "Teacher",
+      "text": "No? Alright, for your body paragraphs, each one needs a topic sentence,",
+      "startSeconds": 100.12,
+      "endSeconds": 105.78
+    },
+    {
+      "speaker": "Teacher",
+      "text": "some evidence, and at least one example.",
+      "startSeconds": 105.78,
+      "endSeconds": 109.28
+    },
+    {
+      "speaker": "Teacher",
+      "text": "You'll want at least two good sources, and remember, don't just copy from them.",
+      "startSeconds": 110.04,
+      "endSeconds": 115.16
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Explain how they back up your argument, just like we practiced.",
+      "startSeconds": 115.36,
+      "endSeconds": 118.86
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Then, your conclusion will wrap up your main points,",
+      "startSeconds": 118.86,
+      "endSeconds": 122.72
+    },
+    {
+      "speaker": "Teacher",
+      "text": "so no new arguments at the end.",
+      "startSeconds": 122.72,
+      "endSeconds": 124.9
+    },
+    {
+      "speaker": "Teacher",
+      "text": "I'm going to be marking you on four things.",
+      "startSeconds": 124.9,
+      "endSeconds": 127.16
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Your argument, your evidence,",
+      "startSeconds": 127.16,
+      "endSeconds": 129.38
+    },
+    {
+      "speaker": "Teacher",
+      "text": "how your paragraphs are organized, and your grammar and spelling.",
+      "startSeconds": 129.38,
+      "endSeconds": 133.22
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Your sources will go on a separate page at the end,",
+      "startSeconds": 133.22,
+      "endSeconds": 136.98
+    },
+    {
+      "speaker": "Teacher",
+      "text": "and that page doesn't count toward your word count.",
+      "startSeconds": 136.98,
+      "endSeconds": 139.3
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Use the citation format we practiced in class,",
+      "startSeconds": 139.3,
+      "endSeconds": 142.76
+    },
+    {
+      "speaker": "Teacher",
+      "text": "and make sure every source in your essay is on that page.",
+      "startSeconds": 142.76,
+      "endSeconds": 147.3
+    },
+    {
+      "speaker": "Teacher",
+      "text": "You've got the rest of the class to work on this.",
+      "startSeconds": 147.3,
+      "endSeconds": 149.88
+    },
+    {
+      "speaker": "Teacher",
+      "text": "I'd say 10 minutes should be for planning, 30 minutes for your first draft,",
+      "startSeconds": 149.88,
+      "endSeconds": 154.56
+    },
+    {
+      "speaker": "Teacher",
+      "text": "and then the rest of the time for checking your work.",
+      "startSeconds": 154.56,
+      "endSeconds": 157.38
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Before you hand it in, double check you've got all five paragraphs,",
+      "startSeconds": 158.1,
+      "endSeconds": 161.68
+    },
+    {
+      "speaker": "Teacher",
+      "text": "you're in the word count, your sources are cited,",
+      "startSeconds": 161.68,
+      "endSeconds": 164.88
+    },
+    {
+      "speaker": "Teacher",
+      "text": "and your pages have numbers and your name on them.",
+      "startSeconds": 164.88,
+      "endSeconds": 168.58
+    },
+    {
+      "speaker": "Teacher",
+      "text": "If you need more paper, just raise your hand and I'll bring some over.",
+      "startSeconds": 168.58,
+      "endSeconds": 172.0
+    },
+    {
+      "speaker": "Teacher",
+      "text": "Oh, and take a quick look at the marking criteria",
+      "startSeconds": 172.78,
+      "endSeconds": 175.72
+    },
+    {
+      "speaker": "Teacher",
+      "text": "on your assignment sheet before you start.",
+      "startSeconds": 175.72,
+      "endSeconds": 178.42
+    },
+    {
+      "speaker": "Teacher",
+      "text": "If you have any questions, now's the time to ask,",
+      "startSeconds": 178.42,
+      "endSeconds": 181.66
+    },
+    {
+      "speaker": "Teacher",
+      "text": "because once we start writing, I want everyone working on their own.",
+      "startSeconds": 181.66,
+      "endSeconds": 185.46
+    }
+  ],
+  "gates": [
+    6.48,
+    26.38,
+    49.13057971014492,
+    75.54,
+    99.9,
+    116.73411971830986,
+    133.22,
+    149.88,
+    163.98370370370372,
+    186.0
+  ]
+}

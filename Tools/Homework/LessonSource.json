@@ -1,0 +1,539 @@
+{
+  "duration": 144.853,
+  "course": [
+    {
+      "id": "intro",
+      "at": 4.22,
+      "duration": 9.32,
+      "text": "Hi everyone! Today we're looking at two-step equations. A two-step equation is just an equation where you need two moves to get the variable by itself.",
+      "board": "TWO-STEP EQUATIONS\n\nGet x alone",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "TODAY / TWO-STEP EQUATIONS",
+          "working": "Two moves.\nOne unknown.",
+          "annotation": "A variable is the number we want to find."
+        },
+        {
+          "at": 3.9,
+          "heading": "TODAY / TWO-STEP EQUATIONS",
+          "working": "3x + 5 = 20\nx = ?",
+          "annotation": "We will undo two operations to find x."
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "at": 13.54,
+      "duration": 9.47,
+      "text": "The goal is always the same. Get x alone on one side. To do that, we undo whatever's been done to x, in the reverse order.",
+      "board": "TWO-STEP EQUATIONS\n\nUndo in reverse order",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "THE GOAL / GET x ALONE",
+          "working": "3x + 5 = 20\nx = ?",
+          "annotation": "Keep the two sides equal."
+        },
+        {
+          "at": 5,
+          "heading": "WORK BACKWARDS",
+          "working": "Multiply, then add.\nUndo in reverse.",
+          "annotation": "First undo addition. Then undo multiplication."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "at": 23.01,
+      "duration": 12.75,
+      "text": "Let's try one. Three x plus five equals twenty. So x has been multiplied by three, and then five was added. We undo those backwards, so first we deal with the plus five.",
+      "board": "3x + 5 = 20",
+      "notes": "MATH NOTES\n\n3x + 5 = 20\n\n____________",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "EXAMPLE 01 / TWO OPERATIONS",
+          "working": "3x + 5 = 20",
+          "annotation": "Find the value of x."
+        },
+        {
+          "at": 4.4,
+          "heading": "EXAMPLE 01 / WHAT HAPPENED TO x?",
+          "working": "x\n3x\n3x + 5 = 20",
+          "annotation": "Multiply by 3.\nThen add 5."
+        },
+        {
+          "at": 10.5,
+          "heading": "EXAMPLE 01 / UNDO THE LAST OPERATION",
+          "working": "3x + 5 = 20",
+          "annotation": "Start with the +5. Subtract 5 from BOTH sides."
+        }
+      ]
+    },
+    {
+      "id": "subtract",
+      "at": 35.76,
+      "duration": 5.69,
+      "text": "We subtract five from both sides, because whatever you do to one side, you do to the other.",
+      "board": "3x + 5 = 20\n\n3x + 5 - 5 = 20 - 5",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "STEP 1 / SUBTRACT 5",
+          "working": "3x + 5 = 20",
+          "annotation": "Whatever we do on one side, we do on the other."
+        },
+        {
+          "at": 1.1,
+          "heading": "STEP 1 / SUBTRACT 5",
+          "working": "3x + 5 = 20\n3x + 5 - 5 = 20 - 5",
+          "annotation": "Subtract the same amount from both sides."
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "at": 41.45,
+      "duration": 3.42,
+      "text": "That gives us three x equals fifteen.",
+      "board": "3x = 15",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "STEP 1 / SIMPLIFY",
+          "working": "3x + 5 - 5 = 20 - 5",
+          "annotation": "The +5 and -5 cancel."
+        },
+        {
+          "at": 0.65,
+          "heading": "STEP 1 / SIMPLIFY",
+          "working": "3x + 5 - 5 = 20 - 5\n3x = 15",
+          "annotation": "One operation left: multiplication."
+        }
+      ]
+    },
+    {
+      "id": "divide",
+      "at": 44.87,
+      "duration": 9.12,
+      "text": "Now x is being multiplied by three, so we do the opposite and divide both sides by three. And that leaves us with x equals five.",
+      "board": "3x / 3 = 15 / 3\n\nx = 5",
+      "notes": "MATH NOTES\n\n3x + 5 = 20\n\n____________\n\nx = ...",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "STEP 2 / DIVIDE BY 3",
+          "working": "3x = 15",
+          "annotation": "The opposite of multiplying is dividing."
+        },
+        {
+          "at": 3.8,
+          "heading": "STEP 2 / DIVIDE BOTH SIDES",
+          "working": "3x = 15\n3x / 3 = 15 / 3",
+          "annotation": "Divide BOTH sides by 3."
+        },
+        {
+          "at": 6.6,
+          "heading": "STEP 2 / SOLVE",
+          "working": "3x = 15\n3x / 3 = 15 / 3\nx = 5",
+          "annotation": "Now x is on its own."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "at": 53.99,
+      "duration": 12.67,
+      "text": "Let's check our work. If we put five back into the original equation, that gives us three times five, which is fifteen, plus five is twenty. So we know that x equals five!",
+      "board": "CHECK\n\n3(5) + 5 = 20",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "CHECK / USE THE ORIGINAL EQUATION",
+          "working": "3x + 5 = 20",
+          "annotation": "Put 5 back in place of x."
+        },
+        {
+          "at": 1.7,
+          "heading": "CHECK / SUBSTITUTE x = 5",
+          "working": "3x + 5 = 20\n3(5) + 5 = 20",
+          "annotation": "Does the left side equal the right side?"
+        },
+        {
+          "at": 6.5,
+          "heading": "CHECK / SIMPLIFY",
+          "working": "3(5) + 5 = 20\n15 + 5 = 20\n20 = 20",
+          "annotation": "Both sides match.\nx = 5 is correct."
+        }
+      ]
+    },
+    {
+      "id": "pizza",
+      "at": 66.66,
+      "duration": 13.77,
+      "text": "Okay, now a word problem. Your class is ordering pizza for a party. Each pizza costs twelve dollars, and there's a six dollar delivery fee. The total comes to fifty-four dollars. How many pizzas did you order?",
+      "board": "PIZZA ORDER\n\n$12 per pizza + $6 delivery\nTotal: $54",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "YOUR TURN / A PIZZA ORDER",
+          "working": "Pizza for the class",
+          "annotation": "How many pizzas did the class order?"
+        },
+        {
+          "at": 5.2,
+          "heading": "WORD PROBLEM / THE COSTS",
+          "working": "$12 per pizza\n+ $6 delivery",
+          "annotation": "The delivery fee is paid once."
+        },
+        {
+          "at": 9.4,
+          "heading": "WORD PROBLEM / THE TOTAL",
+          "working": "$12 per pizza\n+ $6 delivery\nTotal: $54",
+          "annotation": "Let p stand for the number of pizzas."
+        }
+      ]
+    },
+    {
+      "id": "pizza_equation",
+      "at": 80.43,
+      "duration": 11.07,
+      "text": "Let's call the number of pizzas p. Twelve p plus six equals fifty-four. If you subtract the delivery fee from both sides, you get twelve p equals forty-eight.",
+      "board": "12p + 6 = 54\n\n12p = 48",
+      "notes": "MATH NOTES\n3x + 5 = 20\n____________\nx = ...\n\n12p + 6 = 54\n____________",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "MODEL / LET p = NUMBER OF PIZZAS",
+          "working": "12p + 6 = 54",
+          "annotation": "Pizza cost + delivery = total cost."
+        },
+        {
+          "at": 6.1,
+          "heading": "STEP 1 / REMOVE THE DELIVERY FEE",
+          "working": "12p + 6 = 54\n12p + 6 - 6 = 54 - 6",
+          "annotation": "Subtract $6 from both sides."
+        },
+        {
+          "at": 8.4,
+          "heading": "STEP 1 / SIMPLIFY",
+          "working": "12p + 6 = 54\n12p = 48",
+          "annotation": "$48 is the cost of the pizzas alone."
+        }
+      ]
+    },
+    {
+      "id": "pizza_result",
+      "at": 91.5,
+      "duration": 6.32,
+      "text": "Then divide by twelve, and you get p equals four. So your class ordered four pizzas.",
+      "board": "12p / 12 = 48 / 12\n\np = 4 pizzas",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "STEP 2 / DIVIDE BY THE PRICE",
+          "working": "12p = 48\n12p / 12 = 48 / 12",
+          "annotation": "Each pizza costs $12."
+        },
+        {
+          "at": 2.2,
+          "heading": "ANSWER / FOUR PIZZAS",
+          "working": "12p / 12 = 48 / 12\np = 4",
+          "annotation": "The class ordered four pizzas."
+        }
+      ]
+    },
+    {
+      "id": "example_two",
+      "at": 97.82,
+      "duration": 11.77,
+      "text": "Let's do one more example, this time with subtraction. Two x minus seven equals nine. Here seven is being subtracted, so the opposite is to add seven to both sides.",
+      "board": "2x - 7 = 9\n\n2x - 7 + 7 = 9 + 7",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "EXAMPLE 02 / WITH SUBTRACTION",
+          "working": "2x - 7 = 9",
+          "annotation": "This time, 7 was subtracted."
+        },
+        {
+          "at": 6.4,
+          "heading": "STEP 1 / ADD 7",
+          "working": "2x - 7 = 9\n2x - 7 + 7 = 9 + 7",
+          "annotation": "Undo subtraction by adding 7 to both sides."
+        }
+      ]
+    },
+    {
+      "id": "add_result",
+      "at": 109.59,
+      "duration": 2.97,
+      "text": "That leaves us with two x equals sixteen.",
+      "board": "2x = 16",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "STEP 1 / SIMPLIFY",
+          "working": "2x - 7 + 7 = 9 + 7",
+          "annotation": "The -7 and +7 cancel."
+        },
+        {
+          "at": 0.5,
+          "heading": "STEP 1 / SIMPLIFY",
+          "working": "2x - 7 + 7 = 9 + 7\n2x = 16",
+          "annotation": "Now undo multiplication by 2."
+        }
+      ]
+    },
+    {
+      "id": "divide_two",
+      "at": 112.56,
+      "duration": 4.72,
+      "text": "Then divide both sides by two. That gives us x equals eight.",
+      "board": "2x / 2 = 16 / 2\n\nx = 8",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "STEP 2 / DIVIDE BY 2",
+          "working": "2x = 16\n2x / 2 = 16 / 2",
+          "annotation": "Divide both sides by 2."
+        },
+        {
+          "at": 2.3,
+          "heading": "STEP 2 / SOLVE",
+          "working": "2x / 2 = 16 / 2\nx = 8",
+          "annotation": "Check 8 in the original equation."
+        }
+      ]
+    },
+    {
+      "id": "check_two",
+      "at": 117.28,
+      "duration": 7.97,
+      "text": "Always make sure to check! Two times eight is sixteen, minus seven is nine, which fits our original equation.",
+      "board": "CHECK\n\n2(8) - 7 = 9",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "CHECK / SUBSTITUTE x = 8",
+          "working": "2x - 7 = 9",
+          "annotation": "Replace x with 8."
+        },
+        {
+          "at": 2.4,
+          "heading": "CHECK / SUBSTITUTE x = 8",
+          "working": "2(8) - 7 = 9\n16 - 7 = 9",
+          "annotation": "Work out the left side."
+        },
+        {
+          "at": 4.5,
+          "heading": "CHECK / BOTH SIDES MATCH",
+          "working": "2(8) - 7 = 9\n16 - 7 = 9\n9 = 9",
+          "annotation": "x = 8 is correct."
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "at": 125.25,
+      "duration": 11.77,
+      "text": "So, quick recap. Step one: undo the adding or subtracting. Step two: undo the multiplying or dividing. And step three: check your answer by plugging it back in.",
+      "board": "1  Undo + or -\n2  Undo multiplication or division\n3  Check your answer",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "RECAP / THREE THINGS TO REMEMBER",
+          "working": "1. Undo + or -",
+          "annotation": "Use the opposite operation."
+        },
+        {
+          "at": 4.9,
+          "heading": "RECAP / THREE THINGS TO REMEMBER",
+          "working": "1. Undo + or -\n2. Undo multiply / divide",
+          "annotation": "Always do the same thing to both sides."
+        },
+        {
+          "at": 8.3,
+          "heading": "RECAP / THREE THINGS TO REMEMBER",
+          "working": "1. Undo + or -\n2. Undo multiply / divide\n3. Check your answer",
+          "annotation": "Substitute your answer into the original equation."
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "at": 137.02,
+      "duration": 4.925,
+      "text": "Now try the practice questions on your worksheet. You've got this. See you next time!",
+      "board": "PRACTICE\n\n2x + 3 = 11\n4x - 5 = 19\nx / 3 + 2 = 6",
+      "notes": "",
+      "screenSteps": [
+        {
+          "at": 0,
+          "heading": "PRACTICE / TRY THESE ON YOUR WORKSHEET",
+          "working": "2x + 3 = 11\n4x - 5 = 19\nx / 3 + 2 = 6",
+          "annotation": "Show your steps.\n\nCheck each answer."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "at": 0,
+      "duration": 4.07,
+      "voiceDelay": 0,
+      "text": "Okay. Math. Let's just get this done.",
+      "speaker": "AARON",
+      "thought": false,
+      "target": 0,
+      "action": 0,
+      "effectName": null
+    },
+    {
+      "id": "phone",
+      "at": 35.36,
+      "duration": 4.87,
+      "voiceDelay": 0,
+      "text": "Wait, that might be the group chat... I'll just check it really quick.",
+      "speaker": "AARON'S THOUGHTS",
+      "thought": true,
+      "target": 1,
+      "action": 1,
+      "effectName": "PhoneVibration"
+    },
+    {
+      "id": "missed_step",
+      "at": 41.85,
+      "duration": 4.52,
+      "voiceDelay": 0,
+      "text": "Hold on, where did the five go? When did she do that?",
+      "speaker": "AARON'S THOUGHTS",
+      "thought": true,
+      "target": 6,
+      "action": 2,
+      "effectName": null
+    },
+    {
+      "id": "outside",
+      "at": 46.87,
+      "duration": 6.62,
+      "voiceDelay": 1.3,
+      "text": "Is that the neighbour's dog again? It's literally always barking.",
+      "speaker": "AARON'S THOUGHTS",
+      "thought": true,
+      "target": 2,
+      "action": 0,
+      "effectName": "DogAndCar"
+    },
+    {
+      "id": "pizza_thought",
+      "at": 72.66,
+      "duration": 4.42,
+      "voiceDelay": 0,
+      "text": "Ugh, now I want pizza. I wonder what's for dinner...",
+      "speaker": "AARON'S THOUGHTS",
+      "thought": true,
+      "target": 0,
+      "action": 0,
+      "effectName": null
+    },
+    {
+      "id": "television",
+      "at": 98.82,
+      "duration": 4.57,
+      "voiceDelay": 0,
+      "text": "Is that the show I was watching? I hope they didn't watch too much without me.",
+      "speaker": "AARON'S THOUGHTS",
+      "thought": true,
+      "target": 3,
+      "action": 0,
+      "effectName": "TVLaughter"
+    },
+    {
+      "id": "time_jump",
+      "at": 113.56,
+      "duration": 4.72,
+      "voiceDelay": 0,
+      "text": "Wait, it's eight forty already? I haven't even started the questions.",
+      "speaker": "AARON'S THOUGHTS",
+      "thought": true,
+      "target": 4,
+      "action": 3,
+      "effectName": "ClockTick"
+    },
+    {
+      "id": "english",
+      "at": 118.43,
+      "duration": 7.42,
+      "voiceDelay": 0,
+      "text": "I still have that English reading too... Should I do that first? No, math. Or maybe English is faster?",
+      "speaker": "AARON'S THOUGHTS",
+      "thought": true,
+      "target": 5,
+      "action": 0,
+      "effectName": null
+    },
+    {
+      "id": "mom",
+      "at": 126.0,
+      "duration": 4.537,
+      "voiceDelay": 0.65,
+      "text": "Aaron, honey, are you getting your homework done?",
+      "speaker": "MOM",
+      "thought": false,
+      "target": 3,
+      "action": 0,
+      "effectName": "Knock"
+    },
+    {
+      "id": "answer_mom",
+      "at": 130.687,
+      "duration": 2.27,
+      "voiceDelay": 0,
+      "text": "Yeah, I'm working on it!",
+      "speaker": "AARON",
+      "thought": false,
+      "target": 3,
+      "action": 0,
+      "effectName": null
+    },
+    {
+      "id": "doubt",
+      "at": 133.107,
+      "duration": 2.17,
+      "voiceDelay": 0,
+      "text": "Am I, though?",
+      "speaker": "AARON'S THOUGHTS",
+      "thought": true,
+      "target": 6,
+      "action": 0,
+      "effectName": null
+    },
+    {
+      "id": "ending",
+      "at": 141.945,
+      "duration": 2.708,
+      "voiceDelay": 0,
+      "text": "I feel like I'm not getting any of this.",
+      "speaker": "AARON'S THOUGHTS",
+      "thought": true,
+      "target": 6,
+      "action": 0,
+      "effectName": null
+    }
+  ]
+}

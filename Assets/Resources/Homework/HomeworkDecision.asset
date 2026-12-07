@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb4aed0cd354efa4898883d51ce29c5f, type: 3}
+  m_Name: HomeworkDecision
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ClassroomConversation
+  schemaVersion: 0
+  conversationId: homework_support
+  difficultyLabel: 
+  mode: 0
+  randomizeResponses: 1
+  retryPrompt: Want to try a different response?
+  introductionSequence: {fileID: 0}
+  introduction:
+  - speaker: Mr. Jason
+    role: 1
+    text: How can I and your parents best support you?
+    voice: {fileID: 8300000, guid: 6ad778aad8415e32a9c1611bec6f8456, type: 3}
+    pose: 0
+    thought: 0
+    seconds: 0
+    pauseBeforeSeconds: 0
+    holdAfterSeconds: 0
+  - speaker: Aaron
+    role: 0
+    text: I don't know... I just feel like I can't do it.
+    voice: {fileID: 8300000, guid: 2c05bf13071f531f8faf153101867b03, type: 3}
+    pose: 1
+    thought: 0
+    seconds: 0
+    pauseBeforeSeconds: 0
+    holdAfterSeconds: 0
+  responses:
+  - id: work_together
+    text: That sounds really frustrating. Want to look at the first question together
+      and figure out where it stopped making sense?
+    teacherVoice: {fileID: 8300000, guid: c775c1afcfee5862864fa67e92df26f6, type: 3}
+    choiceText: Let's find the confusing step together.
+    consequence:
+    - speaker: Aaron
+      role: 0
+      text: ... Yeah, okay. I think I got lost when she moved the 5 over.
+      voice: {fileID: 8300000, guid: e94427ac4a61585aabd8ae0cb2bd622f, type: 3}
+      pose: 3
+      thought: 0
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    - speaker: Aaron's thoughts
+      role: 0
+      text: Hmm... maybe I can actually do this.
+      voice: {fileID: 8300000, guid: 22a69e4a55e159629e792be846b148f4, type: 3}
+      pose: 3
+      thought: 1
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    finalPose: 3
+    explanationTitle: Understanding Aaron's experience
+    explanation: Aaron did try. Breaking the task down and finding exactly where
+      he got lost gives him a way back in. This is often the hardest part for students
+      with ADHD.
+    allowsProgress: 1
+    difficultyLabel: 
+    primaryDifficultyLabel: 
+    endAction: 3
+    reactionSeconds: 1
+  - id: manage_time
+    text: You had a whole night. Next time, start earlier and manage your time better.
+    teacherVoice: {fileID: 8300000, guid: 267445110c2c58efb61795d8a84f75f6, type: 3}
+    choiceText: Start earlier and manage your time better.
+    consequence:
+    - speaker: Aaron
+      role: 0
+      text: Yeah... okay.
+      voice: {fileID: 8300000, guid: 06f0687da9d85201be3bcc1558af3fb3, type: 3}
+      pose: 2
+      thought: 0
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    - speaker: Aaron's thoughts
+      role: 0
+      text: I did start early. Time wasn't the problem.
+      voice: {fileID: 8300000, guid: f404afd17ba450bda2d3f4f5a30ef1b0, type: 3}
+      pose: 2
+      thought: 1
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    finalPose: 2
+    explanationTitle: Understanding Aaron's experience
+    explanation: Aaron sat down on time. What stopped him was getting pulled away
+      and losing the steps, which more time alone doesn't fix.
+    allowsProgress: 0
+    difficultyLabel: 
+    primaryDifficultyLabel: 
+    endAction: 0
+    reactionSeconds: 0
+  - id: reassure
+    text: Don't worry, everyone finds algebra hard. You'll get it eventually.
+    teacherVoice: {fileID: 8300000, guid: e0fa565c11bf5ff2a1a08839358561ac, type: 3}
+    choiceText: Don't worry. You'll get it eventually.
+    consequence:
+    - speaker: Aaron
+      role: 0
+      text: Sure.
+      voice: {fileID: 8300000, guid: b614c1b6e2a653a9ad8af7d7c85a6c68, type: 3}
+      pose: 1
+      thought: 0
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    - speaker: Aaron's thoughts
+      role: 0
+      text: I watched the whole video and still don't get it. It's not the same for
+        me.
+      voice: {fileID: 8300000, guid: 1152b12e9f7e566184c999b0b88e057e, type: 3}
+      pose: 1
+      thought: 1
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    finalPose: 1
+    explanationTitle: Understanding Aaron's experience
+    explanation: Reassurance feels kind, but it skips over what he's struggling with,
+      and he still doesn't know what to do next.
+    allowsProgress: 0
+    difficultyLabel: 
+    primaryDifficultyLabel: 
+    endAction: 0
+    reactionSeconds: 0
+  - id: consequence
+    text: If it's not in by tomorrow, you'll need to stay after school to finish
+      it.
+    teacherVoice: {fileID: 8300000, guid: 989c537560ab5a59979a72a3a5e8d815, type: 3}
+    choiceText: Finish it after school if it's late.
+    consequence:
+    - speaker: Aaron
+      role: 0
+      text: ... Okay.
+      voice: {fileID: 8300000, guid: f56fe38af6125b08a38629e32df49c2c, type: 3}
+      pose: 2
+      thought: 0
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    - speaker: Aaron's thoughts
+      role: 0
+      text: So now I'm in trouble for trying.
+      voice: {fileID: 8300000, guid: e37edb8a6cb950ab9aeb581a1544a33c, type: 3}
+      pose: 2
+      thought: 1
+      seconds: 0
+      pauseBeforeSeconds: 0
+      holdAfterSeconds: 0
+    finalPose: 2
+    explanationTitle: Understanding Aaron's experience
+    explanation: A consequence assumes the problem is effort. For Aaron, it adds
+      pressure and shame without helping him get started.
+    allowsProgress: 0
+    difficultyLabel: 
+    primaryDifficultyLabel: 
+    endAction: 0
+    reactionSeconds: 0
+  minimumTextSeconds: 3
+  charactersPerSecond: 14
+  audioReadingHoldSeconds: 0.15
+  minimumAdvanceSeconds: 0.25

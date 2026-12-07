@@ -1,0 +1,1556 @@
+{
+  "source": "Teacher_Dialogue.mp3",
+  "duration": 111.468625,
+  "technical": {
+    "sample_rate": 48000,
+    "channels": 1,
+    "samples": 5350494,
+    "peak_dbfs": -6.25537109375,
+    "rms_dbfs": -32.449642181396484,
+    "full_scale_fraction": 0.0
+  },
+  "segments": [
+    {
+      "start": 0.02,
+      "end": 3.3,
+      "text": " Aaron, you're the only one who hasn't handed in the assignment.",
+      "words": [
+        {
+          "start": 0.02,
+          "end": 0.64,
+          "word": " Aaron,"
+        },
+        {
+          "start": 0.88,
+          "end": 1.18,
+          "word": " you're"
+        },
+        {
+          "start": 1.18,
+          "end": 1.34,
+          "word": " the"
+        },
+        {
+          "start": 1.34,
+          "end": 1.6,
+          "word": " only"
+        },
+        {
+          "start": 1.6,
+          "end": 1.92,
+          "word": " one"
+        },
+        {
+          "start": 1.92,
+          "end": 2.1,
+          "word": " who"
+        },
+        {
+          "start": 2.1,
+          "end": 2.38,
+          "word": " hasn't"
+        },
+        {
+          "start": 2.38,
+          "end": 2.64,
+          "word": " handed"
+        },
+        {
+          "start": 2.64,
+          "end": 2.84,
+          "word": " in"
+        },
+        {
+          "start": 2.84,
+          "end": 2.96,
+          "word": " the"
+        },
+        {
+          "start": 2.96,
+          "end": 3.3,
+          "word": " assignment."
+        }
+      ]
+    },
+    {
+      "start": 4.0,
+      "end": 5.18,
+      "text": " Can you tell me what happened?",
+      "words": [
+        {
+          "start": 4.0,
+          "end": 4.18,
+          "word": " Can"
+        },
+        {
+          "start": 4.18,
+          "end": 4.38,
+          "word": " you"
+        },
+        {
+          "start": 4.38,
+          "end": 4.62,
+          "word": " tell"
+        },
+        {
+          "start": 4.62,
+          "end": 4.76,
+          "word": " me"
+        },
+        {
+          "start": 4.76,
+          "end": 4.9,
+          "word": " what"
+        },
+        {
+          "start": 4.9,
+          "end": 5.18,
+          "word": " happened?"
+        }
+      ]
+    },
+    {
+      "start": 6.86,
+      "end": 9.04,
+      "text": " You seem to understand it in class.",
+      "words": [
+        {
+          "start": 6.86,
+          "end": 7.38,
+          "word": " You"
+        },
+        {
+          "start": 7.38,
+          "end": 7.64,
+          "word": " seem"
+        },
+        {
+          "start": 7.64,
+          "end": 7.92,
+          "word": " to"
+        },
+        {
+          "start": 7.92,
+          "end": 8.38,
+          "word": " understand"
+        },
+        {
+          "start": 8.38,
+          "end": 8.58,
+          "word": " it"
+        },
+        {
+          "start": 8.58,
+          "end": 8.84,
+          "word": " in"
+        },
+        {
+          "start": 8.84,
+          "end": 9.04,
+          "word": " class."
+        }
+      ]
+    },
+    {
+      "start": 9.58,
+      "end": 11.12,
+      "text": " I'm not sure what's getting in the way.",
+      "words": [
+        {
+          "start": 9.58,
+          "end": 9.98,
+          "word": " I'm"
+        },
+        {
+          "start": 9.98,
+          "end": 10.12,
+          "word": " not"
+        },
+        {
+          "start": 10.12,
+          "end": 10.3,
+          "word": " sure"
+        },
+        {
+          "start": 10.3,
+          "end": 10.5,
+          "word": " what's"
+        },
+        {
+          "start": 10.5,
+          "end": 10.62,
+          "word": " getting"
+        },
+        {
+          "start": 10.62,
+          "end": 10.78,
+          "word": " in"
+        },
+        {
+          "start": 10.78,
+          "end": 10.88,
+          "word": " the"
+        },
+        {
+          "start": 10.88,
+          "end": 11.12,
+          "word": " way."
+        }
+      ]
+    },
+    {
+      "start": 13.27,
+      "end": 13.53,
+      "text": " Aaron?",
+      "words": [
+        {
+          "start": 13.27,
+          "end": 13.53,
+          "word": " Aaron?"
+        }
+      ]
+    },
+    {
+      "start": 14.79,
+      "end": 15.25,
+      "text": " You listening?",
+      "words": [
+        {
+          "start": 14.79,
+          "end": 14.95,
+          "word": " You"
+        },
+        {
+          "start": 14.95,
+          "end": 15.25,
+          "word": " listening?"
+        }
+      ]
+    },
+    {
+      "start": 16.83,
+      "end": 18.59,
+      "text": " Do you want to talk about how you're feeling?",
+      "words": [
+        {
+          "start": 16.83,
+          "end": 17.11,
+          "word": " Do"
+        },
+        {
+          "start": 17.11,
+          "end": 17.15,
+          "word": " you"
+        },
+        {
+          "start": 17.15,
+          "end": 17.23,
+          "word": " want"
+        },
+        {
+          "start": 17.23,
+          "end": 17.37,
+          "word": " to"
+        },
+        {
+          "start": 17.37,
+          "end": 17.53,
+          "word": " talk"
+        },
+        {
+          "start": 17.53,
+          "end": 17.85,
+          "word": " about"
+        },
+        {
+          "start": 17.85,
+          "end": 18.17,
+          "word": " how"
+        },
+        {
+          "start": 18.17,
+          "end": 18.35,
+          "word": " you're"
+        },
+        {
+          "start": 18.35,
+          "end": 18.59,
+          "word": " feeling?"
+        }
+      ]
+    },
+    {
+      "start": 20.09,
+      "end": 20.81,
+      "text": " That's okay.",
+      "words": [
+        {
+          "start": 20.09,
+          "end": 20.61,
+          "word": " That's"
+        },
+        {
+          "start": 20.61,
+          "end": 20.81,
+          "word": " okay."
+        }
+      ]
+    },
+    {
+      "start": 22.13,
+      "end": 24.35,
+      "text": " Well, can we talk about the missing assignment instead?",
+      "words": [
+        {
+          "start": 22.13,
+          "end": 22.23,
+          "word": " Well,"
+        },
+        {
+          "start": 22.27,
+          "end": 22.35,
+          "word": " can"
+        },
+        {
+          "start": 22.35,
+          "end": 22.47,
+          "word": " we"
+        },
+        {
+          "start": 22.47,
+          "end": 22.69,
+          "word": " talk"
+        },
+        {
+          "start": 22.69,
+          "end": 23.05,
+          "word": " about"
+        },
+        {
+          "start": 23.05,
+          "end": 23.25,
+          "word": " the"
+        },
+        {
+          "start": 23.25,
+          "end": 23.45,
+          "word": " missing"
+        },
+        {
+          "start": 23.45,
+          "end": 23.97,
+          "word": " assignment"
+        },
+        {
+          "start": 23.97,
+          "end": 24.35,
+          "word": " instead?"
+        }
+      ]
+    },
+    {
+      "start": 25.15,
+      "end": 26.33,
+      "text": " You're not in trouble.",
+      "words": [
+        {
+          "start": 25.15,
+          "end": 25.49,
+          "word": " You're"
+        },
+        {
+          "start": 25.49,
+          "end": 25.69,
+          "word": " not"
+        },
+        {
+          "start": 25.69,
+          "end": 26.03,
+          "word": " in"
+        },
+        {
+          "start": 26.03,
+          "end": 26.33,
+          "word": " trouble."
+        }
+      ]
+    },
+    {
+      "start": 26.33,
+      "end": 30.39,
+      "text": " I just want to understand what happened when you tried to start it.",
+      "words": [
+        {
+          "start": 26.33,
+          "end": 26.87,
+          "word": " I"
+        },
+        {
+          "start": 26.87,
+          "end": 27.23,
+          "word": " just"
+        },
+        {
+          "start": 27.23,
+          "end": 27.43,
+          "word": " want"
+        },
+        {
+          "start": 27.43,
+          "end": 27.55,
+          "word": " to"
+        },
+        {
+          "start": 27.55,
+          "end": 27.99,
+          "word": " understand"
+        },
+        {
+          "start": 27.99,
+          "end": 28.31,
+          "word": " what"
+        },
+        {
+          "start": 28.31,
+          "end": 28.75,
+          "word": " happened"
+        },
+        {
+          "start": 28.75,
+          "end": 29.19,
+          "word": " when"
+        },
+        {
+          "start": 29.19,
+          "end": 29.33,
+          "word": " you"
+        },
+        {
+          "start": 29.33,
+          "end": 29.57,
+          "word": " tried"
+        },
+        {
+          "start": 29.57,
+          "end": 29.75,
+          "word": " to"
+        },
+        {
+          "start": 29.75,
+          "end": 30.03,
+          "word": " start"
+        },
+        {
+          "start": 30.03,
+          "end": 30.39,
+          "word": " it."
+        }
+      ]
+    },
+    {
+      "start": 32.27,
+      "end": 35.81,
+      "text": " Was there a particular part that was difficult to begin?",
+      "words": [
+        {
+          "start": 32.27,
+          "end": 32.27,
+          "word": " Was"
+        },
+        {
+          "start": 32.27,
+          "end": 32.67,
+          "word": " there"
+        },
+        {
+          "start": 32.67,
+          "end": 33.41,
+          "word": " a"
+        },
+        {
+          "start": 33.41,
+          "end": 33.81,
+          "word": " particular"
+        },
+        {
+          "start": 33.81,
+          "end": 34.41,
+          "word": " part"
+        },
+        {
+          "start": 34.41,
+          "end": 34.65,
+          "word": " that"
+        },
+        {
+          "start": 34.65,
+          "end": 34.83,
+          "word": " was"
+        },
+        {
+          "start": 34.83,
+          "end": 35.23,
+          "word": " difficult"
+        },
+        {
+          "start": 35.23,
+          "end": 35.55,
+          "word": " to"
+        },
+        {
+          "start": 35.55,
+          "end": 35.81,
+          "word": " begin?"
+        }
+      ]
+    },
+    {
+      "start": 37.27,
+      "end": 38.59,
+      "text": " What happened after that?",
+      "words": [
+        {
+          "start": 37.27,
+          "end": 37.73,
+          "word": " What"
+        },
+        {
+          "start": 37.73,
+          "end": 38.01,
+          "word": " happened"
+        },
+        {
+          "start": 38.01,
+          "end": 38.33,
+          "word": " after"
+        },
+        {
+          "start": 38.33,
+          "end": 38.59,
+          "word": " that?"
+        }
+      ]
+    },
+    {
+      "start": 40.15,
+      "end": 41.99,
+      "text": " You need to manage your time better.",
+      "words": [
+        {
+          "start": 40.15,
+          "end": 40.43,
+          "word": " You"
+        },
+        {
+          "start": 40.43,
+          "end": 40.73,
+          "word": " need"
+        },
+        {
+          "start": 40.73,
+          "end": 41.03,
+          "word": " to"
+        },
+        {
+          "start": 41.03,
+          "end": 41.29,
+          "word": " manage"
+        },
+        {
+          "start": 41.29,
+          "end": 41.49,
+          "word": " your"
+        },
+        {
+          "start": 41.49,
+          "end": 41.73,
+          "word": " time"
+        },
+        {
+          "start": 41.73,
+          "end": 41.99,
+          "word": " better."
+        }
+      ]
+    },
+    {
+      "start": 42.25,
+      "end": 44.07,
+      "text": " You had plenty of time to complete this.",
+      "words": [
+        {
+          "start": 42.25,
+          "end": 42.41,
+          "word": " You"
+        },
+        {
+          "start": 42.41,
+          "end": 42.53,
+          "word": " had"
+        },
+        {
+          "start": 42.53,
+          "end": 42.77,
+          "word": " plenty"
+        },
+        {
+          "start": 42.77,
+          "end": 42.99,
+          "word": " of"
+        },
+        {
+          "start": 42.99,
+          "end": 43.23,
+          "word": " time"
+        },
+        {
+          "start": 43.23,
+          "end": 43.37,
+          "word": " to"
+        },
+        {
+          "start": 43.37,
+          "end": 43.65,
+          "word": " complete"
+        },
+        {
+          "start": 43.65,
+          "end": 44.07,
+          "word": " this."
+        }
+      ]
+    },
+    {
+      "start": 45.43,
+      "end": 48.75,
+      "text": " Make sure to start your next assignment earlier and this won't happen again.",
+      "words": [
+        {
+          "start": 45.43,
+          "end": 45.79,
+          "word": " Make"
+        },
+        {
+          "start": 45.79,
+          "end": 45.97,
+          "word": " sure"
+        },
+        {
+          "start": 45.97,
+          "end": 46.11,
+          "word": " to"
+        },
+        {
+          "start": 46.11,
+          "end": 46.27,
+          "word": " start"
+        },
+        {
+          "start": 46.27,
+          "end": 46.41,
+          "word": " your"
+        },
+        {
+          "start": 46.41,
+          "end": 46.59,
+          "word": " next"
+        },
+        {
+          "start": 46.59,
+          "end": 47.01,
+          "word": " assignment"
+        },
+        {
+          "start": 47.01,
+          "end": 47.29,
+          "word": " earlier"
+        },
+        {
+          "start": 47.29,
+          "end": 47.65,
+          "word": " and"
+        },
+        {
+          "start": 47.65,
+          "end": 47.79,
+          "word": " this"
+        },
+        {
+          "start": 47.79,
+          "end": 47.97,
+          "word": " won't"
+        },
+        {
+          "start": 47.97,
+          "end": 48.21,
+          "word": " happen"
+        },
+        {
+          "start": 48.21,
+          "end": 48.75,
+          "word": " again."
+        }
+      ]
+    },
+    {
+      "start": 50.39,
+      "end": 53.59,
+      "text": " Well, it sounds like figuring out where to begin was the hardest part.",
+      "words": [
+        {
+          "start": 50.39,
+          "end": 50.49,
+          "word": " Well,"
+        },
+        {
+          "start": 50.57,
+          "end": 50.57,
+          "word": " it"
+        },
+        {
+          "start": 50.57,
+          "end": 50.73,
+          "word": " sounds"
+        },
+        {
+          "start": 50.73,
+          "end": 51.05,
+          "word": " like"
+        },
+        {
+          "start": 51.05,
+          "end": 51.51,
+          "word": " figuring"
+        },
+        {
+          "start": 51.51,
+          "end": 51.79,
+          "word": " out"
+        },
+        {
+          "start": 51.79,
+          "end": 51.95,
+          "word": " where"
+        },
+        {
+          "start": 51.95,
+          "end": 52.09,
+          "word": " to"
+        },
+        {
+          "start": 52.09,
+          "end": 52.41,
+          "word": " begin"
+        },
+        {
+          "start": 52.41,
+          "end": 52.77,
+          "word": " was"
+        },
+        {
+          "start": 52.77,
+          "end": 52.97,
+          "word": " the"
+        },
+        {
+          "start": 52.97,
+          "end": 53.23,
+          "word": " hardest"
+        },
+        {
+          "start": 53.23,
+          "end": 53.59,
+          "word": " part."
+        }
+      ]
+    },
+    {
+      "start": 54.37,
+      "end": 56.73,
+      "text": " We can choose the first step together.",
+      "words": [
+        {
+          "start": 54.37,
+          "end": 54.69,
+          "word": " We"
+        },
+        {
+          "start": 54.69,
+          "end": 54.89,
+          "word": " can"
+        },
+        {
+          "start": 54.89,
+          "end": 55.37,
+          "word": " choose"
+        },
+        {
+          "start": 55.37,
+          "end": 55.63,
+          "word": " the"
+        },
+        {
+          "start": 55.63,
+          "end": 55.81,
+          "word": " first"
+        },
+        {
+          "start": 55.81,
+          "end": 56.07,
+          "word": " step"
+        },
+        {
+          "start": 56.07,
+          "end": 56.73,
+          "word": " together."
+        }
+      ]
+    },
+    {
+      "start": 58.05,
+      "end": 60.63,
+      "text": " Let's just figure out one small step first.",
+      "words": [
+        {
+          "start": 58.05,
+          "end": 58.37,
+          "word": " Let's"
+        },
+        {
+          "start": 58.37,
+          "end": 58.51,
+          "word": " just"
+        },
+        {
+          "start": 58.51,
+          "end": 58.81,
+          "word": " figure"
+        },
+        {
+          "start": 58.81,
+          "end": 59.07,
+          "word": " out"
+        },
+        {
+          "start": 59.07,
+          "end": 59.41,
+          "word": " one"
+        },
+        {
+          "start": 59.41,
+          "end": 59.81,
+          "word": " small"
+        },
+        {
+          "start": 59.81,
+          "end": 60.15,
+          "word": " step"
+        },
+        {
+          "start": 60.15,
+          "end": 60.63,
+          "word": " first."
+        }
+      ]
+    },
+    {
+      "start": 61.09,
+      "end": 61.95,
+      "text": " What feels manageable?",
+      "words": [
+        {
+          "start": 61.09,
+          "end": 61.19,
+          "word": " What"
+        },
+        {
+          "start": 61.19,
+          "end": 61.41,
+          "word": " feels"
+        },
+        {
+          "start": 61.41,
+          "end": 61.95,
+          "word": " manageable?"
+        }
+      ]
+    },
+    {
+      "start": 63.61,
+      "end": 63.93,
+      "text": " Okay.",
+      "words": [
+        {
+          "start": 63.61,
+          "end": 63.93,
+          "word": " Okay."
+        }
+      ]
+    },
+    {
+      "start": 64.63,
+      "end": 66.07,
+      "text": " What could you do after that?",
+      "words": [
+        {
+          "start": 64.63,
+          "end": 65.01,
+          "word": " What"
+        },
+        {
+          "start": 65.01,
+          "end": 65.23,
+          "word": " could"
+        },
+        {
+          "start": 65.23,
+          "end": 65.35,
+          "word": " you"
+        },
+        {
+          "start": 65.35,
+          "end": 65.51,
+          "word": " do"
+        },
+        {
+          "start": 65.51,
+          "end": 65.77,
+          "word": " after"
+        },
+        {
+          "start": 65.77,
+          "end": 66.07,
+          "word": " that?"
+        }
+      ]
+    },
+    {
+      "start": 67.91,
+      "end": 68.23,
+      "text": " Great.",
+      "words": [
+        {
+          "start": 67.91,
+          "end": 68.23,
+          "word": " Great."
+        }
+      ]
+    },
+    {
+      "start": 68.37,
+      "end": 69.85,
+      "text": " That's enough for a first step.",
+      "words": [
+        {
+          "start": 68.37,
+          "end": 68.67,
+          "word": " That's"
+        },
+        {
+          "start": 68.67,
+          "end": 69.01,
+          "word": " enough"
+        },
+        {
+          "start": 69.01,
+          "end": 69.27,
+          "word": " for"
+        },
+        {
+          "start": 69.27,
+          "end": 69.35,
+          "word": " a"
+        },
+        {
+          "start": 69.35,
+          "end": 69.49,
+          "word": " first"
+        },
+        {
+          "start": 69.49,
+          "end": 69.85,
+          "word": " step."
+        }
+      ]
+    },
+    {
+      "start": 70.41,
+      "end": 71.21,
+      "text": " Let's start there.",
+      "words": [
+        {
+          "start": 70.41,
+          "end": 70.67,
+          "word": " Let's"
+        },
+        {
+          "start": 70.67,
+          "end": 70.85,
+          "word": " start"
+        },
+        {
+          "start": 70.85,
+          "end": 71.21,
+          "word": " there."
+        }
+      ]
+    },
+    {
+      "start": 72.96,
+      "end": 75.18,
+      "text": " Would it help if I repeated the instructions?",
+      "words": [
+        {
+          "start": 72.96,
+          "end": 73.26,
+          "word": " Would"
+        },
+        {
+          "start": 73.26,
+          "end": 73.46,
+          "word": " it"
+        },
+        {
+          "start": 73.46,
+          "end": 73.78,
+          "word": " help"
+        },
+        {
+          "start": 73.78,
+          "end": 74.04,
+          "word": " if"
+        },
+        {
+          "start": 74.04,
+          "end": 74.16,
+          "word": " I"
+        },
+        {
+          "start": 74.16,
+          "end": 74.52,
+          "word": " repeated"
+        },
+        {
+          "start": 74.52,
+          "end": 74.74,
+          "word": " the"
+        },
+        {
+          "start": 74.74,
+          "end": 75.18,
+          "word": " instructions?"
+        }
+      ]
+    },
+    {
+      "start": 77.4,
+      "end": 78.08,
+      "text": " That's okay.",
+      "words": [
+        {
+          "start": 77.4,
+          "end": 77.8,
+          "word": " That's"
+        },
+        {
+          "start": 77.8,
+          "end": 78.08,
+          "word": " okay."
+        }
+      ]
+    },
+    {
+      "start": 78.76,
+      "end": 82.8,
+      "text": " Sometimes people hear the instructions but didn't catch an important part.",
+      "words": [
+        {
+          "start": 78.76,
+          "end": 79.22,
+          "word": " Sometimes"
+        },
+        {
+          "start": 79.22,
+          "end": 79.8,
+          "word": " people"
+        },
+        {
+          "start": 79.8,
+          "end": 80.16,
+          "word": " hear"
+        },
+        {
+          "start": 80.16,
+          "end": 80.36,
+          "word": " the"
+        },
+        {
+          "start": 80.36,
+          "end": 80.94,
+          "word": " instructions"
+        },
+        {
+          "start": 80.94,
+          "end": 81.4,
+          "word": " but"
+        },
+        {
+          "start": 81.4,
+          "end": 81.8,
+          "word": " didn't"
+        },
+        {
+          "start": 81.8,
+          "end": 82.02,
+          "word": " catch"
+        },
+        {
+          "start": 82.02,
+          "end": 82.2,
+          "word": " an"
+        },
+        {
+          "start": 82.2,
+          "end": 82.46,
+          "word": " important"
+        },
+        {
+          "start": 82.46,
+          "end": 82.8,
+          "word": " part."
+        }
+      ]
+    },
+    {
+      "start": 83.5,
+      "end": 84.72,
+      "text": " What do you remember?",
+      "words": [
+        {
+          "start": 83.5,
+          "end": 84.06,
+          "word": " What"
+        },
+        {
+          "start": 84.06,
+          "end": 84.16,
+          "word": " do"
+        },
+        {
+          "start": 84.16,
+          "end": 84.28,
+          "word": " you"
+        },
+        {
+          "start": 84.28,
+          "end": 84.72,
+          "word": " remember?"
+        }
+      ]
+    },
+    {
+      "start": 86.8,
+      "end": 88.38,
+      "text": " Which part is still unclear?",
+      "words": [
+        {
+          "start": 86.8,
+          "end": 87.08,
+          "word": " Which"
+        },
+        {
+          "start": 87.08,
+          "end": 87.46,
+          "word": " part"
+        },
+        {
+          "start": 87.46,
+          "end": 87.7,
+          "word": " is"
+        },
+        {
+          "start": 87.7,
+          "end": 87.94,
+          "word": " still"
+        },
+        {
+          "start": 87.94,
+          "end": 88.38,
+          "word": " unclear?"
+        }
+      ]
+    },
+    {
+      "start": 90.12,
+      "end": 93.22,
+      "text": " Well, the first step is only to write down three possible ideas.",
+      "words": [
+        {
+          "start": 90.12,
+          "end": 90.2,
+          "word": " Well,"
+        },
+        {
+          "start": 90.26,
+          "end": 90.28,
+          "word": " the"
+        },
+        {
+          "start": 90.28,
+          "end": 90.4,
+          "word": " first"
+        },
+        {
+          "start": 90.4,
+          "end": 90.68,
+          "word": " step"
+        },
+        {
+          "start": 90.68,
+          "end": 90.88,
+          "word": " is"
+        },
+        {
+          "start": 90.88,
+          "end": 91.24,
+          "word": " only"
+        },
+        {
+          "start": 91.24,
+          "end": 91.52,
+          "word": " to"
+        },
+        {
+          "start": 91.52,
+          "end": 91.74,
+          "word": " write"
+        },
+        {
+          "start": 91.74,
+          "end": 91.98,
+          "word": " down"
+        },
+        {
+          "start": 91.98,
+          "end": 92.28,
+          "word": " three"
+        },
+        {
+          "start": 92.28,
+          "end": 92.7,
+          "word": " possible"
+        },
+        {
+          "start": 92.7,
+          "end": 93.22,
+          "word": " ideas."
+        }
+      ]
+    },
+    {
+      "start": 93.68,
+      "end": 94.68,
+      "text": " The essay comes later.",
+      "words": [
+        {
+          "start": 93.68,
+          "end": 93.82,
+          "word": " The"
+        },
+        {
+          "start": 93.82,
+          "end": 94.04,
+          "word": " essay"
+        },
+        {
+          "start": 94.04,
+          "end": 94.3,
+          "word": " comes"
+        },
+        {
+          "start": 94.3,
+          "end": 94.68,
+          "word": " later."
+        }
+      ]
+    },
+    {
+      "start": 96.24,
+      "end": 97.12,
+      "text": " Hey, don't worry.",
+      "words": [
+        {
+          "start": 96.24,
+          "end": 96.44,
+          "word": " Hey,"
+        },
+        {
+          "start": 96.54,
+          "end": 96.78,
+          "word": " don't"
+        },
+        {
+          "start": 96.78,
+          "end": 97.12,
+          "word": " worry."
+        }
+      ]
+    },
+    {
+      "start": 97.72,
+      "end": 100.22,
+      "text": " Everyone finds instructions hard sometimes.",
+      "words": [
+        {
+          "start": 97.72,
+          "end": 98.0,
+          "word": " Everyone"
+        },
+        {
+          "start": 98.0,
+          "end": 98.52,
+          "word": " finds"
+        },
+        {
+          "start": 98.52,
+          "end": 99.14,
+          "word": " instructions"
+        },
+        {
+          "start": 99.14,
+          "end": 99.54,
+          "word": " hard"
+        },
+        {
+          "start": 99.54,
+          "end": 100.22,
+          "word": " sometimes."
+        }
+      ]
+    },
+    {
+      "start": 100.52,
+      "end": 101.52,
+      "text": " You'll be able to figure it out.",
+      "words": [
+        {
+          "start": 100.52,
+          "end": 100.62,
+          "word": " You'll"
+        },
+        {
+          "start": 100.62,
+          "end": 100.68,
+          "word": " be"
+        },
+        {
+          "start": 100.68,
+          "end": 100.82,
+          "word": " able"
+        },
+        {
+          "start": 100.82,
+          "end": 100.96,
+          "word": " to"
+        },
+        {
+          "start": 100.96,
+          "end": 101.1,
+          "word": " figure"
+        },
+        {
+          "start": 101.1,
+          "end": 101.3,
+          "word": " it"
+        },
+        {
+          "start": 101.3,
+          "end": 101.52,
+          "word": " out."
+        }
+      ]
+    },
+    {
+      "start": 103.12,
+      "end": 104.08,
+      "text": " You're a smart kid.",
+      "words": [
+        {
+          "start": 103.12,
+          "end": 103.44,
+          "word": " You're"
+        },
+        {
+          "start": 103.44,
+          "end": 103.52,
+          "word": " a"
+        },
+        {
+          "start": 103.52,
+          "end": 103.78,
+          "word": " smart"
+        },
+        {
+          "start": 103.78,
+          "end": 104.08,
+          "word": " kid."
+        }
+      ]
+    },
+    {
+      "start": 104.56,
+      "end": 105.88,
+      "text": " Just give it another try tonight.",
+      "words": [
+        {
+          "start": 104.56,
+          "end": 104.62,
+          "word": " Just"
+        },
+        {
+          "start": 104.62,
+          "end": 104.96,
+          "word": " give"
+        },
+        {
+          "start": 104.96,
+          "end": 105.06,
+          "word": " it"
+        },
+        {
+          "start": 105.06,
+          "end": 105.34,
+          "word": " another"
+        },
+        {
+          "start": 105.34,
+          "end": 105.58,
+          "word": " try"
+        },
+        {
+          "start": 105.58,
+          "end": 105.88,
+          "word": " tonight."
+        }
+      ]
+    },
+    {
+      "start": 107.4,
+      "end": 108.66,
+      "text": " You'll get there.",
+      "words": [
+        {
+          "start": 107.4,
+          "end": 107.96,
+          "word": " You'll"
+        },
+        {
+          "start": 107.96,
+          "end": 108.12,
+          "word": " get"
+        },
+        {
+          "start": 108.12,
+          "end": 108.66,
+          "word": " there."
+        }
+      ]
+    },
+    {
+      "start": 108.82,
+      "end": 110.8,
+      "text": " Just take it one step at a time.",
+      "words": [
+        {
+          "start": 108.82,
+          "end": 109.06,
+          "word": " Just"
+        },
+        {
+          "start": 109.06,
+          "end": 109.36,
+          "word": " take"
+        },
+        {
+          "start": 109.36,
+          "end": 109.54,
+          "word": " it"
+        },
+        {
+          "start": 109.54,
+          "end": 109.72,
+          "word": " one"
+        },
+        {
+          "start": 109.72,
+          "end": 110.06,
+          "word": " step"
+        },
+        {
+          "start": 110.06,
+          "end": 110.22,
+          "word": " at"
+        },
+        {
+          "start": 110.22,
+          "end": 110.38,
+          "word": " a"
+        },
+        {
+          "start": 110.38,
+          "end": 110.8,
+          "word": " time."
+        }
+      ]
+    },
+    {
+      "start": 110.8,
+      "end": 110.82,
+      "text": " Thanks for watching.",
+      "words": [
+        {
+          "start": 110.8,
+          "end": 110.8,
+          "word": " Thanks"
+        },
+        {
+          "start": 110.8,
+          "end": 110.8,
+          "word": " for"
+        },
+        {
+          "start": 110.8,
+          "end": 110.82,
+          "word": " watching."
+        }
+      ]
+    },
+    {
+      "start": 110.82,
+      "end": 110.92,
+      "text": " See you next time.",
+      "words": [
+        {
+          "start": 110.82,
+          "end": 110.82,
+          "word": " See"
+        },
+        {
+          "start": 110.82,
+          "end": 110.92,
+          "word": " you"
+        },
+        {
+          "start": 110.92,
+          "end": 110.92,
+          "word": " next"
+        },
+        {
+          "start": 110.92,
+          "end": 110.92,
+          "word": " time."
+        }
+      ]
+    }
+  ]
+}

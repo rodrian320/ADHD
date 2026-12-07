@@ -1,0 +1,125 @@
+{
+  "source": "HomeworkScene3.mp3",
+  "duration": 6.609,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.54,
+      "text": " How can I and your parents best support you?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.22,
+          "word": " How"
+        },
+        {
+          "start": 0.22,
+          "end": 0.4,
+          "word": " can"
+        },
+        {
+          "start": 0.4,
+          "end": 0.72,
+          "word": " I"
+        },
+        {
+          "start": 0.72,
+          "end": 0.96,
+          "word": " and"
+        },
+        {
+          "start": 0.96,
+          "end": 1.08,
+          "word": " your"
+        },
+        {
+          "start": 1.08,
+          "end": 1.5,
+          "word": " parents"
+        },
+        {
+          "start": 1.5,
+          "end": 1.78,
+          "word": " best"
+        },
+        {
+          "start": 1.78,
+          "end": 2.18,
+          "word": " support"
+        },
+        {
+          "start": 2.18,
+          "end": 2.54,
+          "word": " you?"
+        }
+      ]
+    },
+    {
+      "start": 3.1,
+      "end": 6.36,
+      "text": " I don't know man, I just feel like I can't do it.",
+      "words": [
+        {
+          "start": 3.1,
+          "end": 3.24,
+          "word": " I"
+        },
+        {
+          "start": 3.24,
+          "end": 3.4,
+          "word": " don't"
+        },
+        {
+          "start": 3.4,
+          "end": 3.64,
+          "word": " know"
+        },
+        {
+          "start": 3.64,
+          "end": 3.98,
+          "word": " man,"
+        },
+        {
+          "start": 4.26,
+          "end": 4.9,
+          "word": " I"
+        },
+        {
+          "start": 4.9,
+          "end": 5.04,
+          "word": " just"
+        },
+        {
+          "start": 5.04,
+          "end": 5.26,
+          "word": " feel"
+        },
+        {
+          "start": 5.26,
+          "end": 5.44,
+          "word": " like"
+        },
+        {
+          "start": 5.44,
+          "end": 5.58,
+          "word": " I"
+        },
+        {
+          "start": 5.58,
+          "end": 5.98,
+          "word": " can't"
+        },
+        {
+          "start": 5.98,
+          "end": 6.14,
+          "word": " do"
+        },
+        {
+          "start": 6.14,
+          "end": 6.36,
+          "word": " it."
+        }
+      ]
+    }
+  ]
+}

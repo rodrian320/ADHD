@@ -1,0 +1,53 @@
+{
+  "source": "HomeworkScene2Mother.mp3",
+  "duration": 3.866125,
+  "segments": [
+    {
+      "start": 0.34,
+      "end": 3.32,
+      "text": " Erin, honey, are you getting your homework done?",
+      "words": [
+        {
+          "start": 0.34,
+          "end": 0.9,
+          "word": " Erin,"
+        },
+        {
+          "start": 1.22,
+          "end": 1.48,
+          "word": " honey,"
+        },
+        {
+          "start": 2.0,
+          "end": 2.22,
+          "word": " are"
+        },
+        {
+          "start": 2.22,
+          "end": 2.34,
+          "word": " you"
+        },
+        {
+          "start": 2.34,
+          "end": 2.52,
+          "word": " getting"
+        },
+        {
+          "start": 2.52,
+          "end": 2.74,
+          "word": " your"
+        },
+        {
+          "start": 2.74,
+          "end": 2.96,
+          "word": " homework"
+        },
+        {
+          "start": 2.96,
+          "end": 3.32,
+          "word": " done?"
+        }
+      ]
+    }
+  ]
+}

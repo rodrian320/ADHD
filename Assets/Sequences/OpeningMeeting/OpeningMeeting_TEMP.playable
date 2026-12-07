@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
   m_Name: AudioPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: 794b615a7d503c5478b7af971946faeb, type: 3}
+  m_Clip: {fileID: 8300000, guid: f693fc9dbed57954cacc5f99cc79d1cf, type: 3}
   m_Loop: 0
   m_bufferingTime: 0.1
   m_ClipProperties:
@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
   m_Name: AudioPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: 9f0abaa5612dfab4ba180b6622979ccb, type: 3}
+  m_Clip: {fileID: 8300000, guid: 1d6eee919a009824d8c2d8f982bc50a8, type: 3}
   m_Loop: 0
   m_bufferingTime: 0.1
   m_ClipProperties:
@@ -140,7 +140,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: -2476214974036436223}
-    m_Duration: 5.120203971862793
+    m_Duration: 5.75
     m_TimeScale: 1
     m_ParentTrack: {fileID: -79909546263652878}
     m_EaseInDuration: 0
@@ -207,7 +207,7 @@ MonoBehaviour:
     m_DisplayName: '01 Teacher: Aaron, you''re the only one who hasn''t handed in
       the assignment. Can you tell me what happened?'
   - m_Version: 1
-    m_Start: 5.5202039778232574
+    m_Start: 6.1500000059604645
     m_ClipIn: 0
     m_Asset: {fileID: 4343000340657025819}
     m_Duration: 3.333310604095459
@@ -276,10 +276,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: '02 Aaron: I''m sorry, Mr. Jason. I was going to do it.'
   - m_Version: 1
-    m_Start: 9.253514587879181
+    m_Start: 9.883310616016388
     m_ClipIn: 0
     m_Asset: {fileID: -1745068995959477244}
-    m_Duration: 3.6818368434906006
+    m_Duration: 5.050000190734863
     m_TimeScale: 1
     m_ParentTrack: {fileID: -79909546263652878}
     m_EaseInDuration: 0
@@ -346,10 +346,10 @@ MonoBehaviour:
     m_DisplayName: '03 Teacher: You seemed to understand it in class. I''m not sure
       what''s getting in the way.'
   - m_Version: 1
-    m_Start: 14.735351413488388
+    m_Start: 16.733310788869858
     m_ClipIn: 0
     m_Asset: {fileID: 4900193300766275833}
-    m_Duration: 1.5855555534362793
+    m_Duration: 1.149999976158142
     m_TimeScale: 1
     m_ParentTrack: {fileID: -79909546263652878}
     m_EaseInDuration: 0
@@ -415,10 +415,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: '04 Teacher: Aaron?'
   - m_Version: 1
-    m_Start: 17.420906960964203
+    m_Start: 18.983310759067535
     m_ClipIn: 0
     m_Asset: {fileID: -3296570431124812237}
-    m_Duration: 1.6846258640289307
+    m_Duration: 1.350000023841858
     m_TimeScale: 1
     m_ParentTrack: {fileID: -79909546263652878}
     m_EaseInDuration: 0
@@ -505,7 +505,7 @@ MonoBehaviour:
   - {fileID: 1478269181094418619}
   - {fileID: 1527360141723268088}
   - {fileID: 7450116110428282140}
-  m_FixedDuration: 19.505532830953598
+  m_FixedDuration: 20.733310788869858
   m_EditorSettings:
     m_Framerate: 60
     m_ScenePreview: 1
@@ -536,7 +536,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: 1257701851977176045}
-    m_Duration: 19.505532830953598
+    m_Duration: 20.733310788869858
     m_TimeScale: 1
     m_ParentTrack: {fileID: 406377413713121101}
     m_EaseInDuration: 0
@@ -641,7 +641,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: -3493120060549439965}
-    m_Duration: 4.870203971862793
+    m_Duration: 5.5
     m_TimeScale: 1
     m_ParentTrack: {fileID: 1478269181094418619}
     m_EaseInDuration: 0
@@ -707,10 +707,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 01_Teacher_TEMP
   - m_Version: 1
-    m_Start: 9.253514587879181
+    m_Start: 9.883310616016388
     m_ClipIn: 0
     m_Asset: {fileID: -1217294876789335456}
-    m_Duration: 3.4318368434906006
+    m_Duration: 4.800000190734863
     m_TimeScale: 1
     m_ParentTrack: {fileID: 1478269181094418619}
     m_EaseInDuration: 0
@@ -776,10 +776,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 03_Teacher_TEMP
   - m_Version: 1
-    m_Start: 14.735351413488388
+    m_Start: 16.733310788869858
     m_ClipIn: 0
     m_Asset: {fileID: 8619713462175923779}
-    m_Duration: 1.3355555534362793
+    m_Duration: 0.8999999761581421
     m_TimeScale: 1
     m_ParentTrack: {fileID: 1478269181094418619}
     m_EaseInDuration: 0
@@ -845,10 +845,10 @@ MonoBehaviour:
     m_PreExtrapolationTime: 0
     m_DisplayName: 04_Teacher_TEMP
   - m_Version: 1
-    m_Start: 17.420906960964203
+    m_Start: 18.983310759067535
     m_ClipIn: 0
     m_Asset: {fileID: 1543273156500139883}
-    m_Duration: 1.4346258640289307
+    m_Duration: 1.100000023841858
     m_TimeScale: 1
     m_ParentTrack: {fileID: 1478269181094418619}
     m_EaseInDuration: 0
@@ -941,7 +941,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 5.5202039778232574
+    m_Start: 6.1500000059604645
     m_ClipIn: 0
     m_Asset: {fileID: -2654851999765540686}
     m_Duration: 3.083310604095459
@@ -1027,7 +1027,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
   m_Name: AudioPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: a008c51ec852e9e40b42df3f5499a526, type: 3}
+  m_Clip: {fileID: 8300000, guid: 785ad27221b285a4b973c125d18e7217, type: 3}
   m_Loop: 0
   m_bufferingTime: 0.1
   m_ClipProperties:
@@ -1057,7 +1057,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: -2282346041539486896}
-    m_Duration: 19.505532830953598
+    m_Duration: 20.733310788869858
     m_TimeScale: 1
     m_ParentTrack: {fileID: 2019417190883138303}
     m_EaseInDuration: 0
@@ -1154,7 +1154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c38f6fa1940124db1ab7f6fe7268d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.SignalEmitter
-  m_Time: 14.735351413488388
+  m_Time: 16.733310788869858
   m_Retroactive: 1
   m_EmitOnce: 1
   m_Asset: {fileID: 11400000, guid: fc32da581cb4e6046bd3ff0ca0b4cf99, type: 2}
@@ -1222,7 +1222,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
   m_Name: AudioPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: afe3bf8bf1208244f99004192a1ee0b8, type: 3}
+  m_Clip: {fileID: 8300000, guid: 9b1f54d77b58e174b9bdc7f55baa1f50, type: 3}
   m_Loop: 0
   m_bufferingTime: 0.1
   m_ClipProperties:

@@ -1,1 +1,0 @@
-var a=UnityEngine.Object.FindFirstObjectByType<ClassroomPrototype.AaronConversationPose>(UnityEngine.FindObjectsInactive.Include);foreach(var r in a.GetComponentsInChildren<UnityEngine.Renderer>(true))r.enabled=false;return true;

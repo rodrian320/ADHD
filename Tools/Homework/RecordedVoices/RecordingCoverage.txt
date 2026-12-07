@@ -1,0 +1,42 @@
+Homework 新录音接入清单
+日期：2026-12-06
+
+结论：当前 Homework 剧情所需的 46 句台词均有新录音，缺失台词为 0。
+另从 HomeworkScene1 的 “Are you listening?” 制作了转场回声，无须额外录制。
+
+来源与覆盖范围
+HomeworkScene1.mp3：开场对话，4 句。
+HomeworkScene2Lecture.mp3：数学网课，16 段。
+HomeworkScene2Aaron.mp3：Aaron 自言自语、内心独白、回答妈妈，11 句。
+HomeworkScene2Mother.mp3：妈妈询问作业，1 句。
+HomeworkScene3.mp3：回到教室后的对话，2 句。
+HomeworkScene4R1.mp3：共同解决问题分支，3 句。
+HomeworkScene4R2.mp3：时间管理分支，3 句。
+HomeworkScene4R3.mp3：安慰分支，3 句。
+HomeworkScene4R4.mp3：课后完成作业分支，3 句。
+
+处理与接入
+原始 MP3 保留不变。切分后的 46 个 WAV 和转场回声位于：
+Assets/Audio/Homework/Recorded
+切点、增益、文件哈希及来源记录：同目录工具资料中的 mapping.json。
+已更新 HomeworkOpening、HomeworkDecision、HomeworkLesson 的语音引用，
+以及 SharedSystems 中的 Homework 转场回声引用。
+Homework 网课时间轴已重排为 144.853 秒，保留原分心事件及其剧情顺序。
+妈妈字幕补入录音中的 “Aaron, honey”。
+原 TTS 文件保留，便于回退；当前 Homework 台词不再引用它们。
+
+还需录制什么
+必需台词：无。
+原有敲门、电视声、狗叫等环境音效继续使用；它们不属于缺失台词。
+结尾总结、测验与选项解释在当前实现中为文字界面，并未配置旁白需求。
+若将来需要这些界面也有旁白，需要另行确定配音文案。
+
+验证范围
+已核对自动转写、切分边界和音频数据；47 个 WAV 可读。
+46 个台词引用全部指向新录音；16 段课程、12 个前景事件的时长足够，
+前景对白互不重叠，课程与对白均在章节结束前完成。
+当前没有运行且可连接的 Unity 编辑器，未进行 Play Mode/头显试听。
+建议在 Unity 中完整播放一次，重点试听四个分支和转场回声。
+
+回退备份（本机临时目录）：
+C:/Users/25018/AppData/Local/Temp/ADHD-Homework-backup-20261206-223505

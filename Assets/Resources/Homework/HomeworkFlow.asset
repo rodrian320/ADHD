@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1e7b8bcf23588d4084e87854fc7754a, type: 3}
+  m_Name: HomeworkFlow
+  m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ExperienceFlowDefinition
+  scenarioId: homework
+  contentVersion: pacing-2
+  returnToSelectionOnComplete: 0
+  endingContent: {fileID: 11400000, guid: 6a788d409278c8a4e818670887354db7, type: 2}
+  firstAfterClassroom: 4
+  openingStage: 10
+  endBeforeQuiz: 0
+  designRevision: 0
+  steps:
+  - stage: 10
+    next: 11
+    kind: 0
+    heading: After class
+    body: 
+    action: 
+    meetingContext: 1
+    replayTransition: 0
+    studentContext: 0
+    autoAdvanceSeconds: 0
+    captionFadeSeconds: 0
+    startLectureUnderCover: 0
+    fadeOnlyTransition: 1
+    conversation: {fileID: 11400000, guid: a2cfd8795a3d4f949922b3848c6c9e54, type: 2}
+    quiz: {fileID: 0}
+    reflection: {fileID: 0}
+  - stage: 11
+    next: 13
+    kind: 2
+    heading: The night before
+    body: The night before
+    action: 
+    meetingContext: 0
+    replayTransition: 0
+    studentContext: 1
+    autoAdvanceSeconds: 2
+    captionFadeSeconds: 0.35
+    startLectureUnderCover: 0
+    fadeOnlyTransition: 1
+    conversation: {fileID: 0}
+    quiz: {fileID: 0}
+    reflection: {fileID: 0}
+  - stage: 13
+    next: 4
+    kind: 2
+    heading: Homework
+    body: 
+    action: Return to classroom
+    meetingContext: 0
+    replayTransition: 0
+    studentContext: 1
+    autoAdvanceSeconds: 0
+    captionFadeSeconds: 0
+    startLectureUnderCover: 0
+    fadeOnlyTransition: 1
+    conversation: {fileID: 0}
+    quiz: {fileID: 0}
+    reflection: {fileID: 0}
+  - stage: 4
+    next: 3
+    kind: 0
+    heading: Back in the classroom
+    body: 
+    action: 
+    meetingContext: 1
+    replayTransition: 0
+    studentContext: 0
+    autoAdvanceSeconds: 0
+    captionFadeSeconds: 0
+    startLectureUnderCover: 0
+    fadeOnlyTransition: 1
+    conversation: {fileID: 11400000, guid: 9676db99cd285e640aa09866de133a39, type: 2}
+    quiz: {fileID: 0}
+    reflection: {fileID: 0}
+  - stage: 3
+    next: 8
+    kind: 1
+    heading: Homework learning check
+    body: 
+    action: 
+    meetingContext: 1
+    replayTransition: 0
+    studentContext: 0
+    autoAdvanceSeconds: 0
+    captionFadeSeconds: 0
+    startLectureUnderCover: 0
+    fadeOnlyTransition: 0
+    conversation: {fileID: 0}
+    quiz: {fileID: 11400000, guid: 5b7f09c1b33c08045819557f7b4222d9, type: 2}
+    reflection: {fileID: 0}
+  labels:
+  - stage: 10
+    text: After class
+  - stage: 11
+    text: The night before
+  - stage: 13
+    text: Homework
+  - stage: 4
+    text: Back in the classroom
+  - stage: 3
+    text: Homework learning check

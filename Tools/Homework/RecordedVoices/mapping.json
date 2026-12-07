@@ -1,0 +1,710 @@
+{
+  "clips": {
+    "opening_teacher_1": {
+      "source": "Assets/Audio/Homework/HomeworkScene1.mp3",
+      "start": 0,
+      "end": 6.0,
+      "path": "Assets/Audio/Homework/Recorded/opening_teacher_1.wav",
+      "seconds": 6.0,
+      "gainDb": -1.2,
+      "sha256": "1fede760b44d3e18639b5dfaa5e572fb4054d36dedd6a4e164949bff8243b555",
+      "sourceSha256": "3b99525334ba4135680b91bf397fc8140368d6869f46001562f6f9cdcde1a829",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.23,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "opening_aaron": {
+      "source": "Assets/Audio/Homework/HomeworkScene1.mp3",
+      "start": 6.0,
+      "end": 12.55,
+      "path": "Assets/Audio/Homework/Recorded/opening_aaron.wav",
+      "seconds": 6.55,
+      "gainDb": -1.72,
+      "sha256": "cf747593a5730345e0436cb28c596c660711612b80dbb8049d486fead52e44ef",
+      "sourceSha256": "3b99525334ba4135680b91bf397fc8140368d6869f46001562f6f9cdcde1a829",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.31,
+        "truePeakDBTP": -3.5
+      }
+    },
+    "opening_teacher_2": {
+      "source": "Assets/Audio/Homework/HomeworkScene1.mp3",
+      "start": 12.55,
+      "end": 15.65,
+      "path": "Assets/Audio/Homework/Recorded/opening_teacher_2.wav",
+      "seconds": 3.1,
+      "gainDb": -0.33,
+      "sha256": "cd3addf5fe6895def1fe7be6bcbe400ee815b59a418c81863c18a5ea120c5a97",
+      "sourceSha256": "3b99525334ba4135680b91bf397fc8140368d6869f46001562f6f9cdcde1a829",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.91,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "opening_teacher_3": {
+      "source": "Assets/Audio/Homework/HomeworkScene1.mp3",
+      "start": 15.65,
+      "end": 18.129,
+      "path": "Assets/Audio/Homework/Recorded/opening_teacher_3.wav",
+      "seconds": 2.4789795918367346,
+      "gainDb": 0.45,
+      "sha256": "a53a6ae35f9f92cb62f700ec58f1ea5b13454c200fd669f6ed290b24b76b58a6",
+      "sourceSha256": "3b99525334ba4135680b91bf397fc8140368d6869f46001562f6f9cdcde1a829",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.13,
+        "truePeakDBTP": -3.5
+      }
+    },
+    "begin": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 0,
+      "end": 4.05,
+      "path": "Assets/Audio/Homework/Recorded/begin.wav",
+      "seconds": 4.05,
+      "gainDb": -5.02,
+      "sha256": "f0702919ca879188b070a44e859fe1bd0e5c8d51df2de0ac746cb0057d106887",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.1,
+        "truePeakDBTP": -3.5
+      }
+    },
+    "phone": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 4.05,
+      "end": 8.9,
+      "path": "Assets/Audio/Homework/Recorded/phone.wav",
+      "seconds": 4.85,
+      "gainDb": -4.31,
+      "sha256": "bbf94f818fed5148a7d2f3bbe9e4c035426d6e4077dec391b1f619e1df3a0f83",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.99,
+        "truePeakDBTP": -3.34
+      }
+    },
+    "missed_step": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 8.9,
+      "end": 13.4,
+      "path": "Assets/Audio/Homework/Recorded/missed_step.wav",
+      "seconds": 4.5,
+      "gainDb": -7.38,
+      "sha256": "3fd1a4543ab5799f60a3c9d47d9b312796ebb38d72582e283c14c561be29f5b6",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.0,
+        "truePeakDBTP": -6.2
+      }
+    },
+    "outside": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 13.4,
+      "end": 18.7,
+      "path": "Assets/Audio/Homework/Recorded/outside.wav",
+      "seconds": 5.3,
+      "gainDb": -6.84,
+      "sha256": "baba7bdb9969c4cc1498ffcbf1fc98aae95842b0d1bb323c06fcb3c943116b11",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.0,
+        "truePeakDBTP": -5.64
+      }
+    },
+    "pizza_thought": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 18.7,
+      "end": 23.1,
+      "path": "Assets/Audio/Homework/Recorded/pizza_thought.wav",
+      "seconds": 4.4,
+      "gainDb": -2.43,
+      "sha256": "760ccdfd5f5f62195d4d9dc6fea6bf429949b9d4cd1f8a105abeb07bdca00bfb",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.38,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "television": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 23.1,
+      "end": 27.65,
+      "path": "Assets/Audio/Homework/Recorded/television.wav",
+      "seconds": 4.55,
+      "gainDb": -6.13,
+      "sha256": "ed73223f0a665cb9780ff7c85fde2fd5893d4bfafd53690279dd4b4f78887f4a",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.01,
+        "truePeakDBTP": -4.46
+      }
+    },
+    "time_jump": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 27.65,
+      "end": 32.35,
+      "path": "Assets/Audio/Homework/Recorded/time_jump.wav",
+      "seconds": 4.7,
+      "gainDb": -10.2,
+      "sha256": "be1b2f09f8591441404ae645dda891e1f7a1bc03eb371b9ce405f224b95865da",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.0,
+        "truePeakDBTP": -8.44
+      }
+    },
+    "english": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 32.35,
+      "end": 39.75,
+      "path": "Assets/Audio/Homework/Recorded/english.wav",
+      "seconds": 7.4,
+      "gainDb": -7.46,
+      "sha256": "18f0f9174e38c4737628050c141e6c04e4c988d5e47acb7a64eee3222f3ffa86",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.99,
+        "truePeakDBTP": -5.54
+      }
+    },
+    "answer_mom": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 39.75,
+      "end": 42.0,
+      "path": "Assets/Audio/Homework/Recorded/answer_mom.wav",
+      "seconds": 2.25,
+      "gainDb": -11.9,
+      "sha256": "b0b460783aebf5cb5ad9c7f6d9fa9354da4be05edcfcab8b09fbc9918f4e77a7",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.99,
+        "truePeakDBTP": -10.36
+      }
+    },
+    "doubt": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 42.0,
+      "end": 44.15,
+      "path": "Assets/Audio/Homework/Recorded/doubt.wav",
+      "seconds": 2.15,
+      "gainDb": -4.26,
+      "sha256": "47db277463c9a3b3f76bc943a3096cadfd941620b096f92fca4fbb136af68c7a",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.03,
+        "truePeakDBTP": -6.16
+      }
+    },
+    "ending": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Aaron.mp3",
+      "start": 44.15,
+      "end": 46.83756,
+      "path": "Assets/Audio/Homework/Recorded/ending.wav",
+      "seconds": 2.687551020408163,
+      "gainDb": -3.34,
+      "sha256": "5da1bb6c0025a9d167eb681f76f66ea401b019f83d22f9a5c3d3e9ee752f48ed",
+      "sourceSha256": "ef02b0b606e22d5a0d4348cd77c77ab86bc2dd8054d7ef421245b8defc7d305f",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.98,
+        "truePeakDBTP": -3.49
+      }
+    },
+    "intro": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 0,
+      "end": 9.3,
+      "path": "Assets/Audio/Homework/Recorded/intro.wav",
+      "seconds": 9.3,
+      "gainDb": -0.83,
+      "sha256": "5cc687f40b6ce3efed0a5c9de88e00dde818e646dd86ee32337498a45d1e4f56",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.09,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "goal": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 9.3,
+      "end": 18.75,
+      "path": "Assets/Audio/Homework/Recorded/goal.wav",
+      "seconds": 9.45,
+      "gainDb": -0.92,
+      "sha256": "f2788c0a55fd95498ce391b58356bd9407f79960344f0cacf91b4f40e93685bf",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.05,
+        "truePeakDBTP": -3.5
+      }
+    },
+    "example": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 18.75,
+      "end": 31.48,
+      "path": "Assets/Audio/Homework/Recorded/example.wav",
+      "seconds": 12.73,
+      "gainDb": -0.47,
+      "sha256": "42f6b2fb4feba366e0a42afe82048afabc86ea6edfa5eb18dcb2a77720c789f1",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.14,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "subtract": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 31.48,
+      "end": 37.15,
+      "path": "Assets/Audio/Homework/Recorded/subtract.wav",
+      "seconds": 5.67,
+      "gainDb": -0.47,
+      "sha256": "bebe26d544725e9d8019f71a771e01458b2ab46345839e33d184b7329fcbf644",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.95,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "result": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 37.15,
+      "end": 40.55,
+      "path": "Assets/Audio/Homework/Recorded/result.wav",
+      "seconds": 3.4,
+      "gainDb": 0.49,
+      "sha256": "4403b00730996dfe8d749e73711176529fa349537e70538c2acc7f850e5c6a37",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.9,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "divide": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 40.55,
+      "end": 49.65,
+      "path": "Assets/Audio/Homework/Recorded/divide.wav",
+      "seconds": 9.1,
+      "gainDb": -0.38,
+      "sha256": "6f85bad8618b7d1abd06ad5bf4265fc9c4692f5f64ac296fc08deebd7a2b178a",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.24,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "check": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 49.65,
+      "end": 62.3,
+      "path": "Assets/Audio/Homework/Recorded/check.wav",
+      "seconds": 12.65,
+      "gainDb": -1.1,
+      "sha256": "cbf248a8b50830eb8f62de24a7b122f971690a38f4cbdfcdf20579dbe11390bc",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.01,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "pizza": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 62.3,
+      "end": 76.05,
+      "path": "Assets/Audio/Homework/Recorded/pizza.wav",
+      "seconds": 13.75,
+      "gainDb": -1.26,
+      "sha256": "83583da3ed1ccf61c0a6784c390fe2b426f8dcd948014f1d5963068d2c5dcb2d",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.16,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "pizza_equation": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 76.05,
+      "end": 87.1,
+      "path": "Assets/Audio/Homework/Recorded/pizza_equation.wav",
+      "seconds": 11.05,
+      "gainDb": -0.95,
+      "sha256": "a02d9877d1836148e1af584516a144bca61a71ca9b2c25740a7a41dd8e2f96b7",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.15,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "pizza_result": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 87.1,
+      "end": 93.4,
+      "path": "Assets/Audio/Homework/Recorded/pizza_result.wav",
+      "seconds": 6.3,
+      "gainDb": -1.4,
+      "sha256": "7b6efe613b0b38abba9c8e6870a0707b99770ab8a5a0c6e580d8e08757ccbae4",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.04,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "example_two": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 93.4,
+      "end": 105.15,
+      "path": "Assets/Audio/Homework/Recorded/example_two.wav",
+      "seconds": 11.75,
+      "gainDb": -1.05,
+      "sha256": "603da850016b3ab4600f4e5925345917c9dd9b8aeb7cd605b084212d005c8855",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.35,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "add_result": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 105.15,
+      "end": 108.1,
+      "path": "Assets/Audio/Homework/Recorded/add_result.wav",
+      "seconds": 2.95,
+      "gainDb": -1.22,
+      "sha256": "477aa3c8e0f01ac3188c3a677fb93432aaf61c35dfabb4bf0c196cd949e00380",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.21,
+        "truePeakDBTP": -3.5
+      }
+    },
+    "divide_two": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 108.1,
+      "end": 112.8,
+      "path": "Assets/Audio/Homework/Recorded/divide_two.wav",
+      "seconds": 4.7,
+      "gainDb": -0.22,
+      "sha256": "647e667c22578a064b1e54bfd90d88cd9b4bc839c4fe07a644fc197d3b396130",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.23,
+        "truePeakDBTP": -3.5
+      }
+    },
+    "check_two": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 112.8,
+      "end": 120.75,
+      "path": "Assets/Audio/Homework/Recorded/check_two.wav",
+      "seconds": 7.95,
+      "gainDb": -1.33,
+      "sha256": "acbd15473b723c30944befd577b8bd992a62cb2cc993d396705429d89e49213c",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.01,
+        "truePeakDBTP": -3.01
+      }
+    },
+    "recap": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 120.75,
+      "end": 132.5,
+      "path": "Assets/Audio/Homework/Recorded/recap.wav",
+      "seconds": 11.75,
+      "gainDb": -1.59,
+      "sha256": "ddc2fc5b6202c5b2f3fc6ea37f2fd750b4110221d165da10887d8bec969745f5",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.04,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "practice": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Lecture.mp3",
+      "start": 132.5,
+      "end": 137.40406,
+      "path": "Assets/Audio/Homework/Recorded/practice.wav",
+      "seconds": 4.9040589569161,
+      "gainDb": -1.79,
+      "sha256": "ecf4e489e17123f1e4c21c2529235879921337972b186aef7af72a70f770bc40",
+      "sourceSha256": "a7e3e3021c3a8c81b3a1fd9224bc3c220e164e0457aec94099bef78d5561eacb",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.91,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "mom": {
+      "source": "Assets/Audio/Homework/HomeworkScene2Mother.mp3",
+      "start": 0,
+      "end": 3.866125,
+      "path": "Assets/Audio/Homework/Recorded/mom.wav",
+      "seconds": 3.866122448979592,
+      "gainDb": 1.81,
+      "sha256": "e71a2ce973d995ec408f4ed41e17d77e0497794684cc8118545fde00af799e52",
+      "sourceSha256": "58360625b8ac73ffcfcdb0b48408d89cfa18ba5a0b4fea3925db4ace601879b3",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.96,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "return_teacher": {
+      "source": "Assets/Audio/Homework/HomeworkScene3.mp3",
+      "start": 0,
+      "end": 2.8,
+      "path": "Assets/Audio/Homework/Recorded/return_teacher.wav",
+      "seconds": 2.8,
+      "gainDb": -1.21,
+      "sha256": "a9e637f78ad01f015c96ce525de0f4141e9f47b0c6aaebee822f4321411f56dd",
+      "sourceSha256": "7f20413eb9d1267ccebc87c3a487d2aaa35fc43e3255211225de56702b19df7e",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.41,
+        "truePeakDBTP": -3.5
+      }
+    },
+    "return_aaron": {
+      "source": "Assets/Audio/Homework/HomeworkScene3.mp3",
+      "start": 2.8,
+      "end": 6.609,
+      "path": "Assets/Audio/Homework/Recorded/return_aaron.wav",
+      "seconds": 3.8089795918367346,
+      "gainDb": 1.01,
+      "sha256": "445c5cf5cf089d48b0e6d3a5f67cad35067eed61f4efbfea85a79fb5a7da9e9a",
+      "sourceSha256": "7f20413eb9d1267ccebc87c3a487d2aaa35fc43e3255211225de56702b19df7e",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.1,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "work_together_teacher": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R1.mp3",
+      "start": 0,
+      "end": 5.98,
+      "path": "Assets/Audio/Homework/Recorded/work_together_teacher.wav",
+      "seconds": 5.98,
+      "gainDb": -0.47,
+      "sha256": "c3ae021ccd23c65a002a04f3063542edd5bcad2a282ce2181e134775023299b3",
+      "sourceSha256": "9a0b5e169ffe03b39fb7860f6d5fff66647bb83d0427e14703c75974e8f2a6b0",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.12,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "work_together_reply": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R1.mp3",
+      "start": 5.98,
+      "end": 10.65,
+      "path": "Assets/Audio/Homework/Recorded/work_together_reply.wav",
+      "seconds": 4.67,
+      "gainDb": -4.74,
+      "sha256": "002636084f3a817261949268629e5159a48732273b764a059a1ddcd7e931046a",
+      "sourceSha256": "9a0b5e169ffe03b39fb7860f6d5fff66647bb83d0427e14703c75974e8f2a6b0",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.99,
+        "truePeakDBTP": -3.63
+      }
+    },
+    "work_together_thought": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R1.mp3",
+      "start": 10.65,
+      "end": 13.47919,
+      "path": "Assets/Audio/Homework/Recorded/work_together_thought.wav",
+      "seconds": 2.829183673469388,
+      "gainDb": 4.07,
+      "sha256": "8f09992bff89c7415f8d71e8c8c1b484a25bca1d22f788db36b368bf95513130",
+      "sourceSha256": "9a0b5e169ffe03b39fb7860f6d5fff66647bb83d0427e14703c75974e8f2a6b0",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.13,
+        "truePeakDBTP": -3.49
+      }
+    },
+    "manage_time_teacher": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R2.mp3",
+      "start": 0,
+      "end": 4.6,
+      "path": "Assets/Audio/Homework/Recorded/manage_time_teacher.wav",
+      "seconds": 4.6,
+      "gainDb": -3.35,
+      "sha256": "a7cc68e759a124328ce86105a137528491b69f8f4e279766d1a79681449fbe5d",
+      "sourceSha256": "2d890bddfb52425927a236220d0a928ed05fe42f77e0649e0a7024be24688f93",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.01,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "manage_time_reply": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R2.mp3",
+      "start": 4.6,
+      "end": 7.1,
+      "path": "Assets/Audio/Homework/Recorded/manage_time_reply.wav",
+      "seconds": 2.5,
+      "gainDb": -0.97,
+      "sha256": "2a8f8eae00b996fb2e87b26ca2c388279582109c5840091de679853ca57e89cc",
+      "sourceSha256": "2d890bddfb52425927a236220d0a928ed05fe42f77e0649e0a7024be24688f93",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.98,
+        "truePeakDBTP": -4.31
+      }
+    },
+    "manage_time_thought": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R2.mp3",
+      "start": 7.1,
+      "end": 11.07594,
+      "path": "Assets/Audio/Homework/Recorded/manage_time_thought.wav",
+      "seconds": 3.9759183673469387,
+      "gainDb": 4.38,
+      "sha256": "f13c9a9adaf83d5d3f854665930d1bc5de84b23cb8c406fc7b0c8d554e7221b1",
+      "sourceSha256": "2d890bddfb52425927a236220d0a928ed05fe42f77e0649e0a7024be24688f93",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.0,
+        "truePeakDBTP": -4.58
+      }
+    },
+    "reassure_teacher": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R3.mp3",
+      "start": 0,
+      "end": 4.1,
+      "path": "Assets/Audio/Homework/Recorded/reassure_teacher.wav",
+      "seconds": 4.1,
+      "gainDb": -2.16,
+      "sha256": "52002c0eaaa2ad3a65d691010c2405406aceef179aa0c22d5ed4a8965c9c0c4c",
+      "sourceSha256": "17ed47f6aa2d77593cfdf7da593bf8d6200ed28500f0b79ca61feed89c2199f8",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.25,
+        "truePeakDBTP": -3.5
+      }
+    },
+    "reassure_reply": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R3.mp3",
+      "start": 4.1,
+      "end": 5.75,
+      "path": "Assets/Audio/Homework/Recorded/reassure_reply.wav",
+      "seconds": 1.65,
+      "gainDb": 2.73,
+      "sha256": "3c3458c668d91b0da0138c78ffd463e2452f07f8978bfb9f08723de74d865bd4",
+      "sourceSha256": "17ed47f6aa2d77593cfdf7da593bf8d6200ed28500f0b79ca61feed89c2199f8",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -19.97,
+        "truePeakDBTP": -5.97
+      }
+    },
+    "reassure_thought": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R3.mp3",
+      "start": 5.75,
+      "end": 10.84081,
+      "path": "Assets/Audio/Homework/Recorded/reassure_thought.wav",
+      "seconds": 5.090816326530613,
+      "gainDb": 2.59,
+      "sha256": "2c68f238fc8cab5ef5642237ebf64a1c7d22045044ed2d87604a523c1e6c191e",
+      "sourceSha256": "17ed47f6aa2d77593cfdf7da593bf8d6200ed28500f0b79ca61feed89c2199f8",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.2,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "consequence_teacher": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R4.mp3",
+      "start": 0,
+      "end": 3.65,
+      "path": "Assets/Audio/Homework/Recorded/consequence_teacher.wav",
+      "seconds": 3.65,
+      "gainDb": -2.22,
+      "sha256": "94d21e3d6f93d66a92321956829468267aad8570425ace2bf5b57f88b02be116",
+      "sourceSha256": "545a266bf22235f5d70470f00e98c73779f5d6bd2ddf78672274bbe7131503dc",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.43,
+        "truePeakDBTP": -3.0
+      }
+    },
+    "consequence_reply": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R4.mp3",
+      "start": 3.65,
+      "end": 5.7,
+      "path": "Assets/Audio/Homework/Recorded/consequence_reply.wav",
+      "seconds": 2.05,
+      "gainDb": 6.13,
+      "sha256": "7d5a1c3abee81b0abaf53eaeea1dbb0c781d0df4c94db845c6d56943ac7e795b",
+      "sourceSha256": "545a266bf22235f5d70470f00e98c73779f5d6bd2ddf78672274bbe7131503dc",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.0,
+        "truePeakDBTP": -4.07
+      }
+    },
+    "consequence_thought": {
+      "source": "Assets/Audio/Homework/HomeworkScene4R4.mp3",
+      "start": 5.7,
+      "end": 8.43756,
+      "path": "Assets/Audio/Homework/Recorded/consequence_thought.wav",
+      "seconds": 2.7375510204081634,
+      "gainDb": 6.94,
+      "sha256": "1b487d6757c506ff3293db138bf7b00d4e9be9d896473741aa08efda066b62bc",
+      "sourceSha256": "545a266bf22235f5d70470f00e98c73779f5d6bd2ddf78672274bbe7131503dc",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -20.0,
+        "truePeakDBTP": -3.72
+      }
+    },
+    "memory_echo": {
+      "source": "Assets/Audio/Homework/HomeworkScene1.mp3",
+      "start": 17.16,
+      "end": 18.129,
+      "path": "Assets/Audio/Homework/Recorded/MemoryEcho.wav",
+      "seconds": 1.5689795918367346,
+      "sha256": "5f40a9ca39d920c314d6b8a84af2a81d2d76ea0c833d472d326e72b281058d86",
+      "sourceSha256": "3b99525334ba4135680b91bf397fc8140368d6869f46001562f6f9cdcde1a829",
+      "loudnessBalance": {
+        "report": "Tools/AudioBalanceReport.json",
+        "integratedLUFS": -29.0,
+        "truePeakDBTP": -12.87
+      }
+    }
+  },
+  "missingVoiceIds": [],
+  "note": "46 spoken cues plus a derived teacher memory echo. Source MP3s and unused TTS retained."
+}

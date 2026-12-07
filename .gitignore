@@ -17,6 +17,9 @@
 /Tools/PrototypeAudio/.venv-asr/
 /Tools/PrototypeAudio/.asr-temp/
 /Tools/PrototypeAudio/.asr-models/
+/Tools/**/node_modules/
+/Tools/**/__pycache__/
+/Tools/**/*.pyc
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/

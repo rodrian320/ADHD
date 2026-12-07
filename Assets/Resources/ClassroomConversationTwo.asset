@@ -17,13 +17,16 @@ MonoBehaviour:
   difficultyLabel: Task paralysis / Time blindness / Executive dysfunction / Rejection
     sensitivity
   mode: 0
+  randomizeResponses: 0
+  retryPrompt: 
   introductionSequence: {fileID: 0}
   introduction:
   - speaker: Teacher
     role: 1
     text: "Do you want to talk about how you\u2019re feeling?"
-    voice: {fileID: 8300000, guid: 56084b89efad78c47a56eba9f9a2911f, type: 3}
+    voice: {fileID: 8300000, guid: 745a543f63201d04f90b67755182193c, type: 3}
     pose: 1
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
@@ -32,14 +35,16 @@ MonoBehaviour:
     text: Not really.
     voice: {fileID: 8300000, guid: 98fcd2332ccbbc744937cecd6973c9d4, type: 3}
     pose: 1
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
   - speaker: Teacher
     role: 1
     text: "That\u2019s okay. Can we talk about the missing assignment instead?"
-    voice: {fileID: 8300000, guid: d6d5cb1f017fea34799ea59bd1af3831, type: 3}
+    voice: {fileID: 8300000, guid: 9b8f27a89e241d741b5396bf6c39ed62, type: 3}
     pose: 1
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
@@ -48,6 +53,7 @@ MonoBehaviour:
     text: "I don\u2019t know what you want me to say, man. I didn\u2019t do it."
     voice: {fileID: 8300000, guid: 8226d8f29d833e249af82017b967b70a, type: 3}
     pose: 1
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
@@ -55,8 +61,9 @@ MonoBehaviour:
     role: 1
     text: "You\u2019re not in trouble. I just want to understand what happened when
       you tried to start it."
-    voice: {fileID: 8300000, guid: ca5a75d29a338824fbb37270836e569e, type: 3}
+    voice: {fileID: 8300000, guid: 19817b7114c91404194a16a9a028879c, type: 3}
     pose: 1
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
@@ -65,6 +72,7 @@ MonoBehaviour:
     text: "I don\u2019t know."
     voice: {fileID: 8300000, guid: 65563e99bf0d33e4286c3c955c1c3a93, type: 3}
     pose: 2
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
@@ -73,14 +81,16 @@ MonoBehaviour:
     text: "I looked at it a couple times. I just didn\u2019t do anything."
     voice: {fileID: 8300000, guid: 027f1c7da271e2947a9a52c6f0c1f6d9, type: 3}
     pose: 2
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
   - speaker: Teacher
     role: 1
     text: Was there a particular part that was difficult to begin?
-    voice: {fileID: 8300000, guid: a7bd950f01e060545b60f1d78d45c14a, type: 3}
+    voice: {fileID: 8300000, guid: e26a502b86cc27b4e8e8edfed3984369, type: 3}
     pose: 2
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
@@ -89,6 +99,7 @@ MonoBehaviour:
     text: "I guess. There was just\u2026 a lot."
     voice: {fileID: 8300000, guid: 02c51beb8f01cd445938b2a97b4191a0, type: 3}
     pose: 1
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
@@ -97,14 +108,16 @@ MonoBehaviour:
     text: "I didn\u2019t know which part I was supposed to do first."
     voice: {fileID: 8300000, guid: 10a4279a600fa274a81b43723ba3dcdb, type: 3}
     pose: 1
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
   - speaker: Teacher
     role: 1
     text: What happened after that?
-    voice: {fileID: 8300000, guid: bc8fa5fcd4777634f901ac193c6050b8, type: 3}
+    voice: {fileID: 8300000, guid: eb217e8425c87b048a9b99c8e7e98c19, type: 3}
     pose: 1
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
@@ -113,6 +126,7 @@ MonoBehaviour:
     text: I did something else.
     voice: {fileID: 8300000, guid: da11621f4abf25349a4209be76d5b7b1, type: 3}
     pose: 2
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
@@ -122,6 +136,7 @@ MonoBehaviour:
       don\u2019t know. I just stopped looking at it."
     voice: {fileID: 8300000, guid: d2e693eccabee7b4f99fbaf97c0eca7c, type: 3}
     pose: 2
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0
@@ -129,7 +144,7 @@ MonoBehaviour:
   - id: manage_time_better
     text: Aaron, you need to manage your time better. You had plenty of time to complete
       this.
-    teacherVoice: {fileID: 8300000, guid: 7cac6ab3e32c70b42b14833a07a376a4, type: 3}
+    teacherVoice: {fileID: 8300000, guid: 8fc01f3095802bd479d89757691a9af0, type: 3}
     choiceText: Remind him to plan his time better
     consequence:
     - speaker: Aaron
@@ -137,6 +152,7 @@ MonoBehaviour:
       text: Okay.
       voice: {fileID: 8300000, guid: 2b59bf745ebbdb9418ee64079d2bd54c, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -144,8 +160,9 @@ MonoBehaviour:
       role: 1
       text: Make sure to start your next assignment earlier, and this won't happen
         again.
-      voice: {fileID: 8300000, guid: 8c39ad90a4fc63e4b969dd3fbbcb8c60, type: 3}
+      voice: {fileID: 8300000, guid: c540e41b36ecd794b86918299b29f35d, type: 3}
       pose: 2
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -154,6 +171,7 @@ MonoBehaviour:
       text: Yeah. Got it.
       voice: {fileID: 8300000, guid: b7af7da866506a846a367f3d92e92533, type: 3}
       pose: 2
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -170,7 +188,7 @@ MonoBehaviour:
   - id: choose_first_step_together
     text: It sounds like figuring out where to begin was the hardest part. We can
       choose the first step together.
-    teacherVoice: {fileID: 8300000, guid: bc5f4d93811f6ea49a7e15935891c3e0, type: 3}
+    teacherVoice: {fileID: 8300000, guid: c03c135d9abd4f24891f888f170357f6, type: 3}
     choiceText: Work out the first step together
     consequence:
     - speaker: Aaron
@@ -178,14 +196,16 @@ MonoBehaviour:
       text: Do we have to do the whole thing right now?
       voice: {fileID: 8300000, guid: 1e574dbed9bce454b81fe92e0d8553dd, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
     - speaker: Teacher
       role: 1
       text: "Let\u2019s just figure out one small step first. What feels manageable?"
-      voice: {fileID: 8300000, guid: 3de0f1948a8daad4bbfd95d1f2e13767, type: 3}
+      voice: {fileID: 8300000, guid: e3e49c237818a1e409ffafb8d923d497, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -194,14 +214,16 @@ MonoBehaviour:
       text: I guess I could read the first question.
       voice: {fileID: 8300000, guid: 77d69d1afbbf9d2428046fc3be6dd618, type: 3}
       pose: 0
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
     - speaker: Teacher
       role: 1
       text: Okay. What could you do after that?
-      voice: {fileID: 8300000, guid: 4baeec2c6ac5bf34d86a9eae4afdb317, type: 3}
+      voice: {fileID: 8300000, guid: db819276b27ee9d46a6069761a7fc7b4, type: 3}
       pose: 0
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -210,14 +232,16 @@ MonoBehaviour:
       text: "Maybe write down a couple of my ideas? I don\u2019t know."
       voice: {fileID: 8300000, guid: 3446eb791e4287743810b0e318f79ab3, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
     - speaker: Teacher
       role: 1
       text: "Great, that\u2019s enough for a first step. Let's start there."
-      voice: {fileID: 8300000, guid: 381c752bd05712a4784af5ae3ad5f86d, type: 3}
+      voice: {fileID: 8300000, guid: 8fbb66540cbf57648bb49e7f184c979f, type: 3}
       pose: 3
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -234,7 +258,7 @@ MonoBehaviour:
     reactionSeconds: 1.4
   - id: repeat_instructions
     text: Would it help if I repeated the instructions?
-    teacherVoice: {fileID: 8300000, guid: 4ea4d7bd5a1001a4ba3c65a6a69f69c9, type: 3}
+    teacherVoice: {fileID: 8300000, guid: 92eb06e7b6d458a4f924b295b954fb54, type: 3}
     choiceText: Go over the instructions with him
     consequence:
     - speaker: Aaron
@@ -242,6 +266,7 @@ MonoBehaviour:
       text: No. I heard it.
       voice: {fileID: 8300000, guid: c0e7ae7eb52427048b456d711c58f8d4, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -249,8 +274,9 @@ MonoBehaviour:
       role: 1
       text: "That\u2019s okay. Sometimes people hear the instructions but didn't
         catch an important part. What do you remember?"
-      voice: {fileID: 8300000, guid: 749f5830695f6f74893242017d7ff513, type: 3}
+      voice: {fileID: 8300000, guid: b8a13090444c7d045850c0c7207ce35f, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -259,14 +285,16 @@ MonoBehaviour:
       text: I have to write an essay.
       voice: {fileID: 8300000, guid: 4ce3b8b4bed73a2459db573021f5a937, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
     - speaker: Teacher
       role: 1
       text: Which part is still unclear?
-      voice: {fileID: 8300000, guid: 7708dda43f080bf49b25d9375b109ece, type: 3}
+      voice: {fileID: 8300000, guid: 0b188614494ae474b8ab7ae6b56825f7, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -275,6 +303,7 @@ MonoBehaviour:
       text: "I don\u2019t know what we\u2019re supposed to be doing right now."
       voice: {fileID: 8300000, guid: c1eeeb34a3c204b4ea84b75e9bf8a4d7, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -284,6 +313,7 @@ MonoBehaviour:
         to hand in?"
       voice: {fileID: 8300000, guid: e62ca8173c63a69448cc8e11e0476b0f, type: 3}
       pose: 0
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -291,8 +321,9 @@ MonoBehaviour:
       role: 1
       text: The first step is only to write down three possible ideas. The essay
         comes later.
-      voice: {fileID: 8300000, guid: 7557b55a3fdf7cc4e8bbca1805e6bd4c, type: 3}
+      voice: {fileID: 8300000, guid: ca59be53a8538a248807cd5175748f1f, type: 3}
       pose: 0
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -301,6 +332,7 @@ MonoBehaviour:
       text: Oh. Okay. I can probably do that.
       voice: {fileID: 8300000, guid: f27d152158532bb4c9308df307955305, type: 3}
       pose: 3
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -318,7 +350,7 @@ MonoBehaviour:
   - id: reassurance
     text: Don't worry. Everyone finds instructions hard sometimes. You'll be able
       to figure it out.
-    teacherVoice: {fileID: 8300000, guid: 3100d8d7e1049204eaa90fc88f81b5ec, type: 3}
+    teacherVoice: {fileID: 8300000, guid: cd3d00d04db9aff43a4a7cf7029c6dea, type: 3}
     choiceText: Reassure him he'll figure it out on his own
     consequence:
     - speaker: Aaron
@@ -326,14 +358,16 @@ MonoBehaviour:
       text: Yeah. I guess.
       voice: {fileID: 8300000, guid: 244f742c6663ffe4db73cf54ee26e0f1, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
     - speaker: Teacher
       role: 1
       text: You're a smart kid. Just give it another try tonight.
-      voice: {fileID: 8300000, guid: ec4fa455ee6b08248a6597ce2099585e, type: 3}
+      voice: {fileID: 8300000, guid: 787d94910cbe2884d86961058210f60b, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -342,6 +376,7 @@ MonoBehaviour:
       text: Okay.
       voice: {fileID: 8300000, guid: 300855e0ae7f9184187b0af049bdf82f, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -350,14 +385,16 @@ MonoBehaviour:
       text: But I already tried. I still don't know where to start.
       voice: {fileID: 8300000, guid: be0b8e5157f7e6c46b0e8b5729c24371, type: 3}
       pose: 1
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
     - speaker: Teacher
       role: 1
       text: You'll get there. Just take it one step at a time.
-      voice: {fileID: 8300000, guid: b8060baab540e8242b7d593d3ab6cc8f, type: 3}
+      voice: {fileID: 8300000, guid: d42bc3c2fa523af479505d13aa8aaa0d, type: 3}
       pose: 2
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0
@@ -366,6 +403,7 @@ MonoBehaviour:
       text: "\u2026Right."
       voice: {fileID: 8300000, guid: bd258b8386ada5e4d89d8f03410b99f7, type: 3}
       pose: 2
+      thought: 0
       seconds: 0
       pauseBeforeSeconds: 0
       holdAfterSeconds: 0

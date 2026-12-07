@@ -1,0 +1,296 @@
+{
+  "opening": [
+    {
+      "id": "opening_teacher_1",
+      "role": "Teacher",
+      "text": "Aaron, your mom reached out to me about the homework. You're the only one who didn't hand it in. Can you tell me what happened?",
+      "pose": 0,
+      "thought": false,
+      "pause": 0,
+      "hold": 0
+    },
+    {
+      "id": "opening_aaron",
+      "role": "Aaron",
+      "text": "Sorry, Mr. Jason. I was working on it last night, I just... couldn't finish it.",
+      "pose": 1,
+      "thought": false,
+      "pause": 0,
+      "hold": 0
+    },
+    {
+      "id": "opening_teacher_2",
+      "role": "Teacher",
+      "text": "I want to understand what's getting in the way here.",
+      "pose": 5,
+      "thought": false,
+      "pause": 0,
+      "hold": 0
+    },
+    {
+      "id": "opening_teacher_3",
+      "role": "Teacher",
+      "text": "Aaron? Are you listening?",
+      "pose": 5,
+      "thought": false,
+      "pause": 0,
+      "hold": 0
+    }
+  ],
+  "introduction": [
+    {
+      "id": "return_teacher",
+      "role": "Teacher",
+      "text": "How can I and your parents best support you?",
+      "pose": 0,
+      "thought": false,
+      "pause": 0,
+      "hold": 0
+    },
+    {
+      "id": "return_aaron",
+      "role": "Aaron",
+      "text": "I don't know... I just feel like I can't do it.",
+      "pose": 1,
+      "thought": false,
+      "pause": 0,
+      "hold": 0
+    }
+  ],
+  "branches": [
+    {
+      "id": "work_together",
+      "text": "That sounds really frustrating. Want to look at the first question together and figure out where it stopped making sense?",
+      "pose": 3,
+      "allowsProgress": true,
+      "consequence": [
+        {
+          "id": "work_together_reply",
+          "role": "Aaron",
+          "text": "... Yeah, okay. I think I got lost when she moved the 5 over.",
+          "pose": 3,
+          "thought": false,
+          "pause": 0,
+          "hold": 0
+        },
+        {
+          "id": "work_together_thought",
+          "role": "Aaron",
+          "text": "Hmm... maybe I can actually do this.",
+          "pose": 3,
+          "thought": true,
+          "pause": 0,
+          "hold": 0
+        }
+      ],
+      "explanation": "Aaron did try. Breaking the task down and finding exactly where he got lost gives him a way back in. This is often the hardest part for students with ADHD.",
+      "choiceText": "Let's find the confusing step together."
+    },
+    {
+      "id": "manage_time",
+      "text": "You had a whole night. Next time, start earlier and manage your time better.",
+      "pose": 2,
+      "allowsProgress": false,
+      "consequence": [
+        {
+          "id": "manage_time_reply",
+          "role": "Aaron",
+          "text": "Yeah... okay.",
+          "pose": 2,
+          "thought": false,
+          "pause": 0,
+          "hold": 0
+        },
+        {
+          "id": "manage_time_thought",
+          "role": "Aaron",
+          "text": "I did start early. Time wasn't the problem.",
+          "pose": 2,
+          "thought": true,
+          "pause": 0,
+          "hold": 0
+        }
+      ],
+      "explanation": "Aaron sat down on time. What stopped him was getting pulled away and losing the steps, which more time alone doesn't fix.",
+      "choiceText": "Start earlier and manage your time better."
+    },
+    {
+      "id": "reassure",
+      "text": "Don't worry, everyone finds algebra hard. You'll get it eventually.",
+      "pose": 1,
+      "allowsProgress": false,
+      "consequence": [
+        {
+          "id": "reassure_reply",
+          "role": "Aaron",
+          "text": "Sure.",
+          "pose": 1,
+          "thought": false,
+          "pause": 0,
+          "hold": 0
+        },
+        {
+          "id": "reassure_thought",
+          "role": "Aaron",
+          "text": "I watched the whole video and still don't get it. It's not the same for me.",
+          "pose": 1,
+          "thought": true,
+          "pause": 0,
+          "hold": 0
+        }
+      ],
+      "explanation": "Reassurance feels kind, but it skips over what he's struggling with, and he still doesn't know what to do next.",
+      "choiceText": "Don't worry. You'll get it eventually."
+    },
+    {
+      "id": "consequence",
+      "text": "If it's not in by tomorrow, you'll need to stay after school to finish it.",
+      "pose": 2,
+      "allowsProgress": false,
+      "consequence": [
+        {
+          "id": "consequence_reply",
+          "role": "Aaron",
+          "text": "... Okay.",
+          "pose": 2,
+          "thought": false,
+          "pause": 0,
+          "hold": 0
+        },
+        {
+          "id": "consequence_thought",
+          "role": "Aaron",
+          "text": "So now I'm in trouble for trying.",
+          "pose": 2,
+          "thought": true,
+          "pause": 0,
+          "hold": 0
+        }
+      ],
+      "explanation": "A consequence assumes the problem is effort. For Aaron, it adds pressure and shame without helping him get started.",
+      "choiceText": "Finish it after school if it's late."
+    }
+  ],
+  "questions": [
+    {
+      "id": "passing_time",
+      "prompt": "Aaron sat down at 8:00 PM and still hadn't started the questions at 8:40. Which difficulty does this best show?",
+      "answers": [
+        {
+          "id": "a",
+          "text": "He didn't care about the homework",
+          "correct": false,
+          "feedback": "Aaron sat down, started the lesson and took notes. His surprise at 8:40 shows that he had not noticed how much time had passed."
+        },
+        {
+          "id": "b",
+          "text": "He lost track of how much time was passing",
+          "correct": true,
+          "feedback": "Aaron was surprised when the clock showed 8:40. He had started at 8:00 but lost track of time while distractions interrupted his work."
+        },
+        {
+          "id": "c",
+          "text": "The homework was too long for one night",
+          "correct": false,
+          "feedback": "The scene does not establish that the homework was too long. It shows Aaron losing track of time while trying to follow the lesson."
+        },
+        {
+          "id": "d",
+          "text": "He was avoiding the work on purpose",
+          "correct": false,
+          "feedback": "Aaron started the lesson and tried to take notes. The scene shows interrupted progress and unnoticed time passing, rather than deliberate avoidance."
+        }
+      ]
+    },
+    {
+      "id": "missed_step",
+      "prompt": "Why did Aaron miss the step where the tutor moved the 5?",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Algebra is too advanced for him",
+          "correct": false,
+          "feedback": "The scene does not establish that algebra is beyond Aaron's ability. The phone drew his attention away while the tutor continued the subtraction step."
+        },
+        {
+          "id": "b",
+          "text": "He wasn't watching the video",
+          "correct": false,
+          "feedback": "Aaron had started watching the lesson. The phone interrupted his attention, and the video kept playing while he looked away."
+        },
+        {
+          "id": "c",
+          "text": "A distraction pulled him away, and when he came back the lesson had moved on",
+          "correct": true,
+          "feedback": "The phone notification pulled Aaron away while the tutor subtracted 5. When he looked back, the lesson had already moved to the next step."
+        },
+        {
+          "id": "d",
+          "text": "The video explained it too quickly for anyone",
+          "correct": false,
+          "feedback": "The scene does not show that the pace was too fast for everyone. It shows Aaron missing a step because the lesson continued during a distraction."
+        }
+      ]
+    },
+    {
+      "id": "choosing_task",
+      "prompt": "When Aaron saw his English binder, he couldn't decide whether to do math or English first. What does this show?",
+      "answers": [
+        {
+          "id": "a",
+          "text": "Too many choices made it hard to begin anything",
+          "correct": true,
+          "feedback": "Seeing another task left Aaron going back and forth between math and English. He struggled to decide on the next action and get started on it."
+        },
+        {
+          "id": "b",
+          "text": "He prefers English to math",
+          "correct": false,
+          "feedback": "Aaron wondered whether English might be faster, but the scene does not show a settled preference. He remained unsure which task to tackle next."
+        },
+        {
+          "id": "c",
+          "text": "He was making a good plan",
+          "correct": false,
+          "feedback": "Aaron's thoughts kept switching between the two tasks without settling on a next step. The scene shows difficulty choosing how to proceed."
+        },
+        {
+          "id": "d",
+          "text": "He had too much homework that night",
+          "correct": false,
+          "feedback": "The scene does not establish that the workload was excessive. It shows Aaron struggling to choose between tasks and begin the next step."
+        }
+      ]
+    },
+    {
+      "id": "effort_progress",
+      "prompt": "When his mom asked, Aaron said \"Yeah, I'm working on it!\" and then thought \"Am I, though?\" What does this suggest?",
+      "answers": [
+        {
+          "id": "a",
+          "text": "He was lying to avoid getting in trouble",
+          "correct": false,
+          "feedback": "Aaron had started the lesson and tried to take notes. His private question shows uncertainty about his progress; it does not establish deliberate lying."
+        },
+        {
+          "id": "b",
+          "text": "He was trying, but realized he wasn't making progress and didn't know how to say so",
+          "correct": true,
+          "feedback": "Aaron was making an effort, but his unfinished notes and missed steps left him unsure whether he was getting anywhere or how to explain that."
+        },
+        {
+          "id": "c",
+          "text": "He didn't want his mom to bother him",
+          "correct": false,
+          "feedback": "His private thought focuses on whether he is making progress. The scene shows effort and uncertainty, rather than simply wanting his mom to leave him alone."
+        },
+        {
+          "id": "d",
+          "text": "He had already finished most of the homework",
+          "correct": false,
+          "feedback": "Aaron had not started the practice questions, and his notes were incomplete. He was questioning his progress, not confirming that the work was nearly done."
+        }
+      ]
+    }
+  ]
+}

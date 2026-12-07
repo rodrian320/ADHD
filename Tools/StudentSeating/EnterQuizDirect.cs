@@ -1,1 +1,0 @@
-var f=UnityEngine.Object.FindFirstObjectByType<ClassroomPrototype.ExperienceFlowController>();typeof(ClassroomPrototype.ExperienceFlowController).GetMethod("EnterStage",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(f,new object[]{ClassroomPrototype.ExperienceFlowController.FlowStage.QuizTwo});return f.Stage.ToString();

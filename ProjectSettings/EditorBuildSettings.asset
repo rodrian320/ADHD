@@ -6,11 +6,14 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/ClassroomPrototype.unity
-    guid: 0013676cf6b807241be20660bfc8bd3e
+    path: Assets/Scenes/SharedSystems.unity
+    guid: fa798d03c6753654c814b00dba18e3c4
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Classroom.unity
+    guid: f3a4a97fdbc89464cbf7c24f11d5ee72
+  - enabled: 1
+    path: Assets/Scenes/Homework.unity
+    guid: 997280f270a8ce740808d151b008db63
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 0b420e00b951b494287e5b2d5709eabc, type: 2}

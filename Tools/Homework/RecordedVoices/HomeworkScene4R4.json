@@ -1,0 +1,135 @@
+{
+  "source": "HomeworkScene4R4.mp3",
+  "duration": 8.4375625,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.12,
+      "text": " If it's not in by tomorrow, you'll need to stay after school to finish it.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.18,
+          "word": " If"
+        },
+        {
+          "start": 0.18,
+          "end": 0.32,
+          "word": " it's"
+        },
+        {
+          "start": 0.32,
+          "end": 0.46,
+          "word": " not"
+        },
+        {
+          "start": 0.46,
+          "end": 0.58,
+          "word": " in"
+        },
+        {
+          "start": 0.58,
+          "end": 0.72,
+          "word": " by"
+        },
+        {
+          "start": 0.72,
+          "end": 1.06,
+          "word": " tomorrow,"
+        },
+        {
+          "start": 1.42,
+          "end": 1.54,
+          "word": " you'll"
+        },
+        {
+          "start": 1.54,
+          "end": 1.64,
+          "word": " need"
+        },
+        {
+          "start": 1.64,
+          "end": 1.76,
+          "word": " to"
+        },
+        {
+          "start": 1.76,
+          "end": 1.92,
+          "word": " stay"
+        },
+        {
+          "start": 1.92,
+          "end": 2.08,
+          "word": " after"
+        },
+        {
+          "start": 2.08,
+          "end": 2.34,
+          "word": " school"
+        },
+        {
+          "start": 2.34,
+          "end": 2.48,
+          "word": " to"
+        },
+        {
+          "start": 2.48,
+          "end": 2.68,
+          "word": " finish"
+        },
+        {
+          "start": 2.68,
+          "end": 3.12,
+          "word": " it."
+        }
+      ]
+    },
+    {
+      "start": 5.4799999999999995,
+      "end": 7.98,
+      "text": " Okay, so now I'm in trouble for trying.",
+      "words": [
+        {
+          "start": 5.4799999999999995,
+          "end": 5.88,
+          "word": " Okay,"
+        },
+        {
+          "start": 5.88,
+          "end": 6.28,
+          "word": " so"
+        },
+        {
+          "start": 6.28,
+          "end": 6.6,
+          "word": " now"
+        },
+        {
+          "start": 6.6,
+          "end": 6.78,
+          "word": " I'm"
+        },
+        {
+          "start": 6.78,
+          "end": 6.9,
+          "word": " in"
+        },
+        {
+          "start": 6.9,
+          "end": 7.2,
+          "word": " trouble"
+        },
+        {
+          "start": 7.2,
+          "end": 7.52,
+          "word": " for"
+        },
+        {
+          "start": 7.52,
+          "end": 7.98,
+          "word": " trying."
+        }
+      ]
+    }
+  ]
+}

@@ -16,14 +16,17 @@ MonoBehaviour:
   conversationId: opening_missing_assignment
   difficultyLabel: 
   mode: 1
+  randomizeResponses: 0
+  retryPrompt: 
   introductionSequence: {fileID: 11400000, guid: 01b703da8a856444192c9c808da2df37, type: 2}
   introduction:
   - speaker: Teacher
     role: 1
     text: Aaron, you're the only one who hasn't handed in the assignment. Can you
       tell me what happened?
-    voice: {fileID: 8300000, guid: 794b615a7d503c5478b7af971946faeb, type: 3}
+    voice: {fileID: 8300000, guid: f693fc9dbed57954cacc5f99cc79d1cf, type: 3}
     pose: 0
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0.4
@@ -32,6 +35,7 @@ MonoBehaviour:
     text: I'm sorry, Mr. Jason. I was going to do it.
     voice: {fileID: 8300000, guid: 542c91b69e5def14ebfa20d0a15f3a9d, type: 3}
     pose: 1
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0.4
@@ -39,24 +43,27 @@ MonoBehaviour:
     role: 1
     text: You seemed to understand it in class. I'm not sure what's getting in the
       way.
-    voice: {fileID: 8300000, guid: 9f0abaa5612dfab4ba180b6622979ccb, type: 3}
+    voice: {fileID: 8300000, guid: 1d6eee919a009824d8c2d8f982bc50a8, type: 3}
     pose: 1
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0
     holdAfterSeconds: 0.4
   - speaker: Teacher
     role: 1
     text: Aaron?
-    voice: {fileID: 8300000, guid: afe3bf8bf1208244f99004192a1ee0b8, type: 3}
+    voice: {fileID: 8300000, guid: 9b1f54d77b58e174b9bdc7f55baa1f50, type: 3}
     pose: 2
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 1.4
     holdAfterSeconds: 0.4
   - speaker: Teacher
     role: 1
     text: Are you listening?
-    voice: {fileID: 8300000, guid: a008c51ec852e9e40b42df3f5499a526, type: 3}
+    voice: {fileID: 8300000, guid: 785ad27221b285a4b973c125d18e7217, type: 3}
     pose: 2
+    thought: 0
     seconds: 0
     pauseBeforeSeconds: 0.7
     holdAfterSeconds: 0.4

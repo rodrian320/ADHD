@@ -1,0 +1,164 @@
+[
+  {
+    "id": "opening_teacher_1",
+    "role": "Teacher",
+    "text": "Aaron, your mom reached out to me about the homework. You're the only one who didn't hand it in. Can you tell me what happened?",
+    "pose": 0,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "opening_aaron",
+    "role": "Aaron",
+    "text": "Sorry, Mr. Jason. I was working on it last night, I just... couldn't finish it.",
+    "pose": 1,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "opening_teacher_2",
+    "role": "Teacher",
+    "text": "I want to understand what's getting in the way here.",
+    "pose": 5,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "opening_teacher_3",
+    "role": "Teacher",
+    "text": "Aaron? Are you listening?",
+    "pose": 5,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "return_teacher",
+    "role": "Teacher",
+    "text": "How can I and your parents best support you?",
+    "pose": 0,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "return_aaron",
+    "role": "Aaron",
+    "text": "I don't know... I just feel like I can't do it.",
+    "pose": 1,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "work_together_teacher",
+    "role": "Teacher",
+    "text": "That sounds really frustrating. Want to look at the first question together and figure out where it stopped making sense?",
+    "pose": 0,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "manage_time_teacher",
+    "role": "Teacher",
+    "text": "You had a whole night. Next time, start earlier and manage your time better.",
+    "pose": 0,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "reassure_teacher",
+    "role": "Teacher",
+    "text": "Don't worry, everyone finds algebra hard. You'll get it eventually.",
+    "pose": 0,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "consequence_teacher",
+    "role": "Teacher",
+    "text": "If it's not in by tomorrow, you'll need to stay after school to finish it.",
+    "pose": 0,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "work_together_reply",
+    "role": "Aaron",
+    "text": "... Yeah, okay. I think I got lost when she moved the 5 over.",
+    "pose": 3,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "work_together_thought",
+    "role": "Aaron",
+    "text": "Hmm... maybe I can actually do this.",
+    "pose": 3,
+    "thought": true,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "manage_time_reply",
+    "role": "Aaron",
+    "text": "Yeah... okay.",
+    "pose": 2,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "manage_time_thought",
+    "role": "Aaron",
+    "text": "I did start early. Time wasn't the problem.",
+    "pose": 2,
+    "thought": true,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "reassure_reply",
+    "role": "Aaron",
+    "text": "Sure.",
+    "pose": 1,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "reassure_thought",
+    "role": "Aaron",
+    "text": "I watched the whole video and still don't get it. It's not the same for me.",
+    "pose": 1,
+    "thought": true,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "consequence_reply",
+    "role": "Aaron",
+    "text": "... Okay.",
+    "pose": 2,
+    "thought": false,
+    "pause": 0,
+    "hold": 0
+  },
+  {
+    "id": "consequence_thought",
+    "role": "Aaron",
+    "text": "So now I'm in trouble for trying.",
+    "pose": 2,
+    "thought": true,
+    "pause": 0,
+    "hold": 0
+  }
+]

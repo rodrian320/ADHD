@@ -1,1 +1,0 @@
-var p=UnityEngine.Object.FindFirstObjectByType<ClassroomPrototype.AaronConversationPose>(UnityEngine.FindObjectsInactive.Include);var f=p.GetComponent<ClassroomPrototype.AaronSeatedFade>();f.Sample(2.2f,2.2f);p.FinishAction();return new{f.Opacity,hidden=p.GetComponentsInChildren<UnityEngine.Renderer>(true).All(r=>!r.enabled)};

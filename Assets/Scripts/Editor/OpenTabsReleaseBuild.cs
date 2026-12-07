@@ -7,19 +7,28 @@ using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using ClassroomPrototype;
 
-// Copy into Assets/Scripts/Editor when invoking from Unity batch mode.
+// Shared menu and batch-mode build entry points for the three-scene experience.
 public static class OpenTabsReleaseBuild
 {
+    [MenuItem("Tools/Open Tabs/Build/Windows Desktop")]
     public static void PC() => Build(false);
+    [MenuItem("Tools/Open Tabs/Build/Windows PC VR")]
     public static void PCVR() => Build(true);
     private static void Build(bool vr)
     {
-        var scene = EditorSceneManager.OpenScene("Assets/Scenes/ClassroomPrototype.unity");
-        var mode = UnityEngine.Object.FindFirstObjectByType<ExperienceModeController>();
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+            throw new BuildFailedException("Stop Play mode before building.");
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
+        var scene = EditorSceneManager.OpenScene(ExperienceSceneWorkspace.Entry);
+        var mode = UnityEngine.Object.FindFirstObjectByType<ExperienceModeController>(FindObjectsInactive.Include);
+        if (mode == null)
+            throw new BuildFailedException("SharedSystems is missing its ExperienceModeController.");
         var data = new SerializedObject(mode);
         int original = data.FindProperty("requestedMode").enumValueIndex;
         int workers = AssetDatabase.DesiredWorkerCount;
-        string output = vr ? "Builds/Release-2026-12-02/PCVR/OpenTabs-VR.exe" : "Builds/Release-2026-12-02/PC-Verified/OpenTabs.exe";
+        string output = vr ? "Builds/PCVR/OpenTabs-VR.exe" : "Builds/Desktop/OpenTabs.exe";
         try
         {
             if (vr)
@@ -28,7 +37,8 @@ public static class OpenTabsReleaseBuild
                 if (xr == null || xr.Manager == null || !System.Linq.Enumerable.Any(xr.Manager.activeLoaders, loader => loader is UnityEngine.XR.OpenXR.OpenXRLoader))
                     throw new BuildFailedException("Windows OpenXR loader is missing.");
                 var settings = UnityEngine.XR.OpenXR.OpenXRSettings.GetSettingsForBuildTargetGroup(BuildTargetGroup.Standalone);
-                if (settings == null || !settings.GetFeature<UnityEngine.XR.OpenXR.Features.Interactions.OculusTouchControllerProfile>().enabled)
+                var controllerProfile = settings == null ? null : settings.GetFeature<UnityEngine.XR.OpenXR.Features.Interactions.OculusTouchControllerProfile>();
+                if (controllerProfile == null || !controllerProfile.enabled)
                     throw new BuildFailedException("Windows Oculus Touch interaction profile is disabled.");
             }
             data.FindProperty("requestedMode").enumValueIndex = vr ? 1 : 0;
@@ -39,23 +49,26 @@ public static class OpenTabsReleaseBuild
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = new[] { scene.path }, locationPathName = output,
+                scenes = ExperienceSceneWorkspace.Paths,
+                locationPathName = output,
                 target = BuildTarget.StandaloneWindows64,
                 options = BuildOptions.StrictMode | BuildOptions.DetailedBuildReport
             });
-            File.WriteAllText(Path.ChangeExtension(output,".build.json"), JsonUtility.ToJson(new Summary
+            File.WriteAllText(Path.ChangeExtension(output, ".build.json"), JsonUtility.ToJson(new Summary
             {
-                result=report.summary.result.ToString(), errors=report.summary.totalErrors,
-                warnings=report.summary.totalWarnings, bytes=report.summary.totalSize,
-                seconds=report.summary.totalTime.TotalSeconds
-            },true));
-            if(report.summary.result != BuildResult.Succeeded || report.summary.totalErrors != 0)
-                throw new BuildFailedException("PC build failed; inspect OpenTabs.build.json and build log.");
+                result = report.summary.result.ToString(),
+                errors = report.summary.totalErrors,
+                warnings = report.summary.totalWarnings,
+                bytes = report.summary.totalSize,
+                seconds = report.summary.totalTime.TotalSeconds
+            }, true));
+            if (report.summary.result != BuildResult.Succeeded || report.summary.totalErrors != 0)
+                throw new BuildFailedException("Windows build failed; inspect " + Path.ChangeExtension(output, ".build.json") + " and the build log.");
         }
         finally
         {
-            scene = EditorSceneManager.OpenScene("Assets/Scenes/ClassroomPrototype.unity");
-            mode = UnityEngine.Object.FindFirstObjectByType<ExperienceModeController>();
+            scene = EditorSceneManager.OpenScene(ExperienceSceneWorkspace.Entry);
+            mode = UnityEngine.Object.FindFirstObjectByType<ExperienceModeController>(FindObjectsInactive.Include);
             data = new SerializedObject(mode);
             data.FindProperty("requestedMode").enumValueIndex = original;
             data.ApplyModifiedProperties();
@@ -63,5 +76,9 @@ public static class OpenTabsReleaseBuild
             AssetDatabase.DesiredWorkerCount = workers;
         }
     }
-    [Serializable] class Summary { public string result; public int errors, warnings; public ulong bytes; public double seconds; }
+    [Serializable]
+    class Summary
+    {
+        public string result; public int errors, warnings; public ulong bytes; public double seconds;
+    }
 }

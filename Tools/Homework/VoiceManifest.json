@@ -1,0 +1,142 @@
+[
+  {
+    "id": "intro",
+    "role": "Tutor",
+    "text": "Hi everyone! Today we're looking at two-step equations. A two-step equation is just an equation where you need two moves to get the variable by itself."
+  },
+  {
+    "id": "goal",
+    "role": "Tutor",
+    "text": "The goal is always the same. Get x alone on one side. To do that, we undo whatever's been done to x, in the reverse order."
+  },
+  {
+    "id": "example",
+    "role": "Tutor",
+    "text": "Let's try one. Three x plus five equals twenty. So x has been multiplied by three, and then five was added. We undo those backwards, so first we deal with the plus five."
+  },
+  {
+    "id": "subtract",
+    "role": "Tutor",
+    "text": "We subtract five from both sides, because whatever you do to one side, you do to the other."
+  },
+  {
+    "id": "result",
+    "role": "Tutor",
+    "text": "That gives us three x equals fifteen."
+  },
+  {
+    "id": "divide",
+    "role": "Tutor",
+    "text": "Now x is being multiplied by three, so we do the opposite and divide both sides by three. And that leaves us with x equals five."
+  },
+  {
+    "id": "check",
+    "role": "Tutor",
+    "text": "Let's check our work. If we put five back into the original equation, that gives us three times five, which is fifteen, plus five is twenty. So we know that x equals five!"
+  },
+  {
+    "id": "pizza",
+    "role": "Tutor",
+    "text": "Okay, now a word problem. Your class is ordering pizza for a party. Each pizza costs twelve dollars, and there's a six dollar delivery fee. The total comes to fifty-four dollars. How many pizzas did you order?"
+  },
+  {
+    "id": "pizza_equation",
+    "role": "Tutor",
+    "text": "Let's call the number of pizzas p. Twelve p plus six equals fifty-four. If you subtract the delivery fee from both sides, you get twelve p equals forty-eight."
+  },
+  {
+    "id": "pizza_result",
+    "role": "Tutor",
+    "text": "Then divide by twelve, and you get p equals four. So your class ordered four pizzas."
+  },
+  {
+    "id": "example_two",
+    "role": "Tutor",
+    "text": "Let's do one more example, this time with subtraction. Two x minus seven equals nine. Here seven is being subtracted, so the opposite is to add seven to both sides."
+  },
+  {
+    "id": "add_result",
+    "role": "Tutor",
+    "text": "That leaves us with two x equals sixteen."
+  },
+  {
+    "id": "divide_two",
+    "role": "Tutor",
+    "text": "Then divide both sides by two. That gives us x equals eight."
+  },
+  {
+    "id": "check_two",
+    "role": "Tutor",
+    "text": "Always make sure to check! Two times eight is sixteen, minus seven is nine, which fits our original equation."
+  },
+  {
+    "id": "recap",
+    "role": "Tutor",
+    "text": "So, quick recap. Step one: undo the adding or subtracting. Step two: undo the multiplying or dividing. And step three: check your answer by plugging it back in."
+  },
+  {
+    "id": "practice",
+    "role": "Tutor",
+    "text": "Now try the practice questions on your worksheet. You've got this. See you next time!"
+  },
+  {
+    "id": "begin",
+    "role": "Aaron",
+    "text": "Okay. Math. Let's just get this done."
+  },
+  {
+    "id": "phone",
+    "role": "Aaron",
+    "text": "Wait, that might be the group chat... I'll just check it really quick."
+  },
+  {
+    "id": "missed_step",
+    "role": "Aaron",
+    "text": "Hold on, where did the five go? When did she do that?"
+  },
+  {
+    "id": "outside",
+    "role": "Aaron",
+    "text": "Is that the neighbour's dog again? It's literally always barking."
+  },
+  {
+    "id": "pizza_thought",
+    "role": "Aaron",
+    "text": "Ugh, now I want pizza. I wonder what's for dinner..."
+  },
+  {
+    "id": "television",
+    "role": "Aaron",
+    "text": "Is that the show I was watching? I hope they didn't watch too much without me."
+  },
+  {
+    "id": "time_jump",
+    "role": "Aaron",
+    "text": "Wait, it's eight forty already? I haven't even started the questions."
+  },
+  {
+    "id": "english",
+    "role": "Aaron",
+    "text": "I still have that English reading too... Should I do that first? No, math. Or maybe English is faster?"
+  },
+  {
+    "id": "mom",
+    "role": "Mom",
+    "text": "Aaron, honey, are you getting your homework done?"
+  },
+  {
+    "id": "answer_mom",
+    "role": "Aaron",
+    "text": "Yeah, I'm working on it!"
+  },
+  {
+    "id": "doubt",
+    "role": "Aaron",
+    "text": "Am I, though?"
+  },
+  {
+    "id": "ending",
+    "role": "Aaron",
+    "text": "I feel like I'm not getting any of this."
+  }
+]

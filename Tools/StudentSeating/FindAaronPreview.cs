@@ -1,2 +1,0 @@
-var c=UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.Camera>().First(x=>x.name=="AaronExitCamera");c.gameObject.hideFlags=UnityEngine.HideFlags.None;
-return UnityEngine.Resources.FindObjectsOfTypeAll<UnityEngine.GameObject>().Where(g=>g.name=="AaronExitPreview").SelectMany(g=>g.GetComponentsInChildren<UnityEngine.SkinnedMeshRenderer>()).Select(r=>new{r.name,r.enabled,bounds=r.bounds.ToString()}).ToArray();

@@ -1,0 +1,385 @@
+fileFormatVersion: 2
+guid: a3a443bebe14c144ca823ce5d1c2ffe5
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Blinn11SG
+    second: {fileID: 2100000, guid: 29b01145a7b8280439ebd14d44da89af, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Blinn12SG
+    second: {fileID: 2100000, guid: 96cdbbf22708b2c45b19dbc8c6f74145, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Blinn13SG
+    second: {fileID: 2100000, guid: 10e35686b11af024eb7a2dafec2222e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Blinn2SG
+    second: {fileID: 2100000, guid: 46b3dd71c53dbf846971c4ad24754692, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Blinn4SG
+    second: {fileID: 2100000, guid: fed307f6e9832034a966d21ee0d98b72, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Blinn5SG
+    second: {fileID: 2100000, guid: 9f91e21164aa681409ccb031581ff70b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Blinn6SG
+    second: {fileID: 2100000, guid: 866bc55eab5ac714f9c49f946da9c84c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Blinn7SG
+    second: {fileID: 2100000, guid: a6ddf006d72195f4294dab812d2721e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Blinn8SG
+    second: {fileID: 2100000, guid: fc7532a53ee278f4586239fbb201fcd9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Blinn9SG
+    second: {fileID: 2100000, guid: d6ab5cddba2b0da4697bfd075f104794, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert10SG
+    second: {fileID: 2100000, guid: d5ae9b31f30d95c4c89db4769b9d4501, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert11SG
+    second: {fileID: 2100000, guid: a1d2e01d3945af540b5813761b5537a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert12SG
+    second: {fileID: 2100000, guid: e635a1cb7d71af54294f666078e6d1b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert13SG
+    second: {fileID: 2100000, guid: 13ad0f8f2a9ee054fa86b93a1e7d797b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert16SG
+    second: {fileID: 2100000, guid: 065904d570059f34d9fbe4ace53bb251, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert17SG
+    second: {fileID: 2100000, guid: 81ffbbb3360d47b499e39d9ff60c6795, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert18SG
+    second: {fileID: 2100000, guid: 951810843f8016d4fa3aa1e0b895358a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert19SG
+    second: {fileID: 2100000, guid: fedcd954dccf8af49aaf4c93631f47fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert1SG
+    second: {fileID: 2100000, guid: ad9718f4ee4f82a41af0cd315e7081e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert20SG
+    second: {fileID: 2100000, guid: b63b80d4a858f2743acdf63f6d55d1c1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert21SG
+    second: {fileID: 2100000, guid: 646eebf87caf89445a2a5ad38c9ddb00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert22SG
+    second: {fileID: 2100000, guid: 9dc1eaace3105f5458f1e0b60f591d40, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert23SG
+    second: {fileID: 2100000, guid: e6ca5593eefa9654db656fe597d5bb47, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert24SG
+    second: {fileID: 2100000, guid: 15e62f64e94e9fb47ae1aae7dc1dc547, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert25SG
+    second: {fileID: 2100000, guid: ecd7082ab6f40d14f98c574a0849da5a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert26SG
+    second: {fileID: 2100000, guid: b2189af29d4b0be43a83c108199b1220, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert27SG
+    second: {fileID: 2100000, guid: 1d7d226f42139cd40bc5cc1add708f22, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert28SG
+    second: {fileID: 2100000, guid: c5141735e5ff0bc4bba06e6bba949010, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert29SG
+    second: {fileID: 2100000, guid: bf5920161b5e79644a364b459f48635e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert30SG
+    second: {fileID: 2100000, guid: eb6f025feb4c9d5458c12fa4330a05cc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert31SG
+    second: {fileID: 2100000, guid: 8b9459a2fbfe59741a8b4da5b5c4356b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert32SG
+    second: {fileID: 2100000, guid: c1e5a999cc69dc3468920df1ea977c54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert3SG
+    second: {fileID: 2100000, guid: 277e98c7ed6da5f4aa5f88b90b0ba4c6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert4SG
+    second: {fileID: 2100000, guid: b38403a9956bc2b4aafc78a36413a71b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert5SG
+    second: {fileID: 2100000, guid: 90e98641ab9055349959849752197f50, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert6SG
+    second: {fileID: 2100000, guid: dccc57370efb9e44ea4c9c53536abbdd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert7SG
+    second: {fileID: 2100000, guid: b7f929633152cbe41967269aabd7ba34, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Lambert8SG
+    second: {fileID: 2100000, guid: fa4fc473e1759a64580451694681437f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong10SG
+    second: {fileID: 2100000, guid: 4b0653f05c2b39d4380da51cb3098d9d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong11SG
+    second: {fileID: 2100000, guid: df9cc5840cc301243a297cd179d4efbc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong12SG
+    second: {fileID: 2100000, guid: 9c39363cd33bddf4085eb6366f8da08b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong13SG
+    second: {fileID: 2100000, guid: 6a8e31e7ea00dfa47a83bbb0e651e87c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong14SG
+    second: {fileID: 2100000, guid: 6283ac84e6c18cc47a8588da3812fb79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong15SG
+    second: {fileID: 2100000, guid: 4b17458dfd7fe5f419885392d528a61a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong1SG
+    second: {fileID: 2100000, guid: bc6296aac797ee54f8a73e78538615b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong2SG
+    second: {fileID: 2100000, guid: b9a1527a69733184487772922d0fdd8b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong4SG
+    second: {fileID: 2100000, guid: f0b49b6354588cd4b9821d6e5727fd2c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong5SG
+    second: {fileID: 2100000, guid: f689b0ec0d4dd164490efc3e3faa8625, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong6SG
+    second: {fileID: 2100000, guid: 52eff7f310604f64899739aaf09cb0c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong7SG
+    second: {fileID: 2100000, guid: ceb05001b70f29444945bef618e42135, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong8SG
+    second: {fileID: 2100000, guid: 235c0e71fa9adc64ab2094cab5606d68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maya_Phong9SG
+    second: {fileID: 2100000, guid: 3fa8aee9fd785f8419ee6d34e3ad6d90, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: initialShadingGroup
+    second: {fileID: 2100000, guid: 01a4bc7d8175f454db48c59e6c6d9807, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: pasted__Maya_Lambert4SG
+    second: {fileID: 2100000, guid: a26a152cbb19db14d9be119050835267, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: pasted__Maya_Phong7SG
+    second: {fileID: 2100000, guid: 21a15389070d5de49b697910b08fc033, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 1
+    materialSearch: 0
+    materialLocation: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

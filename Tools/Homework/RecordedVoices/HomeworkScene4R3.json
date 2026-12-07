@@ -1,0 +1,155 @@
+{
+  "source": "HomeworkScene4R3.mp3",
+  "duration": 10.8408125,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.4,
+      "text": " Don't worry, everyone finds Algebra hard. You'll get it eventually.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.34,
+          "word": " Don't"
+        },
+        {
+          "start": 0.34,
+          "end": 0.56,
+          "word": " worry,"
+        },
+        {
+          "start": 0.86,
+          "end": 1.18,
+          "word": " everyone"
+        },
+        {
+          "start": 1.18,
+          "end": 1.56,
+          "word": " finds"
+        },
+        {
+          "start": 1.56,
+          "end": 1.96,
+          "word": " Algebra"
+        },
+        {
+          "start": 1.96,
+          "end": 2.2,
+          "word": " hard."
+        },
+        {
+          "start": 2.66,
+          "end": 2.78,
+          "word": " You'll"
+        },
+        {
+          "start": 2.78,
+          "end": 2.88,
+          "word": " get"
+        },
+        {
+          "start": 2.88,
+          "end": 3.0,
+          "word": " it"
+        },
+        {
+          "start": 3.0,
+          "end": 3.4,
+          "word": " eventually."
+        }
+      ]
+    },
+    {
+      "start": 4.74,
+      "end": 10.62,
+      "text": " Sure. I watched the whole video and still don't get it. It's not the same for me.",
+      "words": [
+        {
+          "start": 4.74,
+          "end": 5.26,
+          "word": " Sure."
+        },
+        {
+          "start": 6.24,
+          "end": 6.5,
+          "word": " I"
+        },
+        {
+          "start": 6.5,
+          "end": 6.74,
+          "word": " watched"
+        },
+        {
+          "start": 6.74,
+          "end": 7.0,
+          "word": " the"
+        },
+        {
+          "start": 7.0,
+          "end": 7.3,
+          "word": " whole"
+        },
+        {
+          "start": 7.3,
+          "end": 7.7,
+          "word": " video"
+        },
+        {
+          "start": 7.7,
+          "end": 7.98,
+          "word": " and"
+        },
+        {
+          "start": 7.98,
+          "end": 8.42,
+          "word": " still"
+        },
+        {
+          "start": 8.42,
+          "end": 8.74,
+          "word": " don't"
+        },
+        {
+          "start": 8.74,
+          "end": 8.9,
+          "word": " get"
+        },
+        {
+          "start": 8.9,
+          "end": 9.12,
+          "word": " it."
+        },
+        {
+          "start": 9.46,
+          "end": 9.66,
+          "word": " It's"
+        },
+        {
+          "start": 9.66,
+          "end": 9.8,
+          "word": " not"
+        },
+        {
+          "start": 9.8,
+          "end": 9.98,
+          "word": " the"
+        },
+        {
+          "start": 9.98,
+          "end": 10.18,
+          "word": " same"
+        },
+        {
+          "start": 10.18,
+          "end": 10.44,
+          "word": " for"
+        },
+        {
+          "start": 10.44,
+          "end": 10.62,
+          "word": " me."
+        }
+      ]
+    }
+  ]
+}
