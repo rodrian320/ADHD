@@ -63,9 +63,9 @@ Technical Handoff Section 2 describes the code folders and scenario flows. [Tool
 | Desktop | `Tools > Open Tabs > Build > Windows Desktop` | `Builds/Desktop/OpenTabs.exe` |
 | PC VR | `Tools > Open Tabs > Build > Windows PC VR` | `Builds/PCVR/OpenTabs-VR.exe` |
 
-Batch-mode entry points are `OpenTabsReleaseBuild.PC` and `OpenTabsReleaseBuild.PCVR`. See Technical Handoff Section 6 for command-line arguments and PC VR setup.
+Batch-mode entry points are `OpenTabsReleaseBuild.PC` and `OpenTabsReleaseBuild.PCVR`. See Technical Handoff Section 6 for Desktop builds and Section 7 for PC VR and standalone Quest 2 builds.
 
-PC VR runs on Windows through Quest Link. Standalone Quest 2 uses an Android APK; configuration and device validation remain delivery tasks. Follow Section 7 for those steps. Mobile remains a proposed adaptation and requires implementation and device validation.
+PC VR runs on Windows through Quest Link. Standalone Quest 2 uses an Android APK; configuration and device validation remain delivery tasks. Follow Sections 7.2–7.4 for those steps. Mobile remains a proposed adaptation and requires implementation and device validation.
 
 ## Check and deliver
 
