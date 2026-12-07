@@ -17,14 +17,14 @@ Project repository: [Open Tabs on GitHub](https://github.com/rodrian320/ADHD).
 
 ## Open and run
 
-1. Open the project root in **Unity 6000.3.6f1**. Keep the supplied versions in `Packages/manifest.json` and `Packages/packages-lock.json`. Retrieve any Git LFS files and wait for import and compilation.
+1. Install [Unity Hub](https://unity.com/download) and **Unity 6000.3.6f1** from the [Editor archive](https://unity.com/releases/editor/archive), then open the project root. Keep the supplied versions in `Packages/manifest.json` and `Packages/packages-lock.json`. Install [Git LFS](https://git-lfs.com/) and retrieve any LFS files and wait for import and compilation.
 2. Open `Assets/Scenes/SharedSystems.unity`, or choose `Tools > Open Tabs > Scenes > Shared systems`.
-3. Set `ExperienceModeController.requestedMode` to Desktop or VR. For VR, connect Quest Link before entering Play.
+3. Set `ExperienceModeController.requestedMode` to Desktop or VR. For VR, install the [Meta Horizon Link PC app](https://www.meta.com/help/quest/1517439565442928/) and connect the headset before entering Play. Follow Technical Handoff Section 1.2 or [Meta’s USB / Air Link guide](https://www.meta.com/en-gb/help/quest/509273027107091/).
 4. Enter Play and choose Classroom or Homework. Check menus, sound, subtitles and the Console. Confirm one active camera and AudioListener.
 
 The workspace tool uses SharedSystems as the Play mode entry scene. If XR startup fails, the project falls back to Desktop. Check `FallbackReason` for the cause.
 
-VR menus use controller rays. The pen supports both controllers and tracked hands. Pen interaction is optional. See the Matrix for controls and Technical Handoff Section 1.3 for a short introduction.
+VR menus use controller rays. The pen supports both controllers and tracked hands. Pen interaction is optional. See the Matrix for controls and Technical Handoff Section 1.4 for a short introduction.
 
 P opens the developer panel in the Editor and Development Builds. It provides chapter jumps, event replay and quiz skipping. Check the normal scenario path after using these shortcuts.
 
@@ -65,10 +65,10 @@ Technical Handoff Section 2 describes the code folders and scenario flows. [Tool
 
 Batch-mode entry points are `OpenTabsReleaseBuild.PC` and `OpenTabsReleaseBuild.PCVR`. See Technical Handoff Section 6 for Desktop builds and Section 7 for PC VR and standalone Quest 2 builds.
 
-PC VR runs on Windows through Quest Link. Standalone Quest 2 uses an Android APK; configuration and device validation remain delivery tasks. Follow Sections 7.2–7.4 for those steps. Mobile remains a proposed adaptation and requires implementation and device validation.
+PC VR runs on Windows through Quest Link. Section 1.2 covers the Meta Horizon Link PC app, USB and Air Link connections, and OpenXR setup. Section 7.1 covers PC VR builds and launch checks. Standalone Quest 2 uses an Android APK; configuration and device validation remain delivery tasks. Follow Sections 7.2–7.4 for those steps, including links to Unity Android setup, Meta device setup and the Android Platform-Tools download. Mobile remains a proposed adaptation and requires implementation and device validation.
 
 ## Check and deliver
 
 Use Technical Handoff Section 8.2 for the release checklist. Check compilation, references, both scenarios, pause, restart and the supported inputs. Record simulated and physical-device results separately.
 
-The **6 December 2026** cleanup checks covered scene links, content, scenario flow, mouse input and simulated controller input. Desktop and PC VR builds succeeded with zero errors. Each reported one Unity service warning about native symbol upload. Physical-headset regression and standalone APK validation remain release tasks. See Section 8.1 for status and Section 8.4 for the handoff package.
+The project includes Windows Desktop and PC VR build scripts. Validate each target platform before delivery. Standalone Quest 2 requires Android configuration and headset validation. See Section 8.1 for current build status and Section 8.4 for the handoff package.
