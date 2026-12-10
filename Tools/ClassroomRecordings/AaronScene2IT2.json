@@ -1,0 +1,105 @@
+{
+  "source": "AaronScene2IT2.m4a",
+  "duration": 4.3733125,
+  "segments": [
+    {
+      "start": 0.42000000000000126,
+      "end": 1.76,
+      "text": " My pen is out of ink.",
+      "words": [
+        {
+          "word": " My",
+          "start": 0.42000000000000126,
+          "end": 0.7400000000000007
+        },
+        {
+          "word": " pen",
+          "start": 0.7400000000000007,
+          "end": 1.06
+        },
+        {
+          "word": " is",
+          "start": 1.06,
+          "end": 1.22
+        },
+        {
+          "word": " out",
+          "start": 1.22,
+          "end": 1.36
+        },
+        {
+          "word": " of",
+          "start": 1.36,
+          "end": 1.48
+        },
+        {
+          "word": " ink.",
+          "start": 1.48,
+          "end": 1.76
+        }
+      ]
+    },
+    {
+      "start": 2.36,
+      "end": 3.94,
+      "text": " Maybe I should look for a different one inside my bag.",
+      "words": [
+        {
+          "word": " Maybe",
+          "start": 2.36,
+          "end": 2.48
+        },
+        {
+          "word": " I",
+          "start": 2.48,
+          "end": 2.58
+        },
+        {
+          "word": " should",
+          "start": 2.58,
+          "end": 2.68
+        },
+        {
+          "word": " look",
+          "start": 2.68,
+          "end": 2.8
+        },
+        {
+          "word": " for",
+          "start": 2.8,
+          "end": 2.94
+        },
+        {
+          "word": " a",
+          "start": 2.94,
+          "end": 3.04
+        },
+        {
+          "word": " different",
+          "start": 3.04,
+          "end": 3.18
+        },
+        {
+          "word": " one",
+          "start": 3.18,
+          "end": 3.34
+        },
+        {
+          "word": " inside",
+          "start": 3.34,
+          "end": 3.54
+        },
+        {
+          "word": " my",
+          "start": 3.54,
+          "end": 3.7
+        },
+        {
+          "word": " bag.",
+          "start": 3.7,
+          "end": 3.94
+        }
+      ]
+    }
+  ]
+}

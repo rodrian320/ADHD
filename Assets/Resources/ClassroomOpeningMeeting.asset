@@ -32,8 +32,8 @@ MonoBehaviour:
     holdAfterSeconds: 0.4
   - speaker: Aaron
     role: 0
-    text: I'm sorry, Mr. Jason. I was going to do it.
-    voice: {fileID: 8300000, guid: 542c91b69e5def14ebfa20d0a15f3a9d, type: 3}
+    text: I'm sorry, Mr. Jason. I was gonna do it.
+    voice: {fileID: 8300000, guid: 3bb3583732125a1797fa4d564ad93fa1, type: 3}
     pose: 1
     thought: 0
     seconds: 0

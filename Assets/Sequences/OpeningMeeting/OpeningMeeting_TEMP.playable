@@ -43,7 +43,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
   m_Name: AudioPlayableAsset
   m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
-  m_Clip: {fileID: 8300000, guid: 542c91b69e5def14ebfa20d0a15f3a9d, type: 3}
+  m_Clip: {fileID: 8300000, guid: 3bb3583732125a1797fa4d564ad93fa1, type: 3}
   m_Loop: 0
   m_bufferingTime: 0.1
   m_ClipProperties:

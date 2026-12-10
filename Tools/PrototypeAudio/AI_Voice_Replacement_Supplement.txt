@@ -1,25 +1,26 @@
-﻿当前决定（2026-11-18）：三位同学与喷嚏保留现有录音，不再待补录。课堂 Teacher 已接入 Dylan 短版，当前内容以 Teacher_RecordingText.txt 和 ShortTeacherVoiceMapping.json 为准。以下制作建议为历史参考。
+OPEN TABS AI Voice Replacement Supplement and Special Sound Review
+Review date: 2026-11-17
+Historical production record. These notes describe the November 2026 production stage; use current scenes, assets and newer recording mappings for delivery.
 
-OPEN TABS 全 AI 人声替换补充稿与特殊声音检查
-检查日期 2026-11-17
+Decision update (2026-11-18): Retain the existing recordings for all three students and the sneeze. No replacement recording is required. The classroom Teacher uses the shorter Dylan version; see Teacher_RecordingText.txt and ShortTeacherVoiceMapping.json. Suggestions below are historical references.
 
-当前课堂场景、三份会谈资源及 57 段讲课字幕已逐项核对。
-Teacher_RecordingText.txt 覆盖老师的全部现用台词，讲课被课堂问句分成两个录制段。
-Aaron_RecordingText.txt 覆盖 Aaron 的全部现用台词，包含九段内心独白。
-当前共 35 项角色语音内容，包含 Teacher 15 项、Aaron 17 项及三位同学各一句。
-总清单中的七项过场与说明旁白目前通过文字呈现，属于可选配音。
+The classroom scene, three conversation assets and 57 lecture subtitle segments were checked individually.
+Teacher_RecordingText.txt covers all teacher lines at this stage; the classroom question divides the lecture into two recording segments.
+Aaron_RecordingText.txt covers all Aaron lines at this stage, including nine inner monologues.
+There are 35 character voice items: 15 for Teacher, 17 for Aaron and one for each of three students.
+The seven transition and explanatory narration items in the main inventory are presented as text; recording is optional.
 
-现有素材可用情况
-Teacher 的 ElevenLabs 长录音已切出讲课和课堂问句并接入，57 段字幕和课堂事件门槛已同步。
-Aaron 上次提供的短录音覆盖已接入的八段会谈对白，以及一小段零散想法。
-九段完整内心独白已从新录音切分并接入 AI，字幕分句起点已同步更新。下面保留这九段的连续正文。
-三位同学的三句台词已在总清单中，本文件补成独立角色正文，方便选择各自音色。
-人物标题和中文制作说明用于组织素材。角色配音朗读各角色下方的英文正文。
+Available source material at the time of review
+The long ElevenLabs Teacher recording was split into the lecture and classroom question and integrated; the 57 subtitles and classroom event thresholds were synchronized.
+Aaron's previously supplied short recording covers eight integrated conversation lines and a brief fragment of thought.
+The nine complete inner monologues were split from the new AI recording and integrated, with subtitle phrase start times updated. Their continuous script follows below.
+The three student lines also appear in the main inventory and are repeated here for individual voice selection.
+Headings and production notes organize the material. Record only the dialogue under each character heading.
 
 ================================================================
-Aaron 九段内心独白，按课堂事件顺序
+Aaron: nine inner monologues in classroom event order
 ================================================================
-沿用当前 Aaron 的 AI 音色。以自然的内心语气表达，每个想法之间保留自然停顿。
+Use the existing Aaron AI voice, with natural inner-thought delivery and pauses between thoughts.
 
 I forgot that it was happening. I should maybe sign up for that! My pen is out of ink. Maybe I should look for a different one inside my bag. Oh shoot, I should respond to my mom. I forgot about it this morning. Ah, I got distracted and I need to pay attention, but I feel kinda lost. How is everything clear to them? I don't understand what's going on. Oh, it must be the weather. I think I should get my flu shot soon. I need to get back on track, but I'm feeling very lost on today's lesson. The clock seems to be going super slow. I feel like the class is taking a lot of time. The music is so loud, but I really like this song!
 
@@ -38,63 +39,63 @@ Student 3
 ================================================================
 Ah, no. Everything's clear!
 
-Student 1 和 Student 2 在左前方轻声聊天。使用可分辨的音色，语气自然、随意。
-Student 3 对老师的问题作出简短、自然、自信的回应。
+Student 1 and Student 2 chat quietly at the front left. Use distinct voices with natural, casual delivery.
+Student 3 gives a brief, natural and confident answer to the teacher.
 
 ================================================================
-非语言人声素材
+Nonverbal vocal assets
 ================================================================
 
-Aaron 的无词哼唱
-当前文件 Assets/Audio/SuppliedEffects/InnerHumming.wav，已接入用户提供的 ElevenLabs 音色转换版，长度约 7.42 秒。
-使用接近 Aaron 新音色的轻声闭口哼唱，短旋律对应车内音乐的旋律片段。
-可先准备约 5 至 7 秒的素材，具体时长在新独白完成后调整。
-当前哼唱在第九段内心独白结束约 0.2 秒后开始。
-新独白接入后，哼唱参考起点约为车事件开始后 4.63 秒，结束约 12.05 秒，车内音乐约 10.24 秒结束。
-制作时保留音乐退去后仍短暂哼唱的感觉，并按新独白时长重对起点。
-播放位置采用头内 2D 声源。当前与内心对白共用声源，受 Dialogue volume 控制。
-建议增加可配置的哼唱增益，让 Reduced audio intensity 对哼唱也能额外降强度。
-界面的 Humming… 是无语言声音提示。配音素材使用实际无词哼唱。
+Aaron's wordless humming
+File: Assets/Audio/SuppliedEffects/InnerHumming.wav. The user-supplied ElevenLabs voice-converted version is integrated; duration approximately 7.42 seconds.
+Use soft, closed-mouth humming close to Aaron's new voice, matching a short phrase from the car music.
+Prepare about 5 to 7 seconds initially, then adjust after completing the new monologue.
+Humming begins about 0.2 seconds after the ninth inner monologue ends.
+After integration, its reference start is 4.63 seconds after the car event begins and its end is 12.05 seconds; car music ends at about 10.24 seconds.
+Preserve the brief humming tail after the music fades, and realign the start to the new monologue duration.
+Playback uses a head-centered 2D source shared with inner dialogue, controlled by Dialogue volume.
+Historical suggestion: add configurable humming gain so Reduced audio intensity can reduce it further.
+The Humming interface label is a nonverbal sound cue. Use actual wordless humming in the audio.
 
-同学喷嚏
-当前文件 Assets/Audio/SuppliedEffects/Sneeze.wav，长度约 2.55 秒。
-用户已决定保留现有喷嚏，不需要制作替换版本。
-制作一次自然、克制的喷嚏，包含短吸气和尾音；长度约 1 至 2.5 秒。
-保持右前方 3D 声源和单次播放，控制突然响起的峰值。当前波形未发现削波。
+Student sneeze
+File: Assets/Audio/SuppliedEffects/Sneeze.wav; duration approximately 2.55 seconds.
+The user decided to retain the existing sneeze, so no replacement is required.
+Original guidance: a natural, restrained sneeze with a short inhalation and tail, about 1 to 2.5 seconds.
+Keep the front-right 3D source and one-shot playback, controlling the sudden peak. The reviewed waveform showed no clipping.
 
 ================================================================
-环境音与音效检查
+Environment and sound effect review
 ================================================================
 
-时钟滴答
-当前文件 Assets/Audio/Sequence8/ClockTick.wav，是一秒一拍的合成滴答。
-一秒循环首尾衔接为零电平；当前波形未发现削波。
-非事件期为低背景音量 0.01，事件中平滑提高，注视后减弱。
-素材使用约 2.4 kHz 的快速衰减脉冲。建议试听更柔和的自然挂钟滴答素材。
-继续保持稳定节奏、空间位置和现有渐变音量机制。
+Clock ticking
+File: Assets/Audio/Sequence8/ClockTick.wav, a synthesized tick once per second.
+The one-second loop joins at zero amplitude; the reviewed waveform showed no clipping.
+Background volume is 0.01 outside the event, rises smoothly during the event, then falls after the player looks at the clock.
+The asset uses a rapidly decaying pulse around 2.4 kHz. Consider auditioning a softer natural wall-clock tick.
+Preserve the steady rhythm, spatial position and existing volume fades.
 
-车辆音乐
-当前文件 Assets/Audio/SuppliedEffects/CarMusic.wav。
-音乐与车辆移动均约 10.24 秒，单次播放，3D 声源随车辆移动；当前波形未发现削波。
-现有素材与时长匹配可沿用。制作新哼唱时，把同一小段旋律作为对应参考。
-最终用新的 Teacher 与 Aaron 语音重新核听混音，重点检查老师和内心独白的清晰度。
-替换音乐片段时同步调整车辆移动时长，并保留老师的字幕。
+Car music
+File: Assets/Audio/SuppliedEffects/CarMusic.wav.
+Music and vehicle movement both last approximately 10.24 seconds. Playback is one-shot, with a 3D source moving with the car; the reviewed waveform showed no clipping.
+The existing asset matches the duration and can be retained. Use the same short melody as a reference for new humming.
+Recheck the final mix with the new Teacher and Aaron voices, especially teacher and inner-monologue clarity.
+If replacing the music, adjust vehicle movement duration to match and retain the teacher's subtitles.
 
-手机振动
-当前文件 Assets/Audio/Sequence8/PhoneVibration.wav 共 3.2 秒。
-运行时只播放前 0.8 秒，覆盖第一段短振动，关闭循环。当前第一段声音约在 0.75 秒结束。
-单次通知机制可沿用，最终随新对白一起校准感知音量。
+Phone vibration
+File: Assets/Audio/Sequence8/PhoneVibration.wav; total duration 3.2 seconds.
+Runtime plays only the first 0.8 seconds, covering the initial short vibration, without looping. The first sound ends at about 0.75 seconds.
+Retain the single-notification behavior and calibrate perceived volume with the final dialogue.
 
-笔尖刮纸
-当前文件 Assets/Audio/Prototype/TemporaryNarrative/PenScratch_TEMP.wav，长度约 0.65 秒。
-当前为临时合成素材，平均电平较低。可以后续换成短促、自然的刮纸或缺墨笔划声。
-先核听普通强度下能否从老师讲话中辨认，再适度调整素材电平。
+Pen scratching
+File: Assets/Audio/Prototype/TemporaryNarrative/PenScratch_TEMP.wav; duration approximately 0.65 seconds.
+This temporary synthesized asset has a low average level. A short natural scratching or dry-pen sound could replace it later.
+First check whether it can be distinguished from teacher speech at normal intensity, then adjust its level moderately.
 
-新 AI 语音接入时需同步更新
-老师讲课的 57 段字幕时码和对应的课堂事件起始门槛。
-九段内心独白的分句起点，以及第二段想法触发的书包引导时机。
-Student 1 和 Student 2 合成聊天音频中的间隔及两句字幕边界。
-新独白结束到哼唱开始的间隔，以及音乐退去后的哼唱尾段。
+Timing to update when integrating new AI voices
+The teacher's 57 subtitle timings and corresponding classroom event start thresholds.
+Phrase start times for all nine inner monologues, including backpack guidance triggered by the second thought.
+The gap between Student 1 and Student 2 in the combined conversation clip and both subtitle boundaries.
+The gap between monologue ending and humming starting, and the humming tail after the music fades.
 
-本次判断依据为当前保存的场景接线、脚本、素材波形及既有录音转写。
-整体混音和听感在新 AI 素材接入后进行运行检查与 Quest Link 佩戴确认。
+This review used saved scene wiring, scripts, asset waveforms and existing transcripts.
+Check the full mix at runtime and while wearing a headset through Quest Link after integrating new AI material.

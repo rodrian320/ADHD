@@ -1,0 +1,68 @@
+{
+  "source": "AaronScene2IT1.m4a",
+  "duration": 3.0506875,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.54,
+      "text": " I forgot that was happening. I should sign up for that.",
+      "words": [
+        {
+          "word": " I",
+          "start": 0.0,
+          "end": 0.42
+        },
+        {
+          "word": " forgot",
+          "start": 0.42,
+          "end": 0.6
+        },
+        {
+          "word": " that",
+          "start": 0.6,
+          "end": 0.78
+        },
+        {
+          "word": " was",
+          "start": 0.78,
+          "end": 0.9
+        },
+        {
+          "word": " happening.",
+          "start": 0.9,
+          "end": 1.26
+        },
+        {
+          "word": " I",
+          "start": 1.7,
+          "end": 1.78
+        },
+        {
+          "word": " should",
+          "start": 1.78,
+          "end": 1.9
+        },
+        {
+          "word": " sign",
+          "start": 1.9,
+          "end": 2.08
+        },
+        {
+          "word": " up",
+          "start": 2.08,
+          "end": 2.22
+        },
+        {
+          "word": " for",
+          "start": 2.22,
+          "end": 2.32
+        },
+        {
+          "word": " that.",
+          "start": 2.32,
+          "end": 2.54
+        }
+      ]
+    }
+  ]
+}

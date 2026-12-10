@@ -1,0 +1,478 @@
+{
+  "source": "AaronScene3.m4a",
+  "duration": 28.5653125,
+  "segments": [
+    {
+      "start": 1.0800000000000045,
+      "end": 1.96,
+      "text": " Not really.",
+      "words": [
+        {
+          "word": " Not",
+          "start": 1.0800000000000045,
+          "end": 1.5200000000000022
+        },
+        {
+          "word": " really.",
+          "start": 1.5200000000000022,
+          "end": 1.96
+        }
+      ]
+    },
+    {
+      "start": 3.52,
+      "end": 6.86,
+      "text": " I don't know what you want me to say man. I just didn't do it.",
+      "words": [
+        {
+          "word": " I",
+          "start": 3.52,
+          "end": 3.92
+        },
+        {
+          "word": " don't",
+          "start": 3.92,
+          "end": 4.02
+        },
+        {
+          "word": " know",
+          "start": 4.02,
+          "end": 4.12
+        },
+        {
+          "word": " what",
+          "start": 4.12,
+          "end": 4.22
+        },
+        {
+          "word": " you",
+          "start": 4.22,
+          "end": 4.3
+        },
+        {
+          "word": " want",
+          "start": 4.3,
+          "end": 4.44
+        },
+        {
+          "word": " me",
+          "start": 4.44,
+          "end": 4.52
+        },
+        {
+          "word": " to",
+          "start": 4.52,
+          "end": 4.64
+        },
+        {
+          "word": " say",
+          "start": 4.64,
+          "end": 4.88
+        },
+        {
+          "word": " man.",
+          "start": 4.88,
+          "end": 5.18
+        },
+        {
+          "word": " I",
+          "start": 5.44,
+          "end": 5.88
+        },
+        {
+          "word": " just",
+          "start": 5.88,
+          "end": 6.08
+        },
+        {
+          "word": " didn't",
+          "start": 6.08,
+          "end": 6.36
+        },
+        {
+          "word": " do",
+          "start": 6.36,
+          "end": 6.54
+        },
+        {
+          "word": " it.",
+          "start": 6.54,
+          "end": 6.86
+        }
+      ]
+    },
+    {
+      "start": 8.540000000000003,
+      "end": 13.18,
+      "text": " I don't know. I looked at it a couple times. I just didn't do anything.",
+      "words": [
+        {
+          "word": " I",
+          "start": 8.540000000000003,
+          "end": 8.98
+        },
+        {
+          "word": " don't",
+          "start": 8.98,
+          "end": 9.14
+        },
+        {
+          "word": " know.",
+          "start": 9.14,
+          "end": 9.42
+        },
+        {
+          "word": " I",
+          "start": 9.94,
+          "end": 10.18
+        },
+        {
+          "word": " looked",
+          "start": 10.18,
+          "end": 10.32
+        },
+        {
+          "word": " at",
+          "start": 10.32,
+          "end": 10.46
+        },
+        {
+          "word": " it",
+          "start": 10.46,
+          "end": 10.56
+        },
+        {
+          "word": " a",
+          "start": 10.56,
+          "end": 10.68
+        },
+        {
+          "word": " couple",
+          "start": 10.68,
+          "end": 10.84
+        },
+        {
+          "word": " times.",
+          "start": 10.84,
+          "end": 11.18
+        },
+        {
+          "word": " I",
+          "start": 11.54,
+          "end": 11.56
+        },
+        {
+          "word": " just",
+          "start": 11.56,
+          "end": 11.74
+        },
+        {
+          "word": " didn't",
+          "start": 11.74,
+          "end": 12.52
+        },
+        {
+          "word": " do",
+          "start": 12.52,
+          "end": 12.74
+        },
+        {
+          "word": " anything.",
+          "start": 12.74,
+          "end": 13.18
+        }
+      ]
+    },
+    {
+      "start": 15.320000000000002,
+      "end": 19.66,
+      "text": " I guess there was just a lie. I didn't know which part I was supposed to do first.",
+      "words": [
+        {
+          "word": " I",
+          "start": 15.320000000000002,
+          "end": 15.76
+        },
+        {
+          "word": " guess",
+          "start": 15.76,
+          "end": 16.18
+        },
+        {
+          "word": " there",
+          "start": 16.18,
+          "end": 16.38
+        },
+        {
+          "word": " was",
+          "start": 16.38,
+          "end": 16.52
+        },
+        {
+          "word": " just",
+          "start": 16.52,
+          "end": 16.8
+        },
+        {
+          "word": " a",
+          "start": 16.8,
+          "end": 17.14
+        },
+        {
+          "word": " lie.",
+          "start": 17.14,
+          "end": 17.44
+        },
+        {
+          "word": " I",
+          "start": 17.86,
+          "end": 18.02
+        },
+        {
+          "word": " didn't",
+          "start": 18.02,
+          "end": 18.14
+        },
+        {
+          "word": " know",
+          "start": 18.14,
+          "end": 18.3
+        },
+        {
+          "word": " which",
+          "start": 18.3,
+          "end": 18.42
+        },
+        {
+          "word": " part",
+          "start": 18.42,
+          "end": 18.64
+        },
+        {
+          "word": " I",
+          "start": 18.64,
+          "end": 18.76
+        },
+        {
+          "word": " was",
+          "start": 18.76,
+          "end": 18.86
+        },
+        {
+          "word": " supposed",
+          "start": 18.86,
+          "end": 19.0
+        },
+        {
+          "word": " to",
+          "start": 19.0,
+          "end": 19.16
+        },
+        {
+          "word": " do",
+          "start": 19.16,
+          "end": 19.28
+        },
+        {
+          "word": " first.",
+          "start": 19.28,
+          "end": 19.66
+        }
+      ]
+    },
+    {
+      "start": 21.060000000000002,
+      "end": 28.0,
+      "text": " I did something else. The day passed and I figured it was too late at some point so I don't know. I just stopped looking at it.",
+      "words": [
+        {
+          "word": " I",
+          "start": 21.060000000000002,
+          "end": 21.5
+        },
+        {
+          "word": " did",
+          "start": 21.5,
+          "end": 21.62
+        },
+        {
+          "word": " something",
+          "start": 21.62,
+          "end": 21.84
+        },
+        {
+          "word": " else.",
+          "start": 21.84,
+          "end": 22.24
+        },
+        {
+          "word": " The",
+          "start": 22.74,
+          "end": 22.9
+        },
+        {
+          "word": " day",
+          "start": 22.9,
+          "end": 23.06
+        },
+        {
+          "word": " passed",
+          "start": 23.06,
+          "end": 23.44
+        },
+        {
+          "word": " and",
+          "start": 23.44,
+          "end": 23.62
+        },
+        {
+          "word": " I",
+          "start": 23.62,
+          "end": 23.72
+        },
+        {
+          "word": " figured",
+          "start": 23.72,
+          "end": 23.88
+        },
+        {
+          "word": " it",
+          "start": 23.88,
+          "end": 24.02
+        },
+        {
+          "word": " was",
+          "start": 24.02,
+          "end": 24.12
+        },
+        {
+          "word": " too",
+          "start": 24.12,
+          "end": 24.32
+        },
+        {
+          "word": " late",
+          "start": 24.32,
+          "end": 24.58
+        },
+        {
+          "word": " at",
+          "start": 24.58,
+          "end": 24.74
+        },
+        {
+          "word": " some",
+          "start": 24.74,
+          "end": 24.96
+        },
+        {
+          "word": " point",
+          "start": 24.96,
+          "end": 25.18
+        },
+        {
+          "word": " so",
+          "start": 25.18,
+          "end": 25.56
+        },
+        {
+          "word": " I",
+          "start": 25.56,
+          "end": 26.28
+        },
+        {
+          "word": " don't",
+          "start": 26.28,
+          "end": 26.38
+        },
+        {
+          "word": " know.",
+          "start": 26.38,
+          "end": 26.56
+        },
+        {
+          "word": " I",
+          "start": 26.78,
+          "end": 26.78
+        },
+        {
+          "word": " just",
+          "start": 26.78,
+          "end": 27.22
+        },
+        {
+          "word": " stopped",
+          "start": 27.22,
+          "end": 27.44
+        },
+        {
+          "word": " looking",
+          "start": 27.44,
+          "end": 27.66
+        },
+        {
+          "word": " at",
+          "start": 27.66,
+          "end": 27.88
+        },
+        {
+          "word": " it.",
+          "start": 27.88,
+          "end": 28.0
+        }
+      ]
+    },
+    {
+      "start": 28.0,
+      "end": 28.54,
+      "text": " I don't know what I was supposed to do.",
+      "words": [
+        {
+          "word": " I",
+          "start": 28.0,
+          "end": 28.0
+        },
+        {
+          "word": " don't",
+          "start": 28.0,
+          "end": 28.0
+        },
+        {
+          "word": " know",
+          "start": 28.0,
+          "end": 28.0
+        },
+        {
+          "word": " what",
+          "start": 28.0,
+          "end": 28.0
+        },
+        {
+          "word": " I",
+          "start": 28.0,
+          "end": 28.0
+        },
+        {
+          "word": " was",
+          "start": 28.0,
+          "end": 28.04
+        },
+        {
+          "word": " supposed",
+          "start": 28.04,
+          "end": 28.04
+        },
+        {
+          "word": " to",
+          "start": 28.04,
+          "end": 28.54
+        },
+        {
+          "word": " do.",
+          "start": 28.54,
+          "end": 28.54
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "source": "AaronScene2IT7.m4a",
+  "duration": 4.288,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.38,
+      "text": " Oh no, everyone's writing something. What are they writing?",
+      "words": [
+        {
+          "word": " Oh",
+          "start": 0.0,
+          "end": 0.5
+        },
+        {
+          "word": " no,",
+          "start": 0.5,
+          "end": 0.84
+        },
+        {
+          "word": " everyone's",
+          "start": 1.18,
+          "end": 1.6
+        },
+        {
+          "word": " writing",
+          "start": 1.6,
+          "end": 1.76
+        },
+        {
+          "word": " something.",
+          "start": 1.76,
+          "end": 2.24
+        },
+        {
+          "word": " What",
+          "start": 2.78,
+          "end": 2.9
+        },
+        {
+          "word": " are",
+          "start": 2.9,
+          "end": 3.0
+        },
+        {
+          "word": " they",
+          "start": 3.0,
+          "end": 3.1
+        },
+        {
+          "word": " writing?",
+          "start": 3.1,
+          "end": 3.38
+        }
+      ]
+    }
+  ]
+}

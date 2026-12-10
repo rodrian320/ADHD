@@ -1,0 +1,63 @@
+{
+  "source": "Student2.m4a",
+  "duration": 3.6266875,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.22,
+      "text": " Oh yeah, there are still spots, you should join us.",
+      "words": [
+        {
+          "word": " Oh",
+          "start": 0.0,
+          "end": 0.68
+        },
+        {
+          "word": " yeah,",
+          "start": 0.68,
+          "end": 1.0
+        },
+        {
+          "word": " there",
+          "start": 1.24,
+          "end": 1.4
+        },
+        {
+          "word": " are",
+          "start": 1.4,
+          "end": 1.56
+        },
+        {
+          "word": " still",
+          "start": 1.56,
+          "end": 1.78
+        },
+        {
+          "word": " spots,",
+          "start": 1.78,
+          "end": 2.26
+        },
+        {
+          "word": " you",
+          "start": 2.46,
+          "end": 2.54
+        },
+        {
+          "word": " should",
+          "start": 2.54,
+          "end": 2.7
+        },
+        {
+          "word": " join",
+          "start": 2.7,
+          "end": 2.94
+        },
+        {
+          "word": " us.",
+          "start": 2.94,
+          "end": 3.22
+        }
+      ]
+    }
+  ]
+}

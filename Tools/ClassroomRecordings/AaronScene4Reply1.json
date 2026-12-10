@@ -1,0 +1,33 @@
+{
+  "source": "AaronScene4Reply1.m4a",
+  "duration": 4.5866875,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.2,
+      "text": " Okay, yeah, yeah, okay.",
+      "words": [
+        {
+          "word": " Okay,",
+          "start": 0.0,
+          "end": 0.84
+        },
+        {
+          "word": " yeah,",
+          "start": 1.1,
+          "end": 3.12
+        },
+        {
+          "word": " yeah,",
+          "start": 3.32,
+          "end": 3.74
+        },
+        {
+          "word": " okay.",
+          "start": 3.74,
+          "end": 4.2
+        }
+      ]
+    }
+  ]
+}

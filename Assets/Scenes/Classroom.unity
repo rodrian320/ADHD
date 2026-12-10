@@ -67782,7 +67782,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4286635007
-  m_fontColor: {r: 0.4392157, g: 0.827451, b: 1, a: 1}
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -67805,7 +67805,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -69596,7 +69596,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 7066f1643a19dab4f8b319e1b4a32cd1, type: 3}
+  m_Resource: {fileID: 8300000, guid: 34df239c435759d39ea0810642f70de6, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.92
   m_Pitch: 1

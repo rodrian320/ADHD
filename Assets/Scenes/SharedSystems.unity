@@ -1391,26 +1391,25 @@ MonoBehaviour:
     ambientVolume: 0.01
     focusedVolume: 0.8
     soundFadeSeconds: 0.8
-    innerThought: 'I forgot that it was happening.
+    innerThought: 'I forgot that was happening.
 
-      I should maybe sign up
-      for that!'
-    innerVoice: {fileID: 8300000, guid: b684abac99f90e14e93d19310a075069, type: 3}
+      I should sign up for that!'
+    innerVoice: {fileID: 8300000, guid: 5b24940951fc5bf3ae78e4f087f9891e, type: 3}
     hummingClip: {fileID: 0}
     innerThoughtSentenceStarts:
     - 0
-    - 2
+    - 1.7
     beforeDialogue: []
     afterDialogue: []
     stimulusSubtitles:
     - speaker: Student 1
-      text: Yo bro, are you still signing up for the game this Friday?
+      text: Yo bro, are you signing up for the game this Friday?
       startSeconds: 0
-      endSeconds: 3.2426531
+      endSeconds: 2.72
     - speaker: Student 2
-      text: Uh, yeah! And there's still spots. You should join us.
-      startSeconds: 3.542653
-      endSeconds: 7.681338
+      text: Oh yeah, there are still spots. You should join us.
+      startSeconds: 3.02
+      endSeconds: 6.5
     waitForStimulusSpeech: 1
     overrideThoughtSoundVolume: 0
     thoughtSoundVolume: 0.35
@@ -1440,11 +1439,11 @@ MonoBehaviour:
 
       Maybe I should look for a different
       one inside my bag.'
-    innerVoice: {fileID: 8300000, guid: 588ff20ec2fa17f42a5df8043b62e006, type: 3}
+    innerVoice: {fileID: 8300000, guid: 1b31344f51cf5c4bb33db3019b4ad213, type: 3}
     hummingClip: {fileID: 0}
     innerThoughtSentenceStarts:
     - 0
-    - 1.97
+    - 2.09
     beforeDialogue: []
     afterDialogue: []
     stimulusSubtitles: []
@@ -1473,15 +1472,15 @@ MonoBehaviour:
     ambientVolume: 0.01
     focusedVolume: 0.8
     soundFadeSeconds: 0.8
-    innerThought: 'Oh shoot, I should respond to my mom.
+    innerThought: 'Oh shoot, I should''ve responded to my mom.
 
-      I forgot about it
-      this morning.'
-    innerVoice: {fileID: 8300000, guid: 9336390073bffe3438d9d905630719f9, type: 3}
+      I forgot about
+      it this morning.'
+    innerVoice: {fileID: 8300000, guid: fb8b9a88290359cf8cd00617ce2a6c57, type: 3}
     hummingClip: {fileID: 0}
     innerThoughtSentenceStarts:
     - 0
-    - 2.94
+    - 3.02
     beforeDialogue: []
     afterDialogue: []
     stimulusSubtitles: []
@@ -1510,15 +1509,11 @@ MonoBehaviour:
     ambientVolume: 0.01
     focusedVolume: 0.8
     soundFadeSeconds: 0.8
-    innerThought: 'Ah, I got distracted and I need to pay attention,
-
-      but I
-      feel kinda lost.'
-    innerVoice: {fileID: 8300000, guid: 9d4d6d195b513eb498f52cab429bcda6, type: 3}
+    innerThought: Wait, what are we supposed to be doing?
+    innerVoice: {fileID: 8300000, guid: 5cc24d5cb3d754a8ba315f784cdff244, type: 3}
     hummingClip: {fileID: 0}
     innerThoughtSentenceStarts:
     - 0
-    - 3.47
     beforeDialogue: []
     afterDialogue: []
     stimulusSubtitles: []
@@ -1551,11 +1546,11 @@ MonoBehaviour:
 
       I don''t understand what''s
       going on.'
-    innerVoice: {fileID: 8300000, guid: c6fd4a743fede224ca73983531785fc4, type: 3}
+    innerVoice: {fileID: 8300000, guid: b527fbe69c515bf198fd1d60007ff24c, type: 3}
     hummingClip: {fileID: 0}
     innerThoughtSentenceStarts:
     - 0
-    - 2.18
+    - 2.38
     beforeDialogue:
     - speaker: Teacher
       text: Does anybody have any questions so far?
@@ -1592,15 +1587,14 @@ MonoBehaviour:
     ambientVolume: 0.01
     focusedVolume: 0.8
     soundFadeSeconds: 0.8
-    innerThought: 'Oh, it must be the weather.
+    innerThought: 'Ah, it must be the weather.
 
-      I think I should get my flu
-      shot soon.'
-    innerVoice: {fileID: 8300000, guid: bd69efac503235747a6fa84836fc8059, type: 3}
+      I need to get my flu shot soon.'
+    innerVoice: {fileID: 8300000, guid: 535449a422cc5a67ae6be57dc5e39ee2, type: 3}
     hummingClip: {fileID: 0}
     innerThoughtSentenceStarts:
     - 0
-    - 1.91
+    - 1.78
     beforeDialogue: []
     afterDialogue: []
     stimulusSubtitles: []
@@ -1629,15 +1623,14 @@ MonoBehaviour:
     ambientVolume: 0.01
     focusedVolume: 0.8
     soundFadeSeconds: 0.8
-    innerThought: 'I need to get back on track,
+    innerThought: 'Oh no, everyone''s writing something.
 
-      but I''m feeling very lost
-      on today''s lesson.'
-    innerVoice: {fileID: 8300000, guid: efa6fed0d53bf484882406fb2d04a559, type: 3}
+      What are they writing?'
+    innerVoice: {fileID: 8300000, guid: 7f316e624c9a54cbb7d7640994423c58, type: 3}
     hummingClip: {fileID: 0}
     innerThoughtSentenceStarts:
     - 0
-    - 1.64
+    - 2.78
     beforeDialogue: []
     afterDialogue: []
     stimulusSubtitles: []
@@ -1666,15 +1659,15 @@ MonoBehaviour:
     ambientVolume: 0.01
     focusedVolume: 0.9
     soundFadeSeconds: 0.8
-    innerThought: 'The clock seems to be going super slow.
+    innerThought: 'The clock is going so slow.
 
-      I feel like the
-      class is taking a lot of time.'
-    innerVoice: {fileID: 8300000, guid: fae8026ae5b4a6246b5a7448fae82a75, type: 3}
+      I feel like this class is taking
+      so long.'
+    innerVoice: {fileID: 8300000, guid: e073165d60275218a68033da04f2be02, type: 3}
     hummingClip: {fileID: 0}
     innerThoughtSentenceStarts:
     - 0
-    - 2.82
+    - 3.42
     beforeDialogue: []
     afterDialogue: []
     stimulusSubtitles: []
@@ -1705,12 +1698,12 @@ MonoBehaviour:
     soundFadeSeconds: 0.8
     innerThought: 'The music is so loud,
 
-      but I really like this song!'
-    innerVoice: {fileID: 8300000, guid: 279be3e6605330940b9ca30f6ecada1c, type: 3}
-    hummingClip: {fileID: 8300000, guid: 3040a52eaa15a394c81de68753ca0f23, type: 3}
+      but I really like that song!'
+    innerVoice: {fileID: 8300000, guid: e4b44ef3211352ecad63ed562977a10f, type: 3}
+    hummingClip: {fileID: 8300000, guid: 2088ee7ef8925221af0e905ef9db2492, type: 3}
     innerThoughtSentenceStarts:
     - 0
-    - 2.11
+    - 2.1
     beforeDialogue: []
     afterDialogue: []
     stimulusSubtitles: []
@@ -1896,7 +1889,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClassroomPrototype.ExperienceModeController
   presentation: {fileID: 11400000, guid: e7a3e740f005fd94cb3f130da9ec1792, type: 2}
-  requestedMode: 1
+  requestedMode: 0
   desktopView: {fileID: 1133813979}
   vrView: {fileID: 1827564425}
 --- !u!114 &43665384

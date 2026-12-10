@@ -33,7 +33,7 @@ MonoBehaviour:
   - speaker: Aaron
     role: 0
     text: Not really.
-    voice: {fileID: 8300000, guid: 98fcd2332ccbbc744937cecd6973c9d4, type: 3}
+    voice: {fileID: 8300000, guid: ae56edcd52ba5589bed29ade115bfb7d, type: 3}
     pose: 1
     thought: 0
     seconds: 0
@@ -50,8 +50,8 @@ MonoBehaviour:
     holdAfterSeconds: 0
   - speaker: Aaron
     role: 0
-    text: "I don\u2019t know what you want me to say, man. I didn\u2019t do it."
-    voice: {fileID: 8300000, guid: 8226d8f29d833e249af82017b967b70a, type: 3}
+    text: "I don't know what you want me to say, man. I just didn't do it."
+    voice: {fileID: 8300000, guid: ad10bd554ca3580a98b74368468d0e53, type: 3}
     pose: 1
     thought: 0
     seconds: 0
@@ -70,7 +70,7 @@ MonoBehaviour:
   - speaker: Aaron
     role: 0
     text: "I don\u2019t know."
-    voice: {fileID: 8300000, guid: 65563e99bf0d33e4286c3c955c1c3a93, type: 3}
+    voice: {fileID: 8300000, guid: 5b643d5da4f95041b5209a293703e089, type: 3}
     pose: 2
     thought: 0
     seconds: 0
@@ -79,7 +79,7 @@ MonoBehaviour:
   - speaker: Aaron
     role: 0
     text: "I looked at it a couple times. I just didn\u2019t do anything."
-    voice: {fileID: 8300000, guid: 027f1c7da271e2947a9a52c6f0c1f6d9, type: 3}
+    voice: {fileID: 8300000, guid: f58fee0db2e45128b8e09f0cf0609741, type: 3}
     pose: 2
     thought: 0
     seconds: 0
@@ -97,7 +97,7 @@ MonoBehaviour:
   - speaker: Aaron
     role: 0
     text: "I guess. There was just\u2026 a lot."
-    voice: {fileID: 8300000, guid: 02c51beb8f01cd445938b2a97b4191a0, type: 3}
+    voice: {fileID: 8300000, guid: d5c82da650b35280a7b76b25a647850c, type: 3}
     pose: 1
     thought: 0
     seconds: 0
@@ -106,7 +106,7 @@ MonoBehaviour:
   - speaker: Aaron
     role: 0
     text: "I didn\u2019t know which part I was supposed to do first."
-    voice: {fileID: 8300000, guid: 10a4279a600fa274a81b43723ba3dcdb, type: 3}
+    voice: {fileID: 8300000, guid: e392b536f4005007a67eed0e5655ca13, type: 3}
     pose: 1
     thought: 0
     seconds: 0
@@ -124,7 +124,7 @@ MonoBehaviour:
   - speaker: Aaron
     role: 0
     text: I did something else.
-    voice: {fileID: 8300000, guid: da11621f4abf25349a4209be76d5b7b1, type: 3}
+    voice: {fileID: 8300000, guid: 06b713c52d115b6491e7e080c490ce49, type: 3}
     pose: 2
     thought: 0
     seconds: 0
@@ -134,7 +134,7 @@ MonoBehaviour:
     role: 0
     text: "The day passed and I figured it was too late at some point, so\u2026 I
       don\u2019t know. I just stopped looking at it."
-    voice: {fileID: 8300000, guid: d2e693eccabee7b4f99fbaf97c0eca7c, type: 3}
+    voice: {fileID: 8300000, guid: d71f75af68655095b452d06bd9367612, type: 3}
     pose: 2
     thought: 0
     seconds: 0
@@ -150,7 +150,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: Okay.
-      voice: {fileID: 8300000, guid: 2b59bf745ebbdb9418ee64079d2bd54c, type: 3}
+      voice: {fileID: 8300000, guid: 4df48fe982525047b85bde81971b48ad, type: 3}
       pose: 1
       thought: 0
       seconds: 0
@@ -168,8 +168,8 @@ MonoBehaviour:
       holdAfterSeconds: 0
     - speaker: Aaron
       role: 0
-      text: Yeah. Got it.
-      voice: {fileID: 8300000, guid: b7af7da866506a846a367f3d92e92533, type: 3}
+      text: "Yeah. Yeah, okay."
+      voice: {fileID: 8300000, guid: d5fde9006be35eb1bae8ff09baed55cf, type: 3}
       pose: 2
       thought: 0
       seconds: 0
@@ -194,7 +194,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: Do we have to do the whole thing right now?
-      voice: {fileID: 8300000, guid: 1e574dbed9bce454b81fe92e0d8553dd, type: 3}
+      voice: {fileID: 8300000, guid: f6bc69468aac520db4571671123e2e9c, type: 3}
       pose: 1
       thought: 0
       seconds: 0
@@ -212,7 +212,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: I guess I could read the first question.
-      voice: {fileID: 8300000, guid: 77d69d1afbbf9d2428046fc3be6dd618, type: 3}
+      voice: {fileID: 8300000, guid: b8435bdd605a588f8c85233b8c6df23e, type: 3}
       pose: 0
       thought: 0
       seconds: 0
@@ -230,7 +230,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: "Maybe write down a couple of my ideas? I don\u2019t know."
-      voice: {fileID: 8300000, guid: 3446eb791e4287743810b0e318f79ab3, type: 3}
+      voice: {fileID: 8300000, guid: 48c4978d563d540697fe637db6186ced, type: 3}
       pose: 1
       thought: 0
       seconds: 0
@@ -264,7 +264,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: No. I heard it.
-      voice: {fileID: 8300000, guid: c0e7ae7eb52427048b456d711c58f8d4, type: 3}
+      voice: {fileID: 8300000, guid: 0a8ad3bf28e55b8f9e9e6b6f48ca038b, type: 3}
       pose: 1
       thought: 0
       seconds: 0
@@ -283,7 +283,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: I have to write an essay.
-      voice: {fileID: 8300000, guid: 4ce3b8b4bed73a2459db573021f5a937, type: 3}
+      voice: {fileID: 8300000, guid: 5f9ead36df395ff0bcd4b97eb6034ac3, type: 3}
       pose: 1
       thought: 0
       seconds: 0
@@ -301,7 +301,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: "I don\u2019t know what we\u2019re supposed to be doing right now."
-      voice: {fileID: 8300000, guid: c1eeeb34a3c204b4ea84b75e9bf8a4d7, type: 3}
+      voice: {fileID: 8300000, guid: 645a68df63515a159dbb85bac649210a, type: 3}
       pose: 1
       thought: 0
       seconds: 0
@@ -311,7 +311,7 @@ MonoBehaviour:
       role: 0
       text: "Like\u2026 what\u2019s the first thing we\u2019re actually supposed
         to hand in?"
-      voice: {fileID: 8300000, guid: e62ca8173c63a69448cc8e11e0476b0f, type: 3}
+      voice: {fileID: 8300000, guid: 28af549ad016515db6179421f0113441, type: 3}
       pose: 0
       thought: 0
       seconds: 0
@@ -329,8 +329,8 @@ MonoBehaviour:
       holdAfterSeconds: 0
     - speaker: Aaron
       role: 0
-      text: Oh. Okay. I can probably do that.
-      voice: {fileID: 8300000, guid: f27d152158532bb4c9308df307955305, type: 3}
+      text: "Oh. Okay. I could probably do that."
+      voice: {fileID: 8300000, guid: b3730f795271568eafd0756fad828c6d, type: 3}
       pose: 3
       thought: 0
       seconds: 0
@@ -356,7 +356,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: Yeah. I guess.
-      voice: {fileID: 8300000, guid: 244f742c6663ffe4db73cf54ee26e0f1, type: 3}
+      voice: {fileID: 8300000, guid: 4528597c9f435d46b85e443533acd94f, type: 3}
       pose: 1
       thought: 0
       seconds: 0
@@ -374,7 +374,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: Okay.
-      voice: {fileID: 8300000, guid: 300855e0ae7f9184187b0af049bdf82f, type: 3}
+      voice: {fileID: 8300000, guid: d0872dbb9b6a501dbcaf88ec518c83d3, type: 3}
       pose: 1
       thought: 0
       seconds: 0
@@ -383,7 +383,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: But I already tried. I still don't know where to start.
-      voice: {fileID: 8300000, guid: be0b8e5157f7e6c46b0e8b5729c24371, type: 3}
+      voice: {fileID: 8300000, guid: 6db6b4a1d0865d5d9e6e105cff22635d, type: 3}
       pose: 1
       thought: 0
       seconds: 0
@@ -401,7 +401,7 @@ MonoBehaviour:
     - speaker: Aaron
       role: 0
       text: "\u2026Right."
-      voice: {fileID: 8300000, guid: bd258b8386ada5e4d89d8f03410b99f7, type: 3}
+      voice: {fileID: 8300000, guid: 25f759e7348b5845a94632982ad98419, type: 3}
       pose: 2
       thought: 0
       seconds: 0

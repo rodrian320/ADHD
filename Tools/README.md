@@ -1,22 +1,27 @@
-# 内容源文件与工具
+# Content Sources and Tools
 
-这些文件不参与 Unity 运行时代码编译。可播放内容以 `Assets` 中的场景和内容资产为准。
+These files are not compiled into the Unity runtime. Scenes and content assets in `Assets` define the playable experience.
 
 ## Homework
 
-- `LessonSource.json`、`AssessmentSource.json`：课程与评估源数据。
-- `VoiceManifest.json`、`ConversationVoiceManifest.json`：带稳定 ID 的文案／语音映射。
-- `AssetManifest.json`、`RoomColorAssignments.json`：素材来源、替换信息与视觉配置记录。
-- `BuildLessonContent.py`、`BuildAssessmentContent.py`：生成源数据与语音清单；不会自动重新绑定现有 Unity 场景。
-- `Synthesize*.ps1`、`BuildMemoryEcho.py`、`TrimVoiceSilence.py`：生成或处理当前占位音频，会写入素材文件。只有明确需要重建时才运行；正式录音接入后应先检查目标，避免覆盖。
-- `RefreshAssetManifest.py`：重新记录素材哈希和替换说明。
+- `LessonSource.json`, `AssessmentSource.json`: lesson and assessment source data.
+- `VoiceManifest.json`, `ConversationVoiceManifest.json`: text and voice mappings with stable IDs.
+- `AssetManifest.json`, `RoomColorAssignments.json`: asset sources, replacement notes and visual configuration records.
+- `BuildLessonContent.py`, `BuildAssessmentContent.py`: generate source data and voice manifests; they do not automatically rebind existing Unity scenes.
+- `Synthesize*.ps1`, `BuildMemoryEcho.py`, `TrimVoiceSilence.py`: generate or process placeholder audio and write asset files. Run only when regeneration is explicitly needed. Check targets first to avoid overwriting recorded dialogue.
+- `RefreshAssetManifest.py`: refresh asset hashes and replacement notes.
+- `RecordedVoices`: transcripts, clip mappings and coverage notes for the recorded Homework dialogue.
 
-已有课程与对话资产可直接在 Inspector 编辑，无需重新运行一次性场景安装程序。重新生成源数据后，需要将变更有选择地应用到内容资产，并核对时间、音频、事件与引用。
+Edit existing lesson and conversation assets directly in the Inspector; there is no need to rerun one-time scene installers. After regenerating source data, apply changes selectively to content assets and verify timing, audio, events and references.
 
-## PrototypeAudio
+## PrototypeAudio and ClassroomRecordings
 
-保留录音文本、转录、音频映射、裁剪来源记录及 `RecordedVoices/raw` 原始音频，以便追踪已有配音。部分 JSON 的文件名含 report、audit 或 install，但实际内容记录来源或剪辑映射，不能仅按名称当作垃圾删除。
+Recording scripts, transcripts, audio mappings, source clip records and original audio in `PrototypeAudio/RecordedVoices/raw` are retained to trace existing voice assets. Some JSON filenames contain report, audit or install, but record provenance or clip mappings; do not delete them based on their names alone.
 
-旧音频准备脚本涉及历史录音位置和固定时间切片，已移除。保留的数据用于查阅来源，当前正式教师配音来源位于 `Assets/Audio/Formal`。
+Older audio preparation scripts used historical recording locations and fixed time slices and have been removed. Retained data provides source references. Formal teacher recordings are in `Assets/Audio/Formal`. `ClassroomRecordings` contains transcripts and installation mappings for newer classroom recordings.
 
-历史场景安装、模型迁移、一次性验证代码及验证截图已从工作项目移除。后续临时检查输出放在仓库外，避免再次混入交接内容。
+`PrototypeAudio/TemporaryVoiceScript.txt` and `AI_Voice_Replacement_Supplement.txt` are historical production records from November 2026. Their paths and status notes describe that production stage. Use current scenes, content assets and newer recording mappings for delivery.
+
+The audio inventory website and its generator have been removed. Audio assets and recording provenance remain available in the project.
+
+Historical scene installers, model migration tools, one-time validation code and validation screenshots have been removed from the working project. Keep future temporary checks and their output outside the repository.

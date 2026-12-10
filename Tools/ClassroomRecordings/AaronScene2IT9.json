@@ -1,0 +1,155 @@
+{
+  "source": "AaronScene2IT9.m4a",
+  "duration": 9.3866875,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.76,
+      "text": " the music is so loud but I really like that song my milkshake brings all the",
+      "words": [
+        {
+          "word": " the",
+          "start": 0.0,
+          "end": 0.9
+        },
+        {
+          "word": " music",
+          "start": 0.9,
+          "end": 1.14
+        },
+        {
+          "word": " is",
+          "start": 1.14,
+          "end": 1.42
+        },
+        {
+          "word": " so",
+          "start": 1.42,
+          "end": 1.7
+        },
+        {
+          "word": " loud",
+          "start": 1.7,
+          "end": 2.1
+        },
+        {
+          "word": " but",
+          "start": 2.1,
+          "end": 2.44
+        },
+        {
+          "word": " I",
+          "start": 2.44,
+          "end": 2.78
+        },
+        {
+          "word": " really",
+          "start": 2.78,
+          "end": 2.98
+        },
+        {
+          "word": " like",
+          "start": 2.98,
+          "end": 3.24
+        },
+        {
+          "word": " that",
+          "start": 3.24,
+          "end": 3.48
+        },
+        {
+          "word": " song",
+          "start": 3.48,
+          "end": 3.86
+        },
+        {
+          "word": " my",
+          "start": 3.86,
+          "end": 4.66
+        },
+        {
+          "word": " milkshake",
+          "start": 4.66,
+          "end": 5.16
+        },
+        {
+          "word": " brings",
+          "start": 5.16,
+          "end": 5.44
+        },
+        {
+          "word": " all",
+          "start": 5.44,
+          "end": 5.64
+        },
+        {
+          "word": " the",
+          "start": 5.64,
+          "end": 5.76
+        }
+      ]
+    },
+    {
+      "start": 5.76,
+      "end": 8.72,
+      "text": " boys to the yard and they're like it's better than yours",
+      "words": [
+        {
+          "word": " boys",
+          "start": 5.76,
+          "end": 6.0
+        },
+        {
+          "word": " to",
+          "start": 6.0,
+          "end": 6.18
+        },
+        {
+          "word": " the",
+          "start": 6.18,
+          "end": 6.26
+        },
+        {
+          "word": " yard",
+          "start": 6.26,
+          "end": 6.62
+        },
+        {
+          "word": " and",
+          "start": 6.62,
+          "end": 6.82
+        },
+        {
+          "word": " they're",
+          "start": 6.82,
+          "end": 7.1
+        },
+        {
+          "word": " like",
+          "start": 7.1,
+          "end": 7.34
+        },
+        {
+          "word": " it's",
+          "start": 7.34,
+          "end": 7.92
+        },
+        {
+          "word": " better",
+          "start": 7.92,
+          "end": 8.06
+        },
+        {
+          "word": " than",
+          "start": 8.06,
+          "end": 8.34
+        },
+        {
+          "word": " yours",
+          "start": 8.34,
+          "end": 8.72
+        }
+      ]
+    }
+  ]
+}

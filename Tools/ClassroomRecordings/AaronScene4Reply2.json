@@ -1,0 +1,172 @@
+{
+  "source": "AaronScene4Reply2.m4a",
+  "duration": 11.1146875,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.94,
+      "text": " Do we have to do the whole thing right now?",
+      "words": [
+        {
+          "word": " Do",
+          "start": 0.0,
+          "end": 0.3
+        },
+        {
+          "word": " we",
+          "start": 0.3,
+          "end": 0.4
+        },
+        {
+          "word": " have",
+          "start": 0.4,
+          "end": 0.52
+        },
+        {
+          "word": " to",
+          "start": 0.52,
+          "end": 0.66
+        },
+        {
+          "word": " do",
+          "start": 0.66,
+          "end": 0.78
+        },
+        {
+          "word": " the",
+          "start": 0.78,
+          "end": 0.88
+        },
+        {
+          "word": " whole",
+          "start": 0.88,
+          "end": 1.04
+        },
+        {
+          "word": " thing",
+          "start": 1.04,
+          "end": 1.28
+        },
+        {
+          "word": " right",
+          "start": 1.28,
+          "end": 1.52
+        },
+        {
+          "word": " now?",
+          "start": 1.52,
+          "end": 1.94
+        }
+      ]
+    },
+    {
+      "start": 3.5,
+      "end": 5.88,
+      "text": " I guess I could read the first question.",
+      "words": [
+        {
+          "word": " I",
+          "start": 3.5,
+          "end": 3.68
+        },
+        {
+          "word": " guess",
+          "start": 3.68,
+          "end": 3.88
+        },
+        {
+          "word": " I",
+          "start": 3.88,
+          "end": 4.12
+        },
+        {
+          "word": " could",
+          "start": 4.12,
+          "end": 4.34
+        },
+        {
+          "word": " read",
+          "start": 4.34,
+          "end": 5.0
+        },
+        {
+          "word": " the",
+          "start": 5.0,
+          "end": 5.18
+        },
+        {
+          "word": " first",
+          "start": 5.18,
+          "end": 5.34
+        },
+        {
+          "word": " question.",
+          "start": 5.34,
+          "end": 5.88
+        }
+      ]
+    },
+    {
+      "start": 7.16,
+      "end": 10.58,
+      "text": " Maybe write down a couple of my ideas? I don't know.",
+      "words": [
+        {
+          "word": " Maybe",
+          "start": 7.16,
+          "end": 7.6
+        },
+        {
+          "word": " write",
+          "start": 7.6,
+          "end": 8.04
+        },
+        {
+          "word": " down",
+          "start": 8.04,
+          "end": 8.22
+        },
+        {
+          "word": " a",
+          "start": 8.22,
+          "end": 8.36
+        },
+        {
+          "word": " couple",
+          "start": 8.36,
+          "end": 8.52
+        },
+        {
+          "word": " of",
+          "start": 8.52,
+          "end": 8.68
+        },
+        {
+          "word": " my",
+          "start": 8.68,
+          "end": 8.82
+        },
+        {
+          "word": " ideas?",
+          "start": 8.82,
+          "end": 9.24
+        },
+        {
+          "word": " I",
+          "start": 9.96,
+          "end": 10.2
+        },
+        {
+          "word": " don't",
+          "start": 10.2,
+          "end": 10.32
+        },
+        {
+          "word": " know.",
+          "start": 10.32,
+          "end": 10.58
+        }
+      ]
+    }
+  ]
+}

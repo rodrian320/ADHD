@@ -1,0 +1,83 @@
+{
+  "source": "AaronScene2IT3.m4a",
+  "duration": 4.6293125,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.06,
+      "text": " Oh shoot, I should've responded to my mom, I forgot about it this morning.",
+      "words": [
+        {
+          "word": " Oh",
+          "start": 0.0,
+          "end": 0.5
+        },
+        {
+          "word": " shoot,",
+          "start": 0.5,
+          "end": 1.02
+        },
+        {
+          "word": " I",
+          "start": 1.32,
+          "end": 1.66
+        },
+        {
+          "word": " should've",
+          "start": 1.66,
+          "end": 1.86
+        },
+        {
+          "word": " responded",
+          "start": 1.86,
+          "end": 2.12
+        },
+        {
+          "word": " to",
+          "start": 2.12,
+          "end": 2.24
+        },
+        {
+          "word": " my",
+          "start": 2.24,
+          "end": 2.34
+        },
+        {
+          "word": " mom,",
+          "start": 2.34,
+          "end": 2.58
+        },
+        {
+          "word": " I",
+          "start": 3.02,
+          "end": 3.12
+        },
+        {
+          "word": " forgot",
+          "start": 3.12,
+          "end": 3.38
+        },
+        {
+          "word": " about",
+          "start": 3.38,
+          "end": 3.58
+        },
+        {
+          "word": " it",
+          "start": 3.58,
+          "end": 3.7
+        },
+        {
+          "word": " this",
+          "start": 3.7,
+          "end": 3.84
+        },
+        {
+          "word": " morning.",
+          "start": 3.84,
+          "end": 4.06
+        }
+      ]
+    }
+  ]
+}

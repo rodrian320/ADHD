@@ -2,6 +2,7 @@ Shader "Classroom/VR Panel"
 {
     Properties
     {
+        [Enum(UnityEngine.Rendering.CompareFunction)] _ZTestMode ("Depth test", Float) = 8
         [PerRendererData] _MainTex ("Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
         _StencilComp ("Stencil Comparison", Float) = 8
@@ -17,7 +18,7 @@ Shader "Classroom/VR Panel"
         Stencil { Ref [_Stencil] Comp [_StencilComp] Pass [_StencilOp] ReadMask [_StencilReadMask] WriteMask [_StencilWriteMask] }
         Cull Off
         ZWrite Off
-        ZTest Always
+        ZTest [_ZTestMode]
         Blend SrcAlpha OneMinusSrcAlpha
         ColorMask [_ColorMask]
         Pass

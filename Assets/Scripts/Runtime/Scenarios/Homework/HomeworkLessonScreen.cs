@@ -13,39 +13,33 @@ namespace ClassroomPrototype
         private static readonly Color Muted = new Color32(83, 101, 116, 255);
         private static readonly Color Teal = new Color32(13, 112, 111, 255);
         private readonly TMP_FontAsset font;
+        private readonly Material textMaterial, panelMaterial;
         private string lastWorking;
 
         public HomeworkLessonScreen(TMP_Text original)
         {
             font = original.font;
+            textMaterial = original.fontSharedMaterial;
             surface = (RectTransform)original.transform.parent;
+            panelMaterial = surface.GetComponent<UnityEngine.UI.Image>().material;
             root = Rect("RecordedLesson", surface, 0, 0, 860, 500);
             root.anchorMin = root.anchorMax = new Vector2(.5f, .5f);
             root.pivot = new Vector2(.5f, .5f);
             root.anchoredPosition = Vector2.zero;
             original.enabled = false; // Preserve the scene registry's reference.
             Panel("Paper", 0, 0, 860, 500, new Color32(247, 248, 244, 255));
-            Panel("PlayerHeader", 0, 0, 860, 42, Ink);
-            Label("Course", "MATH / LESSON 04", 24, 9, 420, 28, 19, Color.white);
-            var recording = Label("Recording", "RECORDED LESSON", 600, 9, 236, 28, 17, new Color32(188, 209, 218, 255));
-            recording.alignment = TextAlignmentOptions.TopRight;
-            Label("Title", "Two-step equations", 28, 58, 800, 44, 32, Ink).fontStyle = FontStyles.Bold;
-            heading = Label("StepHeading", "GETTING STARTED", 30, 111, 790, 30, 19, Teal);
-            Panel("Divider", 28, 148, 804, 2, new Color32(209, 219, 220, 255));
-            for (int row = 0; row < 4; row++)
-                Panel("NotebookRule" + row, 30, 211 + row * 56, 540, 1, new Color32(224, 230, 230, 255));
-            working = Label("WorkedExample", "", 36, 164, 542, 244, 39, Ink);
-            working.lineSpacing = 14;
-            Panel("Margin", 602, 168, 3, 222, new Color32(168, 202, 195, 255));
-            Label("MarginLabel", "REMEMBER", 624, 170, 208, 28, 17, Teal).fontStyle = FontStyles.Bold;
-            annotation = Label("TeachingNote", "", 624, 210, 204, 184, 23, Muted);
-            Panel("PlayerFooter", 0, 427, 860, 73, Ink);
-            Panel("Track", 24, 438, 812, 4, new Color32(74, 91, 104, 255));
-            progress = Panel("Progress", 24, 438, 0, 4, new Color32(79, 203, 176, 255));
-            playback = Label("Playback", "STARTING", 24, 458, 170, 26, 17, Color.white);
-            timer = Label("Time", "0:00 / 0:00", 197, 456, 230, 28, 19, Color.white);
-            var quality = Label("PlaybackRate", "1x   /   MATH NOTES", 572, 458, 264, 26, 17, new Color32(188, 209, 218, 255));
-            quality.alignment = TextAlignmentOptions.TopRight;
+            heading = Label("StepHeading", "GETTING STARTED", 28, 18, 804, 84, 34, Teal);
+            heading.fontStyle = FontStyles.Bold;
+            working = Label("WorkedExample", "", 28, 108, 804, 242, 58, Ink);
+            working.fontStyle = FontStyles.Bold;
+            working.lineSpacing = 0;
+            annotation = Label("TeachingNote", "", 28, 356, 804, 84, 32, Muted);
+            Panel("PlayerFooter", 0, 448, 860, 52, Ink);
+            Panel("Track", 24, 448, 812, 4, new Color32(74, 91, 104, 255));
+            progress = Panel("Progress", 24, 448, 0, 4, new Color32(79, 203, 176, 255));
+            playback = Label("Playback", "STARTING", 24, 462, 220, 34, 26, Color.white);
+            timer = Label("Time", "0:00 / 0:00", 496, 462, 340, 34, 26, Color.white);
+            timer.alignment = TextAlignmentOptions.TopRight;
         }
 
         public void Present(HomeworkCourseCue cue, float age, float elapsed, float duration, bool paused)
@@ -60,7 +54,7 @@ namespace ClassroomPrototype
                 }
             heading.text = step != null ? step.heading : cue == null ? "BEFORE WE BEGIN" : "FOLLOW ALONG";
             string text = step != null ? step.working : cue == null ? "Two moves.\nOne unknown." : cue.board;
-            annotation.text = step != null ? step.annotation : "Keep both sides equal.\n\nOur goal: get x alone.";
+            annotation.text = (step != null ? step.annotation : "Keep both sides equal.\nOur goal: get x alone.").Replace("\n\n", "\n");
             if (text != lastWorking)
             {
                 lastWorking = text;
@@ -100,6 +94,7 @@ namespace ClassroomPrototype
             var rect = Rect(name, root, x, y, width, height);
             var image = rect.gameObject.AddComponent<UnityEngine.UI.Image>();
             image.color = color;
+            image.material = panelMaterial;
             image.raycastTarget = false;
             return rect;
         }
@@ -109,6 +104,7 @@ namespace ClassroomPrototype
             var rect = Rect(name, root, x, y, width, height);
             var label = rect.gameObject.AddComponent<TextMeshProUGUI>();
             label.font = font;
+            label.fontSharedMaterial = textMaterial;
             label.fontSize = size;
             label.color = color;
             label.text = text;
